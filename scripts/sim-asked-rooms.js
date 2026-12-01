@@ -99,7 +99,8 @@ console.log('Only Booked For and the Room Availability tool changed');
 const A = Object.fromEntries(OLD.nodes.map(n => [n.name, n])), B = Object.fromEntries(NEW.nodes.map(n => [n.name, n]));
 const changed = Object.keys(B).filter(k => !A[k] || JSON.stringify(A[k].parameters) !== JSON.stringify(B[k].parameters));
 if (/v287/.test(process.argv[2] || 'v287')) ok(JSON.stringify(changed.sort()) === JSON.stringify(['Booked For', 'Room Availability']), 'changed nodes: Booked For, Room Availability', changed);
-ok(Object.keys(A).every(k => B[k]) && NEW.nodes.length === OLD.nodes.length, 'no node added or removed');
-ok(JSON.stringify(NEW.connections) === JSON.stringify(OLD.connections), 'wiring unchanged');
+// main v302 adds the Schedule lane (sim-schedule.js); the node / wiring comparison is v287's own
+if (/v287/.test(process.argv[2] || 'v287')) { ok(Object.keys(A).every(k => B[k]) && NEW.nodes.length === OLD.nodes.length, 'no node added or removed');
+ok(JSON.stringify(NEW.connections) === JSON.stringify(OLD.connections), 'wiring unchanged'); }
 console.log('\n' + pass + ' ok, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
