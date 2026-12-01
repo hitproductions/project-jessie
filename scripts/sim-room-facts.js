@@ -140,7 +140,7 @@ const C = M.connections, to = (a, k) => ((C[a] || {}).main || [])[k || 0].map(x 
 const _f = to('Mine?', 1).join() === 'Schedule Check' && to('Schedule Check').join() === 'Schedule?' ? to('Schedule?', 1).join() : to('Mine?', 1).join();   // main v302: the Schedule lane between
 ok(_f === 'Facts Check' && to('Facts Check').join() === 'Facts?' && to('Facts?', 0).join() === 'Send Facts' && to('Facts?', 1).join() === 'Early Room Plan',
   'Mine? (no) -> Facts Check -> Facts? -> Send Facts / Early Room Plan');
-ok(JSON.stringify(to('Send Facts').sort()) === JSON.stringify(to('Send Mine').sort()), 'Send Facts -> the same as Send Mine (Turn Log Row, Clear Ack)', to('Send Facts'));
+ok(JSON.stringify(to('Send Facts').sort()) === JSON.stringify(to(to('Send Mine').join() === 'Mine Sent' ? 'Mine Sent' : 'Send Mine').sort())   /* main v303: Mine Sent between */, 'Send Facts -> the same as Send Mine (Turn Log Row, Clear Ack)', to('Send Facts'));
 ok(/fa \? 'room details'/.test(node('Turn Log Row').parameters.jsCode), 'Turn Log: path "room details"');
 ok(/factsCheck\.blocks/.test(node('Send Facts').parameters.jsonBody) && node('Send Facts').onError === 'continueRegularOutput', 'Send Facts posts the blocks, continues on error');
 console.log('\n' + pass + ' ok, ' + fail + ' failed');
