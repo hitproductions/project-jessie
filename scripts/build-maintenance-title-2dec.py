@@ -17,7 +17,9 @@ JOIN = ("(rs => { const _n = (x, y) => x.localeCompare(y, 'en', { numeric: true 
         "    return [].concat(st.length > 1 ? ['STUDIOS ' + st.map(r => r.replace(/^studio\\s+/i, '').toUpperCase()).join(', ')] : st.map(r => r.toUpperCase()), ot.map(r => r.toUpperCase())).join(', '); })")
 n = 0
 for nd in si["nodes"]:
-    js = nd["parameters"].get("jsCode") or ""
+    if "jsCode" not in nd["parameters"]:   # Code nodes only (the first build wrote an empty jsCode into every other node; n8n dropped it)
+        continue
+    js = nd["parameters"]["jsCode"]
     a1 = "calTitle = __mr.map(x => x.toUpperCase()).join(' + ') + ' - MAINTENANCE';"
     if a1 in js:
         js = js.replace(a1, "calTitle = " + JOIN + "(__mr) + ' - MAINTENANCE';"); n += 1

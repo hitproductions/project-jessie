@@ -2,9 +2,7 @@
   "name": "Jessie — Slack Interactions — v93 (maintenance titles)",
   "nodes": [
     {
-      "parameters": {
-        "jsCode": ""
-      },
+      "parameters": {},
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
@@ -23,8 +21,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: 'U08V3CKDGJF', text: 'Hello form test', blocks: [{ type: 'section', text: { type: 'mrkdwn', text: '*Hello form test* - tap the button to open a test form.' } },{ type: 'actions', elements: [ { type: 'button', style: 'primary', action_id: 'hello_open', value: 'hello', text: { type: 'plain_text', text: 'Open test form' } } ] } ] }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -49,8 +46,7 @@
         "responseMode": "responseNode",
         "options": {
           "rawBody": true
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -97,8 +93,7 @@
           "cachedResultName": "Jessie — Slack Signature — v1"
         },
         "mode": "each",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -126,8 +121,7 @@
       "parameters": {
         "mode": "expression",
         "numberOutputs": 19,
-        "output": "={{ $json.route }}",
-        "jsCode": ""
+        "output": "={{ $json.route }}"
       },
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -143,8 +137,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 401
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -177,8 +170,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -201,8 +193,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -235,8 +226,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ trigger_id: $json.trigger_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -276,8 +266,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -314,8 +303,7 @@
         "responseBody": "={{ JSON.stringify($json.working) }}",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -328,8 +316,7 @@
     },
     {
       "parameters": {
-        "amount": 3,
-        "jsCode": ""
+        "amount": 3
       },
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
@@ -350,8 +337,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ view_id: $('Read Submission').first().json.viewId, view: $('Read Submission').first().json.done }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -391,8 +377,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -415,8 +400,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -432,8 +416,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -462,8 +445,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -499,8 +481,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.view_id ? { view_id: $json.view_id, view: $json.view } : { trigger_id: $json.trigger_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -540,8 +521,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -578,8 +558,7 @@
         "responseBody": "={{ JSON.stringify($json.answer) }}",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -613,8 +592,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -643,8 +621,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -680,8 +657,7 @@
           "cachedResultName": "Jessie — Room Availability"
         },
         "mode": "each",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -715,8 +691,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ external_id: $json.external_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -752,8 +727,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -786,8 +760,7 @@
         "responseBody": "={{ JSON.stringify($json.answer) }}",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -821,8 +794,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -855,8 +827,7 @@
           "cachedResultName": "Jessie — Book Session"
         },
         "mode": "each",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -904,8 +875,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -938,8 +908,7 @@
           "cachedResultName": "Jessie — Book Session"
         },
         "mode": "each",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -973,8 +942,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ view_id: $json.view_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1015,8 +983,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -1036,8 +1003,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $('After Book').first().json.channel, text: $('After Book').first().json.text, blocks: $('After Book').first().json.blocks, unfurl_links: false, unfurl_media: false }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1064,8 +1030,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ view_id: $json.view_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1106,8 +1071,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -1140,8 +1104,7 @@
           "cachedResultName": "Jessie — Book Series"
         },
         "mode": "each",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -1175,8 +1138,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ view_id: $json.view_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1199,8 +1161,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent(((($('Read Step 2').first().json.s || {}).msg) || {}).ch || '') }}&latest={{ encodeURIComponent(((($('Read Step 2').first().json.s || {}).msg) || {}).ts || '') }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1254,8 +1215,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -1275,8 +1235,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1316,8 +1275,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1357,8 +1315,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1395,8 +1352,7 @@
         "responseBody": "={{ JSON.stringify($json.answer) }}",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -1425,8 +1381,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -1476,8 +1431,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -1497,8 +1451,7 @@
           "cachedResultName": "Jessie — Book Series"
         },
         "mode": "each",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -1532,8 +1485,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ view_id: $json.view_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1560,8 +1512,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $('After Book Series').first().json.channel, text: $('After Book Series').first().json.text, blocks: $('After Book Series').first().json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1597,8 +1548,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -1634,8 +1584,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1658,8 +1607,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent(((($('Read Series Confirm').first().json.meta || {}).msg) || {}).ch || '') }}&latest={{ encodeURIComponent(((($('Read Series Confirm').first().json.meta || {}).msg) || {}).ts || '') }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1713,8 +1661,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -1734,8 +1681,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1775,8 +1721,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1799,8 +1744,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -1829,8 +1773,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -1862,8 +1805,7 @@
         "url": "=https://www.googleapis.com/calendar/v3/calendars/{{ encodeURIComponent('c_re5mcrg9om0macp9doqhlsi83g@group.calendar.google.com') }}/events?timeMin={{ encodeURIComponent($json.timeMin) }}&timeMax={{ encodeURIComponent($json.timeMax) }}&singleEvents=true&orderBy=startTime&maxResults=2500",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "googleCalendarOAuth2Api",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1917,8 +1859,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -1938,8 +1879,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1966,8 +1906,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2007,8 +1946,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2031,8 +1969,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -2061,8 +1998,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -2098,8 +2034,7 @@
           "cachedResultName": "Jessie — Cancel Booking"
         },
         "mode": "each",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -2133,8 +2068,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2174,8 +2108,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2216,8 +2149,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -2233,8 +2165,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -2263,8 +2194,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -2300,8 +2230,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ trigger_id: $json.trigger_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2341,8 +2270,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2378,8 +2306,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -2412,8 +2339,7 @@
         "responseBody": "={{ JSON.stringify($json.answer) }}",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -2447,8 +2373,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -2477,8 +2402,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -2514,8 +2438,7 @@
           "cachedResultName": "Jessie — Move Booking"
         },
         "mode": "each",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -2549,8 +2472,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ view_id: $json.view_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2591,8 +2513,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -2608,8 +2529,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent($('After Move').first().json.ch) }}&latest={{ encodeURIComponent($('After Move').first().json.ts) }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2649,8 +2569,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2673,8 +2592,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent((($('Read Change').first().json.meta) || {}).ch || '') }}&latest={{ encodeURIComponent((($('Read Change').first().json.meta) || {}).ts || '') }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2728,8 +2646,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -2749,8 +2666,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2790,8 +2706,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2828,8 +2743,7 @@
           "fields": [
             "Name"
           ]
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.2,
@@ -2872,8 +2786,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -2893,8 +2806,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ view_id: $json.view_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2934,8 +2846,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -2975,8 +2886,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -3003,8 +2913,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $('After Move').first().json.dmChannel, text: $('After Move').first().json.card, blocks: $('After Move').first().json.dmBlocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -3027,8 +2936,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -3057,8 +2965,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -3094,8 +3001,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ view_id: $json.view_id, hash: $json.hash, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -3117,8 +3023,7 @@
       "parameters": {
         "content": "## Jessie — Slack Interactions\nEvery Slack button click and form submission. The signature comes from **Jessie — Slack Signature** (nothing to paste).\n\n**v11 = slice 1 step C1:** the menu's Book a room opens the two-step booking form; Book books through Book Session. My bookings lists the week with Change / Cancel; Change opens a form (Move Booking), Cancel asks first (Cancel Booking).\n\nRequest URL: `https://signal.hitpromanila.net/webhook/jessie-interactions`",
         "height": 320,
-        "width": 460,
-        "jsCode": ""
+        "width": 460
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -3167,8 +3072,7 @@
             "Mixer",
             "QC"
           ]
-        },
-        "jsCode": ""
+        }
       },
       "id": "2bce4546-0021-4f8e-9a41-c4e1b099cdd8",
       "name": "Loc Projects 2",
@@ -3213,8 +3117,7 @@
             "Mixer",
             "QC"
           ]
-        },
-        "jsCode": ""
+        }
       },
       "id": "568b425e-8f1a-402c-b6f6-4f75f2608f73",
       "name": "Loc Projects 9",
@@ -3243,8 +3146,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -3341,8 +3243,7 @@
             }
           ]
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "21b75e61-51d6-4f64-8df6-589715d85315",
       "name": "Loc Needed?",
@@ -3376,8 +3277,7 @@
             }
           ]
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "aa68108a-8046-4da9-bcd8-1172472085a0",
       "name": "Code Typed?",
@@ -3407,8 +3307,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "id": "aa3ba3f2-15d6-467f-931a-7d104ec7bde1",
       "name": "Timings 1",
@@ -3441,8 +3340,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "id": "400992b4-66f9-493c-bb52-24f50a655d81",
       "name": "Timings 2",
@@ -3475,8 +3373,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "id": "ee055e15-7d63-4872-bb46-9461e1f4cc27",
       "name": "Timings 13",
@@ -3509,8 +3406,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "id": "b52e67f6-f22a-42f1-b4d7-cf8be0f702d0",
       "name": "Timings 10",
@@ -3557,8 +3453,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "id": "0f30a44d-0446-4211-8744-85ba73b7fb52",
       "name": "Read Timing",
@@ -3648,8 +3543,7 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "47c5d666-6fb3-4434-89c4-32d779b73d21",
       "name": "Save Timing",
@@ -3667,8 +3561,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -3701,8 +3594,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, ts: $json.ts, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -3725,8 +3617,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -3751,8 +3642,7 @@
           "mode": "list",
           "value": "431550013"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "alwaysOutputData": true,
       "id": "81361794-45f3-4bfb-acb8-9fc793c4c723",
@@ -3788,8 +3678,7 @@
       "parameters": {
         "mode": "expression",
         "numberOutputs": 5,
-        "output": "={{ $json.go }}",
-        "jsCode": ""
+        "output": "={{ $json.go }}"
       },
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
@@ -3836,8 +3725,7 @@
           "schema": [],
           "value": {}
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "5063a645-817d-45f8-bd52-ad08827670d9",
       "name": "Update Request",
@@ -3877,8 +3765,7 @@
         },
         "options": {
           "waitForSubWorkflow": false
-        },
-        "jsCode": ""
+        }
       },
       "id": "fb7f246e-757d-4db1-b7c6-4de37a59ebe1",
       "name": "End Messages",
@@ -3913,8 +3800,7 @@
         },
         "options": {
           "waitForSubWorkflow": false
-        },
-        "jsCode": ""
+        }
       },
       "name": "Finalize Request",
       "type": "n8n-nodes-base.executeWorkflow",
@@ -3963,8 +3849,7 @@
             "version": 3
           }
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "5fc7e78e-0b18-4522-8bb8-1d846efac6eb",
       "name": "Can Free?",
@@ -3997,8 +3882,7 @@
           "cachedResultName": "Jessie — Cancel Booking"
         },
         "mode": "each",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
@@ -4034,8 +3918,7 @@
             "version": 3
           }
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "282aa988-9d67-45c4-9950-13f3ab6e9a37",
       "name": "Freed?",
@@ -4068,8 +3951,7 @@
         },
         "options": {
           "waitForSubWorkflow": false
-        },
-        "jsCode": ""
+        }
       },
       "name": "Finalize Given Up",
       "type": "n8n-nodes-base.executeWorkflow",
@@ -4103,8 +3985,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ channel: $json.channel, text: $json.text, blocks: $json.blocks }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -4127,8 +4008,7 @@
         "respondWith": "noData",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -4161,8 +4041,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ trigger_id: $json.trigger_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -4199,8 +4078,7 @@
         "responseBody": "={{ JSON.stringify($json.answer) }}",
         "options": {
           "responseCode": 200
-        },
-        "jsCode": ""
+        }
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -4235,8 +4113,7 @@
             "version": 3
           }
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "b8e2f82b-2b7f-4cfa-9878-3ede7dace89a",
       "name": "Cleared Move?",
@@ -4265,8 +4142,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "jsCode": ""
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
@@ -4302,8 +4178,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ view_id: $json.view_id, view: $json.view }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -4335,8 +4210,7 @@
           "mode": "list",
           "value": "431550013"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "alwaysOutputData": true,
       "id": "140eb965-fc9c-4299-b3af-5f135199a1f4",
@@ -4360,8 +4234,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent((($('Read Request').first().json.payload || {}).container || {}).channel_id || ((($('Read Request').first().json.payload || {}).channel) || {}).id || '') }}&latest={{ encodeURIComponent((($('Read Request').first().json.payload || {}).container || {}).message_ts || '') }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -4384,8 +4257,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent((($('Read Request').first().json.payload || {}).container || {}).channel_id || ((($('Read Request').first().json.payload || {}).channel) || {}).id || '') }}&latest={{ encodeURIComponent((($('Read Request').first().json.payload || {}).container || {}).message_ts || '') }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -4408,8 +4280,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent((($('Read Request').first().json.payload || {}).container || {}).channel_id || ((($('Read Request').first().json.payload || {}).channel) || {}).id || '') }}&latest={{ encodeURIComponent((($('Read Request').first().json.payload || {}).container || {}).message_ts || '') }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -4432,8 +4303,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent(($('Mark Changing').first().json || {}).channel || '') }}&latest={{ encodeURIComponent(($('Mark Changing').first().json || {}).ts || '') }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -4456,8 +4326,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent(($('Mark Changing').first().json || {}).channel || '') }}&latest={{ encodeURIComponent(($('Mark Changing').first().json || {}).ts || '') }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -4498,8 +4367,7 @@
           ],
           "combinator": "and"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -4519,8 +4387,7 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ trigger_id: $('Read Step 1').first().json.trigger_id, view: $('Read Step 1').first().json.open }) }}",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -4625,8 +4492,7 @@
         },
         "options": {
           "waitForSubWorkflow": false
-        },
-        "jsCode": ""
+        }
       },
       "id": "7923ad1c-8e90-4ea7-873d-2e97d9a2547e",
       "name": "Log Client C",
@@ -4663,8 +4529,7 @@
             "version": 3
           }
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "53bc2594-bbcf-46d5-bade-f18a1197f329",
       "name": "Claim?",
@@ -4712,8 +4577,7 @@
             "version": 3
           }
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "c1f0a5d9-71a3-4502-a378-9e42195c4e49",
       "name": "Write Claim?",
@@ -4760,8 +4624,7 @@
           "schema": [],
           "value": {}
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "id": "dfbc274a-adc0-4cd7-a773-380c034df843",
       "name": "Write Claim",
@@ -4781,8 +4644,7 @@
     },
     {
       "parameters": {
-        "amount": 2,
-        "jsCode": ""
+        "amount": 2
       },
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
@@ -4808,8 +4670,7 @@
           "mode": "list",
           "value": "431550013"
         },
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "alwaysOutputData": true,
       "id": "ac828f73-9bb4-4ba7-8d1f-9a0fabc091d6",
@@ -4846,8 +4707,7 @@
         "url": "=https://slack.com/api/conversations.history?channel={{ encodeURIComponent(((($('Read Step 2').first().json.s || {}).msg) || {}).ch || '') }}&latest={{ encodeURIComponent(((($('Read Step 2').first().json.s || {}).msg) || {}).ts || '') }}&inclusive=true&limit=1",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "slackApi",
-        "options": {},
-        "jsCode": ""
+        "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
