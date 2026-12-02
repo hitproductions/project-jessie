@@ -180,7 +180,7 @@ const uniq = bl => bl.every(b => { const a = (b.elements || []).map(e => e.actio
   const ro = v.blocks.find(b => b.block_id === 'room_other');
   const groups = ro && ro.element.option_groups;
   ok(groups && groups.length === 2 && groups[1].label.text === 'Booked – ask to use' && groups[1].options.map(o => o.value).join() === 'ask:P|Studio F,ask:P|Studio C'
-     && groups[1].options[0].text.text === 'Studio F · VO Recording, 2:00 PM–4:00 PM', 'a Dept Head: Studio F (VO Recording) and Studio C (Music Mixing) can be asked for - both lower', groups);
+     && ['Studio F · VO Recording, 2:00 PM–4:00 PM', 'Studio F · SONG / Jem Lim / DR, 2:00 PM–4:00 PM' /* SI v92: the title */].indexOf(groups[1].options[0].text.text) !== -1, 'a Dept Head: Studio F (VO Recording) and Studio C (Music Mixing) can be asked for - both lower', groups);
   ok(v.submit.text === 'Book' && JSON.parse(v.private_metadata).sub === 'Book', 'a free room too -> Book (sub kept for when a request is unpicked)');
   v = await step2(Object.assign({}, s, { requester: 'U08JL17A50A' }), RAres(['Studio 7'], [vo]));
   ok(!JSON.stringify(v).includes('ask:'), 'a Standard user: no priority requests');

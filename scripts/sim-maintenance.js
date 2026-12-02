@@ -10,8 +10,8 @@
 // Every name, email and Slack id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v91.json'), BS = L(process.argv[3], 'workflows/book-session-v137.json');
-const V90 = /v90 \(Howard, 2 Dec\)/.test(JSON.stringify(SI.nodes)), V91 = /v91 \(Howard\): every booked room/.test(JSON.stringify(SI.nodes));   // since v90 / v136 the type comes from Airtable (Tel, 2 Dec)
+const SI = L(process.argv[2], 'workflows/slack-interactions-v92.json'), BS = L(process.argv[3], 'workflows/book-session-v137.json');
+const V90 = /v90 \(Howard, 2 Dec\)/.test(JSON.stringify(SI.nodes)), V91 = /v91 \(Howard\): every booked room/.test(JSON.stringify(SI.nodes)), V92 = /v92 \(Howard, 2 Dec\): the booking's title/.test(JSON.stringify(SI.nodes));   // since v90 / v136 the type comes from Airtable (Tel, 2 Dec)
 const BS0 = L(process.argv[4], 'workflows/imported/book-session-v134-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 900))); } };
@@ -138,7 +138,7 @@ const toBook = async (rooms, extra, cache) => { cache = cache || (V90 ? CACHE_AT
     const el = v.blocks.find(b => b.block_id === 'maint_rooms').element, gs = el.option_groups || [];
     ok(!el.options && gs.length === 2 && gs[0].label.text === 'Available' && gs[1].label.text === 'Already booked – Ask to use', 'two sections: "Available", then "Already booked – Ask to use"', gs.map(g => g.label.text));
     const av = gs[1] ? gs[1].options.map(o => o.value) : [];
-    ok(av.join() === 'ask:P|Studio 7,ask:M|M1' && /^Studio 7 · VO Recording, 12:00 PM–5:00 PM$/.test(gs[1].options[0].text.text) && /^M1 · Rico$/.test(gs[1].options[1].text.text),
+    ok(av.join() === 'ask:P|Studio 7,ask:M|M1' && (V92 ? gs[1].options[0].text.text === 'Studio 7 · PANDA / Client / LT, 12:00 PM–5:00 PM' : /^Studio 7 · VO Recording, 12:00 PM–5:00 PM$/.test(gs[1].options[0].text.text)) && /^M1 · Rico$/.test(gs[1].options[1].text.text),
       'Studio 7 (someone else\'s booking) and M1 (a standing hold) - asked for by an IT booker with no authority, over a VO Recording', gs[1] && gs[1].options);
     if (V91) {
       ok(v.blocks.some(b => b.type === 'context' && b.elements[0].text === 'Taken then: Studio 2, Studio 7, Studio 8, M1, Likha'), 'v91: "Taken then" names every booked room - those asked for too (Studio 7, M1)', v.blocks.filter(b => b.type === 'context').map(b => b.elements[0].text));
@@ -146,6 +146,14 @@ const toBook = async (rooms, extra, cache) => { cache = cache || (V90 ? CACHE_AT
       const RA3 = Object.assign(OKRA(['M2', 'Studio 4']), { busy_detail: [BD('M2', [EVx('M2 - Tricia', 'UAP001', { start: '2026-12-09T00:00:00+08:00', end: '2026-12-10T00:00:00+08:00' })]), BD('Studio 4', [EVx('NET | PANDA | JL', 'UAP001', { start: '2026-12-09T00:00:00+08:00', end: '2026-12-10T00:00:00+08:00' })])] });
       const g3 = (await step2(S(), [RA3], CACHE_AT)).blocks.find(b => b.block_id === 'maint_rooms').element.option_groups[1].options.map(o => o.text.text);
       ok(g3.indexOf('M2 · Tricia, all day') !== -1 && g3.indexOf('Studio 4 · NET | PANDA | JL, all day') !== -1, 'v91: 12:00 AM to 12:00 AM reads "all day"; "M2 · Tricia" (the room not repeated)', g3);
+      if (V92) {
+        const RA4 = Object.assign(OKRA(['Studio 5', 'Studio 2']), { busy_detail: [BD('Studio 5', [EVx('STUDIO 5 - MAINTENANCE', 'UAP001', { stype: 'Event', start: '2026-12-09T10:30:00+08:00', end: '2026-12-09T15:00:00+08:00' })]),
+          BD('Studio 2', [EVx('NETDS-BAHA / JP - A VERY LONG PROJECT TITLE THAT GOES ON AND ON FOREVER', 'UAP001', { stype: 'Localization Dubbing', start: '2026-12-09T09:00:00+08:00', end: '2026-12-09T21:00:00+08:00' })])] });
+        const g4 = (await step2(S(), [RA4], CACHE_AT)).blocks.find(b => b.block_id === 'maint_rooms').element.option_groups[1].options.map(o => o.text.text);
+        ok(g4[1] === 'Studio 5 · MAINTENANCE, 10:30 AM–3:00 PM', 'v92: the title, not the type ("Studio 5 · MAINTENANCE", was "Studio 5 · Event"); the room not repeated', g4);
+        ok(g4[0].length <= 75 && /^Studio 2 · NETDS-BAHA \/ JP - A VERY.*…, 9:00 AM–9:00 PM$/.test(g4[0]), 'v92: a long title shortened with "…", the time always kept (75 characters)', g4[0]);
+        ok(['Build Step 2', 'Note Toggle'].every(nm => /v92 \(Howard, 2 Dec\): the booking's title/.test(node(SI, nm).parameters.jsCode)), 'v92: the same label in Note Toggle\'s copy (every booking type\'s "Booked – ask to use")');
+      }
     } else {
     ok(v.blocks.some(b => b.type === 'context' && /Taken then: Studio 2, Studio 8, Likha/.test(b.elements[0].text)), 'not askable, named as taken: two bookings (Likha), your own (Studio 8), nobody to ask (Studio 2)', v.blocks.filter(b => b.type === 'context').map(b => b.elements[0].text));
     ok(v.blocks.some(b => b.type === 'context' && /asked for on its own/.test(b.elements[0].text)) && v.submit.text === 'Book', 'a line says how a request works; Book', v.submit); }
