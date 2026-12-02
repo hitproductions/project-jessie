@@ -54,6 +54,22 @@ const CAL = 'c_re5mcrg9om0macp9doqhlsi83g@group.calendar.google.com';
     ok(body.unfurl_links === false && body.unfurl_media === false && (body.blocks || []).length === ab.blocks.length && body.channel === 'D1',
       'v77: the Booked DM is posted with unfurl_links / unfurl_media false (no Google Workspace preview), the card as built', body);
   }
+  if (SIV >= 96) {
+    console.log('Slack Interactions v96: the Changed card');
+    const RC = { viewId: 'V1', user: 'U1', meta: { ch: 'D1', ts: '5.5' }, b: { id: 'e1', d: '2026-12-29', s: '', e: '', r: 'M2', t: 'M2 - Howard TEST' },
+      n: { d: '2026-12-30', s: '', e: '', r: 'M2' } };
+    const FXr = require('./sim-fixture-rooms.js');
+    const cacheR = [{ json: { cache_key: 'jessie-reference', refreshed_at: new Date().toISOString(), payload: JSON.stringify({ rooms: FXr.rooms, sessionTypes: FXr.sessionTypes, bookers: FXr.bookers }) } }];
+    const am = await j1(si, 'After Move', [{ json: { status: 'MOVED', event_id: 'newev123', description: '' } }], { 'Read Change': [{ json: RC }], 'To Move': [{ json: {} }], 'Read Cache 7': cacheR });
+    const gl = 'https://www.google.com/calendar/event?eid=' + Buffer.from('newev123 ' + CAL).toString('base64').replace(/=+$/, '');
+    const want = '\n\n🔗 View booking: <' + gl + '|GCal> • <' + PB + '|Patchbay>';
+    ok(am.ok && am.card.startsWith('✅ *Changed.*') && am.card.endsWith(want), 'the Changed card ends with "🔗 View booking: GCal • Patchbay" - GCal the changed booking (built from its new id)', am.card);
+    ok(am.view.blocks[0].text.text === am.card && am.dmBlocks[0].text.text === am.card, 'the same on the form and in the DM (and the original message, through Fix Message)');
+    const ap = await j1(si, 'After Move', [{ json: { status: 'PARTIAL', event_id: 'newev123', description: '' } }], { 'Read Change': [{ json: RC }], 'To Move': [{ json: {} }], 'Read Cache 7': cacheR });
+    ok(ap.card.indexOf(want) !== -1 && /could not be removed/.test(ap.card), 'PARTIAL (the new booking made, the old not removed): the links, then the warning', ap.card);
+    const a0 = await j1(si, 'After Move', [{ json: { status: 'MOVED', event_id: '', description: '' } }], { 'Read Change': [{ json: RC }], 'To Move': [{ json: {} }], 'Read Cache 7': cacheR });
+    ok(!/GCal|Patchbay/.test(a0.card), 'no event id back -> no links (as before)', a0.card);
+  }
   console.log('\n' + pass + ' ok, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('  FAIL  crashed: ' + (e && e.stack || e)); process.exit(1); });

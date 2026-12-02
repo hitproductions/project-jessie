@@ -148,7 +148,7 @@ const j1 = async (...a) => (await run(...a))[0].json;
   const rc8 = await readC(sub('2027-10-17', '14:00', '16:00', 'Studio 8'));
   ok((await j1(si, 'To Move', [], { 'Read Change': [{ json: rc8 }], 'Read Cache 7': cache })).new_rooms === 'Studio 8', 'a new room -> passed');
   let am = await j1(si, 'After Move', [{ json: { status: 'MOVED', event_id: 'ev9' } }], { 'Read Change': [{ json: rc }], 'Read Cache 7': cache, 'To Move': [{ json: { new_summary: '' } }] });
-  ok(am.ok && am.view_id === 'V5' && am.nb.id === 'ev9' && am.card === '✅ *Changed.*\n\n*ORANGE / Jem Lim / HL*\n*Date:* Saturday, October 16, 2027\n*Time:* 3:00 PM – 5:00 PM\n*Room:* Studio 7'
+  ok(am.ok && am.view_id === 'V5' && am.nb.id === 'ev9' && am.card.replace(/\n\n🔗 View booking: [^\n]*$/, '') === '✅ *Changed.*\n\n*ORANGE / Jem Lim / HL*\n*Date:* Saturday, October 16, 2027\n*Time:* 3:00 PM – 5:00 PM\n*Room:* Studio 7'   /* SI v96: the links line after */
      && am.view.close.text === 'Done' && am.ts === '7.7', 'moved -> Changed (the card), the new id kept for the message');
   am = await j1(si, 'After Move', [{ json: { status: 'REJECTED', reason: 'ROOM_OCCUPIED', same_day_slots: [{ start: '2027-10-16T12:00:00+08:00', end: '2027-10-16T14:00:00+08:00' }, { start: '2027-10-16T17:00:00+08:00', end: '2027-10-16T19:00:00+08:00' }] } }],
     { 'Read Change': [{ json: rc }], 'Read Cache 7': cache, 'To Move': [{ json: { new_summary: '' } }] });

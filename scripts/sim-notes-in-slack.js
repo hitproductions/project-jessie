@@ -47,7 +47,7 @@ const EV = (id, desc) => ({ id, summary: 'TESTING-NOTES ONE / Jem Lim / HL', sta
   console.log('Changed (the form) - the replacement\'s note');
   const RC = { viewId: 'V1', user: 'U1', meta: { ch: 'D1', ts: '5.5' }, b: { id: 'e1', d: '2027-10-27', s: '18:00', e: '21:00', r: 'Studio F', t: 'TESTING-NOTES ONE / Jem Lim / HL' }, n: { d: '2027-10-28', s: '10:00', e: '12:00', r: 'Studio F' } };
   r = (await run(si, 'After Move', [{ json: { status: 'MOVED', event_id: 'e10', description: NEW } }], { 'Read Change': [{ json: RC }], 'To Move': [{ json: { new_summary: '' } }], 'Read Cache 7': cache }))[0].json;
-  ok(r.ok && /\*Notes:\*\nthis is a testing for notes\n\ntesting spaces$/.test(r.card), 'the Changed card ends with the note', r.card);
+  ok(r.ok && /\*Notes:\*\nthis is a testing for notes\n\ntesting spaces$/.test(r.card.replace(/\n\n🔗 View booking: [^\n]*$/, '')), 'the Changed card ends with the note (SI v96: then the links line)', r.card);
   const rm = mv.nodes.find(n => n.name === 'Return Moved').parameters.jsCode;
   const mo = new Function('$', rm)(n => ({ first: () => ({ json: n === 'Create Replacement' ? { id: 'e10', description: NEW } : { title: 'T', description: OLD } }) }))[0].json;
   ok(mo.description === NEW, 'Move v38 returns the replacement\'s description');
