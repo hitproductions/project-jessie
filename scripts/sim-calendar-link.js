@@ -69,6 +69,12 @@ const CAL = 'c_re5mcrg9om0macp9doqhlsi83g@group.calendar.google.com';
     ok(ap.card.indexOf(want) !== -1 && /could not be removed/.test(ap.card), 'PARTIAL (the new booking made, the old not removed): the links, then the warning', ap.card);
     const a0 = await j1(si, 'After Move', [{ json: { status: 'MOVED', event_id: '', description: '' } }], { 'Read Change': [{ json: RC }], 'To Move': [{ json: {} }], 'Read Cache 7': cacheR });
     ok(!/GCal|Patchbay/.test(a0.card), 'no event id back -> no links (as before)', a0.card);
+    if (SIV >= 97) {   // v97: no link preview under the Changed DM (as the Booked DM since v77)
+      const jb = si.nodes.find(n => n.name === 'DM Changed').parameters.jsonBody.replace(/^=\{\{\s*/, '').replace(/\s*\}\}$/, '');
+      const body = JSON.parse(new Function('$', 'return (' + jb + ');')(n => ({ first: () => ({ json: n === 'After Move' ? am : {} }) })));
+      ok(body.unfurl_links === false && body.unfurl_media === false && body.blocks === undefined ? false : body.unfurl_links === false && body.unfurl_media === false, 'v97: the Changed DM asks Slack for no link preview', body);
+      ok(!/View booking/.test(body.text) && /^✅ \*Changed\.\*/.test(body.text), 'v97: its notification text is the card without the links line', body.text);
+    }
   }
   console.log('\n' + pass + ' ok, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
