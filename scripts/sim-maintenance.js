@@ -10,7 +10,8 @@
 // Every name, email and Slack id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v89.json'), BS = L(process.argv[3], 'workflows/book-session-v135.json');
+const SI = L(process.argv[2], 'workflows/slack-interactions-v90.json'), BS = L(process.argv[3], 'workflows/book-session-v136.json');
+const V90 = /v90 \(Howard, 2 Dec\)/.test(JSON.stringify(SI.nodes));   // since v90 / v136 the type comes from Airtable (Tel, 2 Dec)
 const BS0 = L(process.argv[4], 'workflows/imported/book-session-v134-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 900))); } };
@@ -42,12 +43,12 @@ const ccOn = (W, REQ, evs) => { const CC = node(W, 'Check Conflicts').parameters
     'Client Cache': [{ use: true, gc: [], al: [], an: [], none: true }] };
   const $ = n => ({ first: () => ({ json: (outs[n] || [{}])[0] }), all: () => (outs[n] || []).map(j => ({ json: j })) });
   return new Function('$', '$input', CC)($, { first: () => ({ json: { items } }), all: () => [{ json: { items } }] })[0].json; };
-const toBook = async (rooms, extra, cache) => { const r2 = await read2(Object.assign({ maint_rooms: { maint_rooms_pick: ms(rooms) } }, extra || {}), S(), cache);
-  const prep = await j1(SI, 'To Prepare', [], { 'Read Step 2': [{ json: r2 }], 'Read Cache 3': cache || CACHE }); return { r2, prep }; };
+const toBook = async (rooms, extra, cache) => { cache = cache || (V90 ? CACHE_AT : CACHE); const r2 = await read2(Object.assign({ maint_rooms: { maint_rooms_pick: ms(rooms) } }, extra || {}), S(), cache);
+  const prep = await j1(SI, 'To Prepare', [], { 'Read Step 2': [{ json: r2 }], 'Read Cache 3': cache }); return { r2, prep }; };
 
 (async () => {
   console.log('Step 1: the booking type list');
-  for (const [nm, cache] of [['not in Airtable', CACHE], ['once Airtable has it', CACHE_AT]]) {
+  for (const [nm, cache] of (V90 ? [['in Airtable (Tel, 2 Dec)', CACHE_AT]] : [['not in Airtable', CACHE], ['once Airtable has it', CACHE_AT]])) {
     const s1 = (await run(SI, 'Build Step 1', [], { 'Check Signature': [{ json: { user: 'UIT001', triggerId: 'T1', channel: 'D1' } }], 'Read Cache': cache, 'Read Request': [{ json: { payload: { actions: [{ action_id: 'open_book', value: 'menu' }] } } }] }))[0].json;
     const g = s1.view.blocks.find(b => b.element && b.element.action_id === 'purpose_pick').element.option_groups;
     ok(g[0].label.text === 'Bookings' && g[0].options.map(o => o.value).join() === '__booth,Meeting,Event,Maintenance' && !g[1].options.some(o => o.value === 'Maintenance'),
@@ -106,8 +107,8 @@ const toBook = async (rooms, extra, cache) => { const r2 = await read2(Object.as
   }
   { const bk = await toBook(['Studio F']); const cr = ccOn(BS, bk.prep);
     ok(/internal/i.test(String(cr.bookingType || cr.booking_type || cr.final_booking_type || JSON.stringify(cr).match(/"(?:bookingType|booking_type)":"[^"]*"/) || '')), 'booked as Internal', Object.keys(cr).filter(k => /type/i.test(k)).map(k => [k, cr[k]]));
-    const c0 = ccOn(BS0, bk.prep);
-    ok(c0.verdict === 'REJECTED', 'v134 (live before): the same booking was refused - ' + c0.reason, { v: c0.verdict, why: c0.reason });
+    const c0 = ccOn(BS0, (await toBook(['Studio F'], {}, CACHE)).prep);   // v134 with no Airtable row (before Tel added it)
+    ok(c0.verdict === 'REJECTED', 'v134, before the Airtable row: the same booking was refused - ' + c0.reason, { v: c0.verdict, why: c0.reason });
     const bkA = await toBook(['Studio M'], {}, CACHE_AT); const cA = ccOn(BS, bkA.prep);
     ok(cA.verdict === 'CLEAR', 'once Airtable has Maintenance (no rooms listed in its row): still CLEAR', { v: cA.verdict, why: cA.reason, h: cA.human }); }
   { const CCtxt = node(BS, 'Check Conflicts').parameters.jsCode; const id = (CCtxt.match(/'Studio F':\s*'([^']+)'/) || [])[1];
@@ -125,6 +126,51 @@ const toBook = async (rooms, extra, cache) => { const r2 = await read2(Object.as
   for (const nm of ['Build Change', 'Read Change', 'To Move', 'After Move', 'Note Toggle', 'Build Change C']) {
     const js = node(SI, nm).parameters.jsCode;
     ok(/if \(K === 'maint'\) return \[notes\];/.test(js) && /typeKind\(String\(b\.st \|\| ''\)\) !== 'maint'/.test(js) && /typeKind\(T0\) === 'maint' \|\| roomAllowed/.test(js), nm + ': the Note only, no "What\'s it for?", every room');
+  }
+  if (V90) {
+    console.log('v90 / v136: "Already booked – Ask to use" (Howard, 2 Dec)');
+    const BD = (room, evs) => ({ room, events: evs });
+    const EVx = (title, ref, extra) => Object.assign({ id: 'e-' + title, title, start: '2026-12-09T12:00:00+08:00', end: '2026-12-09T17:00:00+08:00', allDay: false, recurring: false, stype: '', ref, team: [], bookedBy: '' }, extra || {});
+    const RA2 = Object.assign(OKRA(['Studio 7', 'M1', 'Likha', 'Studio 8', 'Studio 2']), { busy_detail: [
+      BD('Studio 7', [EVx('PANDA / Client / LT', 'UAP001', { stype: 'VO Recording' })]), BD('M1', [EVx('M1 - Rico', 'U8HOLD', { recurring: true })]),
+      BD('Likha', [EVx('LIKHA - A', 'UAP001'), EVx('LIKHA - B', 'U8HOLD')]), BD('Studio 8', [EVx('MINE / IT', 'UIT001')]), BD('Studio 2', [EVx('New Event', '')]) ] });
+    v = await step2(S(), [RA2], CACHE_AT);
+    const el = v.blocks.find(b => b.block_id === 'maint_rooms').element, gs = el.option_groups || [];
+    ok(!el.options && gs.length === 2 && gs[0].label.text === 'Available' && gs[1].label.text === 'Already booked – Ask to use', 'two sections: "Available", then "Already booked – Ask to use"', gs.map(g => g.label.text));
+    const av = gs[1] ? gs[1].options.map(o => o.value) : [];
+    ok(av.join() === 'ask:P|Studio 7,ask:M|M1' && /^Studio 7 · VO Recording, 12:00 PM–5:00 PM$/.test(gs[1].options[0].text.text) && /^M1 · Rico$/.test(gs[1].options[1].text.text),
+      'Studio 7 (someone else\'s booking) and M1 (a standing hold) - asked for by an IT booker with no authority, over a VO Recording', gs[1] && gs[1].options);
+    ok(v.blocks.some(b => b.type === 'context' && /Taken then: Studio 2, Studio 8, Likha/.test(b.elements[0].text)), 'not askable, named as taken: two bookings (Likha), your own (Studio 8), nobody to ask (Studio 2)', v.blocks.filter(b => b.type === 'context').map(b => b.elements[0].text));
+    ok(v.blocks.some(b => b.type === 'context' && /asked for on its own/.test(b.elements[0].text)) && v.submit.text === 'Book', 'a line says how a request works; Book', v.submit);
+    v = await step2(S(), [Object.assign({}, RA2, { free_rooms: [] })], CACHE_AT);
+    ok(v.submit && v.submit.text === 'Send request' && (v.blocks.find(b => b.block_id === 'maint_rooms').element.option_groups || []).length === 1, 'nothing free, booked rooms to ask for -> only that section, "Send request"', v.submit);
+    v = await step2(S({ series: { dates: ['2026-12-09', '2026-12-16'] } }), [RA2, RA2], CACHE_AT);
+    ok(!(v.blocks.find(b => b.block_id === 'maint_rooms').element.option_groups), 'a series: no requests (as for every booking type)');
+    let rr = await read2({ maint_rooms: { maint_rooms_pick: ms(['ask:P|Studio 7']) } }, S(), CACHE_AT);
+    ok(rr.valid && rr.ask === 'P' && rr.calTitle === 'STUDIO 7 - MAINTENANCE' && rr.prep.rooms === 'Studio 7' && rr.prep.request_ok === true, 'a booked room picked -> a request for it: "STUDIO 7 - MAINTENANCE", request_ok', { v: rr.valid, a: rr.ask, t: rr.calTitle, r: rr.prep && rr.prep.rooms });
+    v = await step2(S({ pre: { r: 'Studio F', mr: 'M2', bo: 'Studio A' } }), [OKRA([])], CACHE_AT);
+    ok(v.blocks.find(b => b.block_id === 'maint_rooms').element.initial_options.map(o => o.value).sort().join() === 'M2,Studio A,Studio F', 'typed in a DM ("maintenance in studio f and m2"): every room typed ticked to start', v.blocks.find(b => b.block_id === 'maint_rooms').element.initial_options);
+    rr = await read2({ maint_rooms: { maint_rooms_pick: ms(['ask:M|M1']) } }, S(), CACHE_AT);
+    ok(rr.valid && rr.ask === 'M' && rr.calTitle === 'M1 - MAINTENANCE', 'the M1 hold -> an M-booth request, "M1 - MAINTENANCE"', { a: rr.ask, t: rr.calTitle });
+    rr = await read2({ maint_rooms: { maint_rooms_pick: ms(['Studio F', 'ask:P|Studio 7']) } }, S(), CACHE_AT);
+    ok(!rr.valid && /asked for on its own/.test(rr.answer.errors.maint_rooms), 'a booked room with a free one -> "asked for on its own"', rr.answer && rr.answer.errors);
+    console.log('Book Session v136: Decide Preempt');
+    const DP = node(BS, 'Decide Preempt').parameters.jsCode;
+    const dp = REQ => { const cc = { verdict: 'REJECTED', reason: 'ROOM_OCCUPIED', conflicts: [{ id: 'inc1', room: 'Studio 7', summary: 'PANDA / Client / LT', description: 'Engineer: Ana Post | Booked by: Ana Post | ref: UAP001 | Dept: Audio Post\nSType: VO Recording' }] };
+      const outs = { 'When Executed by Another Workflow': [REQ], 'All Bookers': STAFF.map(f => ({ fields: f })) };
+      const $ = n => ({ first: () => ({ json: (outs[n] || [{}])[0] }), all: () => (outs[n] || []).map(j => ({ json: j })) });
+      return new Function('$', '$input', DP)($, { first: () => ({ json: cc }), all: () => [{ json: cc }] })[0].json; };
+    const RQ = st => ({ request_ok: true, session_type: st, rooms: 'Studio 7', summary: 'STUDIO 7 - MAINTENANCE', start_iso: '2026-12-09T13:00:00+08:00', end_iso: '2026-12-09T16:00:00+08:00',
+      description: 'Booked by: Ivan Tech | ref: UIT001 | Dept: IT', authority: '', reference_data: JSON.stringify({ preemptionRanks: { 'VO Recording': 50 } }) });
+    let o = dp(RQ('Maintenance'));
+    ok(o.offer === true && o.open && o.open.approver === 'UAP001' && o.open.room === 'Studio 7' && o.open.reqType === 'Maintenance', 'Maintenance, no authority, no rank -> the request opens (Ana Post asked)', o);
+    o = dp(RQ('VO Recording'));
+    ok(o.offer === false && o.preemptReason === 'NOT_AUTHORIZED', 'any other type: the rules as before (NOT_AUTHORIZED)', o.preemptReason);
+    o = dp(Object.assign(RQ('Maintenance'), { description: 'Booked by: Ana Post | ref: UAP001' }));
+    ok(o.offer === false && o.preemptReason === 'SELF_BOOKING', 'your own booking is never a request (as before)', o.preemptReason);
+    const n136 = node(BS, 'Check Conflicts').parameters.jsCode;
+    ok(!/_types\.push\('Maintenance'\)/.test(n136) && /maintenance/.test(n136), 'Book Session: the type comes from Airtable now (no code copy); the Maintenance rules stay');
+    ok(!/\[opt\('Maintenance'\)\]/.test(node(SI, 'Build Step 1').parameters.jsCode), 'Book a room: Maintenance read from Airtable (no code copy)');
   }
   console.log('\n' + pass + ' ok, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
