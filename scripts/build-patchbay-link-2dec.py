@@ -4,7 +4,7 @@
 Howard, 2 Dec: the goal is to stop looking things up in Google Calendar and use Patchbay's Studio Board (the company's own board, which
 reads the KDC Bookings calendar). Patchbay keeps its view in the browser (the last view reopens; the address never changes), so a link
 cannot open a given day or room yet - that waits on Patchbay reading the address. As a proof of concept the Booked card's link
-"🔗 Check your booking in GCal" (v76 / v78) becomes "🔗 View on Patchbay" - the board's address, shown when the GCal link was (once Book Session confirms the event).
+"🔗 Check your booking in GCal" (v76 / v78) stays, and "🔗 View booking in Patchbay" (the board's address) goes under it - both once Book Session confirms the event (Howard: keep GCal for now).
 """
 import json
 import os
@@ -16,10 +16,11 @@ si = json.load(open(W("imported/slack-interactions-v93-imported.json")))
 nd = next(x for x in si["nodes"] if x["name"] == "After Book")
 a = ("const cardL = card + (/^https:\\/\\/(?:www\\.)?google\\.com\\/calendar\\/event\\?eid=[A-Za-z0-9_-]+$/.test(_gl) ? "
      "'\\n\\n🔗 <' + _gl + '|Check your booking in GCal>'   /* v78 (Howard) */ : '');")
-b = ("// v94 (Howard, 2 Dec): Patchbay's Studio Board instead of Google Calendar (a proof of concept - it opens the board's last view;\n"
+b = ("// v94 (Howard, 2 Dec): Patchbay's Studio Board beside Google Calendar (a proof of concept - it opens the board's last view;\n"
      "// a day / room in the address once Patchbay reads it)\n"
      "const PATCHBAY = '" + PATCHBAY + "';\n"
-     "const cardL = card + (/^https:\\/\\/(?:www\\.)?google\\.com\\/calendar\\/event\\?eid=[A-Za-z0-9_-]+$/.test(_gl) ? '\\n\\n🔗 <' + PATCHBAY + '|View on Patchbay>' : '');   // as v78: only once the event is confirmed (Book Session's link)")
+     "const cardL = card + (/^https:\\/\\/(?:www\\.)?google\\.com\\/calendar\\/event\\?eid=[A-Za-z0-9_-]+$/.test(_gl) ? '\\n\\n🔗 <' + _gl + '|Check your booking in GCal>'   /* v78 (Howard) */\n"
+     "  + '\\n🔗 <' + PATCHBAY + '|View booking in Patchbay>' : '');   // v94: the GCal link kept, Patchbay under it - once the event is confirmed")
 js = nd["parameters"]["jsCode"]
 assert js.count(a) == 1, js.count(a)
 nd["parameters"]["jsCode"] = js.replace(a, b)
