@@ -6,10 +6,10 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        48,
-        336
+        5664,
+        784
       ],
-      "id": "23b8807b-dc18-4a80-8a46-2cae998c526e",
+      "id": "b5bb3e11-a0e9-4667-91f2-829f7805c44e",
       "name": "Post Test Button"
     },
     {
@@ -26,10 +26,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        288,
-        336
+        5904,
+        784
       ],
-      "id": "370b74b4-02f3-4a53-b714-fe2aee6fa45f",
+      "id": "99789e50-021e-4836-8849-f01b71a7d26f",
       "name": "Send Button",
       "credentials": {
         "slackApi": {
@@ -51,10 +51,10 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
-        48,
-        816
+        5664,
+        1264
       ],
-      "id": "76ed9816-1fec-4668-9800-338fc7ef53f1",
+      "id": "aacbec5a-8c3d-4632-be6c-825d49f5aa05",
       "name": "Slack Interactions",
       "webhookId": "6f1d2c1e-4a7b-4c0e-9a51-1e2f3a4b5c6d"
     },
@@ -65,10 +65,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        272,
-        816
+        5888,
+        1264
       ],
-      "id": "9afa2056-65d6-4e84-b7c8-145353ec373b",
+      "id": "f8f5bec6-0c86-4205-8377-2e5f4ec102e0",
       "name": "Read Request"
     },
     {
@@ -78,10 +78,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        464,
-        816
+        6080,
+        1264
       ],
-      "id": "89887af1-e771-4965-8e92-f49a75817531",
+      "id": "d91c411c-0a02-4f18-81af-64b61b423d49",
       "name": "To Sign"
     },
     {
@@ -98,10 +98,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        672,
-        816
+        6288,
+        1264
       ],
-      "id": "c360dc91-1f12-4540-9053-bf6d2ee09678",
+      "id": "258ec7b0-824f-410d-ab59-75095e782d63",
       "name": "Signature"
     },
     {
@@ -111,10 +111,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        864,
-        816
+        6480,
+        1264
       ],
-      "id": "2b5a9674-23a6-4ccd-a07a-7844f2cce6b1",
+      "id": "3b0cfa08-92f3-471c-bd4b-5d8af9a83def",
       "name": "Check Signature"
     },
     {
@@ -126,10 +126,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1088,
-        816
+        6704,
+        1264
       ],
-      "id": "80a633bb-0fd7-4d12-9401-63d932c2bb59",
+      "id": "be77afe8-7747-4d2f-92ce-d5d42441cc5b",
       "name": "Route"
     },
     {
@@ -142,10 +142,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        112
+        6944,
+        560
       ],
-      "id": "3adafd5c-8e59-4bc7-8414-a8682eeabd5c",
+      "id": "a39278fa-d587-4416-886c-f99019dd70f2",
       "name": "Refuse"
     },
     {
@@ -155,10 +155,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1568,
-        112
+        7184,
+        560
       ],
-      "id": "815c2ae5-d6ed-4957-90ac-c4b765756121",
+      "id": "fea0b0ec-fa68-45f7-80fc-c06cd575e81f",
       "name": "Report Refused"
     },
     {
@@ -175,10 +175,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1808,
-        112
+        7424,
+        560
       ],
-      "id": "252e1b67-7268-4be7-9931-9ea66adc483b",
+      "id": "c778591a-dfeb-48e4-bfd8-4911d37cf9b9",
       "name": "DM Refused",
       "credentials": {
         "slackApi": {
@@ -198,10 +198,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        256
+        6944,
+        704
       ],
-      "id": "3236c9e7-c726-4101-b879-3eeb65899cc4",
+      "id": "00cfd8d2-70dd-4e6f-a9d6-f01392c3071b",
       "name": "Ack Click"
     },
     {
@@ -211,10 +211,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1568,
-        256
+        7184,
+        704
       ],
-      "id": "1beade63-9985-4333-9fa4-176804efa86d",
+      "id": "d4807465-5773-4098-bd88-76824dbc37fb",
       "name": "Build Form"
     },
     {
@@ -231,10 +231,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1808,
-        256
+        7424,
+        704
       ],
-      "id": "ca291cca-5e2f-4e01-af4e-53d1070971bc",
+      "id": "c25458f6-8591-4eb9-a09d-891e6ffab3f2",
       "name": "Open Form",
       "credentials": {
         "slackApi": {
@@ -251,10 +251,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2048,
-        256
+        7664,
+        704
       ],
-      "id": "36efd367-6766-45db-8a56-e05d741d9f70",
+      "id": "b3eb295c-2828-4b85-bd36-b577f61560d3",
       "name": "Report Open"
     },
     {
@@ -271,10 +271,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2288,
-        256
+        7904,
+        704
       ],
-      "id": "528d7c85-8c00-49e3-a427-cdfb06f68b64",
+      "id": "249c99c7-fb08-4f52-b990-eb966ab8e965",
       "name": "DM Open Failed",
       "credentials": {
         "slackApi": {
@@ -291,10 +291,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1328,
-        400
+        6944,
+        848
       ],
-      "id": "e4c44e37-e0d3-46ea-926a-be0acc8d9fe1",
+      "id": "afefe320-583a-40a0-8c5b-d22f170fbde6",
       "name": "Read Submission"
     },
     {
@@ -308,10 +308,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1568,
-        400
+        7184,
+        848
       ],
-      "id": "912d2693-8c67-445e-8524-6b3ef386e63d",
+      "id": "1f61a554-c696-43e0-9dc7-ea801a3ea2f8",
       "name": "Answer Working"
     },
     {
@@ -321,10 +321,10 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        1808,
-        400
+        7424,
+        848
       ],
-      "id": "fe0a186f-d45e-4b63-a337-c247f02668b8",
+      "id": "e719de07-26f7-4ab8-9957-5a22a6d94625",
       "name": "Pretend Work",
       "webhookId": "d3672119-dc42-4630-9d78-b345a42df333"
     },
@@ -342,10 +342,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2048,
-        400
+        7664,
+        848
       ],
-      "id": "068b60f0-c6d4-4570-9945-fa8bab4f5c75",
+      "id": "1581ffc1-16c3-428c-8e16-abaf46847b48",
       "name": "Update Form",
       "credentials": {
         "slackApi": {
@@ -362,10 +362,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        400
+        7904,
+        848
       ],
-      "id": "308f1c4e-3425-43e6-97ca-82d5f7c7a49c",
+      "id": "4ec5def7-d6e5-4ad4-bdaf-a44b38e8f595",
       "name": "Report"
     },
     {
@@ -382,10 +382,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2528,
-        400
+        8144,
+        848
       ],
-      "id": "9861902f-99a7-4997-a9e7-e9900bbc1e4f",
+      "id": "60558f12-bef3-4f88-87c5-e0d00675ae8d",
       "name": "DM Result",
       "credentials": {
         "slackApi": {
@@ -405,10 +405,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        544
+        6944,
+        992
       ],
-      "id": "5bcaee7c-de33-4b27-b0a9-f1b7901ebddd",
+      "id": "b91f1ab6-44f5-4788-89f3-efdfec2ad8bb",
       "name": "Ack Other"
     },
     {
@@ -421,10 +421,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        720
+        6944,
+        1168
       ],
-      "id": "5623fda3-8828-40ea-a8a2-52f2910ab532",
+      "id": "afb1491e-dbbf-416f-b6be-061d74f28401",
       "name": "Ack Book"
     },
     {
@@ -450,10 +450,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1568,
-        720
+        7184,
+        1168
       ],
-      "id": "5a3929ce-ff17-433f-9bce-d90b1e7473b5",
+      "id": "6d63b529-d953-4a59-bca2-8908c1f224c1",
       "name": "Read Cache",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -466,10 +466,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1808,
-        720
+        7424,
+        1168
       ],
-      "id": "e5a003ad-fbbf-48e9-8c09-f63b32b85523",
+      "id": "6b329031-cf63-432e-99f0-cd08051badd6",
       "name": "Build Step 1"
     },
     {
@@ -486,10 +486,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2048,
-        720
+        7664,
+        1168
       ],
-      "id": "160037a5-071c-4cd8-8548-8c517b9ccd09",
+      "id": "1f94be99-ba5c-45b3-9748-a3fab0d18327",
       "name": "Open Step 1",
       "credentials": {
         "slackApi": {
@@ -506,10 +506,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        720
+        7904,
+        1168
       ],
-      "id": "7b32c4cd-4954-477c-b0af-31cde9aaaf5c",
+      "id": "915dc20d-c052-45bc-907c-a24866d9acc4",
       "name": "Report Open 1"
     },
     {
@@ -526,10 +526,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2528,
-        720
+        8144,
+        1168
       ],
-      "id": "31c236ce-2ff5-41a4-b4ce-5915b28e16d6",
+      "id": "80f68504-f30d-43e1-8709-0ce7df416769",
       "name": "DM Open 1 Failed",
       "credentials": {
         "slackApi": {
@@ -546,10 +546,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1328,
-        896
+        6944,
+        1344
       ],
-      "id": "238a586b-f8e0-4818-be04-0650cf37da5b",
+      "id": "b444a9de-6c79-46a6-a827-2057790a60a4",
       "name": "Read Step 1"
     },
     {
@@ -563,10 +563,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1568,
-        896
+        7184,
+        1344
       ],
-      "id": "ce7dcc64-612f-4984-bd3c-fe093a3afe65",
+      "id": "a9c7721c-4b11-4ca0-8081-0728ba096732",
       "name": "Answer Step 1"
     },
     {
@@ -597,10 +597,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1808,
-        896
+        7424,
+        1344
       ],
-      "id": "4e4fdd24-8472-41fa-b130-fc80f01a506a",
+      "id": "5c62a8d8-d886-4397-9994-eea8c818c5bd",
       "name": "Step 1 OK?"
     },
     {
@@ -626,10 +626,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        2048,
-        880
+        7664,
+        1328
       ],
-      "id": "b7b45b3b-3af3-4de6-8343-7d5b3b94d080",
+      "id": "2b3b1205-0b7a-4b2a-b976-eb86411ffcc5",
       "name": "Read Cache 2",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -642,10 +642,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        880
+        7904,
+        1328
       ],
-      "id": "e5e262b3-6226-43ea-9165-b59908a9e4ad",
+      "id": "d004e6ee-8d13-4719-9b9e-3d781888ef34",
       "name": "To Room Availability"
     },
     {
@@ -662,10 +662,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2528,
-        880
+        8144,
+        1328
       ],
-      "id": "35459a62-0b46-4358-8a87-f5aaf5bad041",
+      "id": "d05aa9d9-5a2a-480a-aa99-e983bc9d1eea",
       "name": "Room Availability",
       "onError": "continueRegularOutput"
     },
@@ -676,10 +676,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2896,
-        880
+        8512,
+        1328
       ],
-      "id": "0be2aa46-0cd3-437e-87da-c7fa9499b287",
+      "id": "b5366858-666e-4ebb-abe6-daf2589a8506",
       "name": "Build Step 2"
     },
     {
@@ -696,10 +696,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3008,
-        880
+        8624,
+        1328
       ],
-      "id": "15ddea38-a219-4b71-a6f0-4cd673307b0f",
+      "id": "6b8a5ede-6867-490f-aaff-b0a5ce7c0860",
       "name": "Show Step 2",
       "credentials": {
         "slackApi": {
@@ -732,10 +732,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1328,
-        1072
+        6944,
+        1520
       ],
-      "id": "d5ea4348-3c50-4c8e-95f0-1aa341ec6656",
+      "id": "fddad71e-315a-4e04-9c46-b2bd6d88abd3",
       "name": "Read Cache 3",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -748,10 +748,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1568,
-        1072
+        7184,
+        1520
       ],
-      "id": "772c672a-a3e4-491f-8b98-bb324e31ecf3",
+      "id": "83675634-8f20-44e3-9462-17b7b70a79c1",
       "name": "Read Step 2"
     },
     {
@@ -765,10 +765,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1808,
-        1072
+        7424,
+        1520
       ],
-      "id": "f8255888-4bc7-47f1-8986-2ab0a13c7bb6",
+      "id": "984a3e1a-579c-4d84-9c79-9230ce16f73b",
       "name": "Answer Step 2"
     },
     {
@@ -799,10 +799,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2048,
-        1072
+        7664,
+        1520
       ],
-      "id": "1c301666-62f6-4cb7-a69a-25e589af3f92",
+      "id": "10bc6a35-12a0-4c5b-90ea-553834f0fdc3",
       "name": "Step 2 OK?"
     },
     {
@@ -812,10 +812,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        1056
+        7904,
+        1504
       ],
-      "id": "5d611722-55b9-4e2d-8f10-db908cc6bdc9",
+      "id": "f3aa53e1-337b-4457-bb2a-31c7307b7211",
       "name": "To Prepare"
     },
     {
@@ -832,10 +832,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2528,
-        1056
+        8144,
+        1504
       ],
-      "id": "732887ef-c0cc-413e-aa7b-3b9b9c74eddf",
+      "id": "be620532-918c-492a-b9f5-35e2be9d0a2e",
       "name": "Prepare",
       "onError": "continueRegularOutput"
     },
@@ -846,10 +846,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2768,
-        1056
+        8384,
+        1504
       ],
-      "id": "ca64616a-3352-428f-8921-ad6d6736f20f",
+      "id": "02e40757-65ce-4506-89cc-ad0143a4616c",
       "name": "After Prepare"
     },
     {
@@ -880,10 +880,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3008,
-        1056
+        8624,
+        1504
       ],
-      "id": "c066b818-fb30-44dd-bd54-16c8cd32f9d2",
+      "id": "05bd5184-1510-43d0-8033-d9fef7e3e2b2",
       "name": "Prepared?"
     },
     {
@@ -893,10 +893,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3248,
-        1024
+        8864,
+        1472
       ],
-      "id": "1c1b96e5-400b-42f3-9e3d-3b80ebcf6773",
+      "id": "7954e53c-4206-452f-bc44-14d408adaef4",
       "name": "To Book"
     },
     {
@@ -913,10 +913,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        3488,
-        1024
+        9104,
+        1472
       ],
-      "id": "bfb7b871-2182-43e2-8869-08e42228689a",
+      "id": "70684646-509c-4982-b67d-f126ce9d6393",
       "name": "Book",
       "onError": "continueRegularOutput"
     },
@@ -927,10 +927,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3728,
-        1024
+        9344,
+        1472
       ],
-      "id": "23293819-87fd-4241-ac87-73d65315e325",
+      "id": "96f35f59-e71d-48f2-83f6-a291b79bc29e",
       "name": "After Book"
     },
     {
@@ -947,10 +947,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3968,
-        1024
+        9584,
+        1472
       ],
-      "id": "8ccc83d2-d5eb-446f-9116-9ac06050434c",
+      "id": "52f7dfff-5adb-4782-826e-dfdbd965e35c",
       "name": "Show Result",
       "credentials": {
         "slackApi": {
@@ -988,10 +988,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        4208,
-        1024
+        9824,
+        1472
       ],
-      "id": "c3439e98-f30b-4fcb-a118-ed6ca67ba702",
+      "id": "11dee52c-b7f3-4e0e-b3a9-2124da3bbe50",
       "name": "Booked?"
     },
     {
@@ -1008,10 +1008,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4448,
-        992
+        10064,
+        1440
       ],
-      "id": "f8df0984-e909-422c-bbc2-9c476cbf4c03",
+      "id": "21ffea61-1dba-4ffb-8f10-c7b552ebfbb9",
       "name": "DM Booked",
       "credentials": {
         "slackApi": {
@@ -1035,10 +1035,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3248,
-        1136
+        8864,
+        1584
       ],
-      "id": "761616db-ec27-4c96-a6cf-209d6e9fc31e",
+      "id": "4c038a70-09f7-478f-8f76-568b89b58844",
       "name": "Show Question",
       "credentials": {
         "slackApi": {
@@ -1076,10 +1076,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2400,
-        944
+        8016,
+        1392
       ],
-      "id": "4c489b92-469b-48a2-9df6-af59580c6c57",
+      "id": "5ab21358-2bf4-4078-985c-f031c83a976d",
       "name": "Series?"
     },
     {
@@ -1089,10 +1089,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2528,
-        880
+        8144,
+        1328
       ],
-      "id": "96f25e05-0f6b-4a3c-a914-6d4b265cfd31",
+      "id": "9f947ea0-c348-420c-9668-46a0eec7a6b1",
       "name": "To Prepare Series"
     },
     {
@@ -1109,10 +1109,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2768,
-        880
+        8384,
+        1328
       ],
-      "id": "5895a175-2f99-41d8-b48a-a3ace56a08a4",
+      "id": "0ee1f501-4777-42b8-9c4d-d853da672bd1",
       "name": "Prepare Series",
       "onError": "continueRegularOutput"
     },
@@ -1123,10 +1123,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3008,
-        880
+        8624,
+        1328
       ],
-      "id": "cf5c2b72-4412-46a3-a099-d61254a73281",
+      "id": "e3366a40-c207-4311-9b0a-2c7f60b5e4ab",
       "name": "After Prepare Series"
     },
     {
@@ -1143,10 +1143,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3248,
-        880
+        8864,
+        1328
       ],
-      "id": "d813fbac-1529-480c-ad94-67e440ded17a",
+      "id": "7c92f3ca-41ec-4dab-951d-9e01a2a9bb61",
       "name": "Show Series Step",
       "credentials": {
         "slackApi": {
@@ -1166,10 +1166,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2528,
-        1184
+        8144,
+        1632
       ],
-      "id": "1b25575f-05f5-459e-98eb-140db0f831ee",
+      "id": "3d5d2577-bea9-4b90-a887-7c1b7796888f",
       "name": "Get Source",
       "credentials": {
         "slackApi": {
@@ -1186,10 +1186,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2640,
-        1184
+        8256,
+        1632
       ],
-      "id": "d1351c34-487a-41b4-a68a-6ab24bb4756e",
+      "id": "61c3c5e7-d26c-4c1c-804d-57521e15b16d",
       "name": "Mark Source"
     },
     {
@@ -1220,10 +1220,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2768,
-        1184
+        8384,
+        1632
       ],
-      "id": "189831dd-4904-4ac3-9604-f93f06c58146",
+      "id": "c8feb7e2-3ec1-4c4a-a483-82f99d4e6407",
       "name": "Source Shown?"
     },
     {
@@ -1240,10 +1240,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2880,
-        1232
+        8496,
+        1680
       ],
-      "id": "3b84e91e-b1dc-40bc-b644-d402093c042b",
+      "id": "a3221b0a-ed29-47df-a1a8-f1a80474b81e",
       "name": "Show Source",
       "credentials": {
         "slackApi": {
@@ -1260,10 +1260,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4208,
-        1152
+        9824,
+        1600
       ],
-      "id": "03214197-9ab2-44e8-a381-741e6f9c8e4f",
+      "id": "1c37dfce-deea-4ab5-86c1-7e75c900af2c",
       "name": "Source Done"
     },
     {
@@ -1280,10 +1280,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4448,
-        1152
+        10064,
+        1600
       ],
-      "id": "d05ef1c7-6979-4da4-b6fa-cce10caeeb87",
+      "id": "0dec720c-6e13-4f70-bb3e-f211f0ea793d",
       "name": "Update Source",
       "credentials": {
         "slackApi": {
@@ -1300,10 +1300,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4688,
-        992
+        10304,
+        1440
       ],
-      "id": "0e6ac922-811f-4961-80aa-8590f4fdeebc",
+      "id": "6212bdc3-9aca-4ddb-984c-f58eacaa0941",
       "name": "Booked Notices"
     },
     {
@@ -1320,10 +1320,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4928,
-        992
+        10544,
+        1440
       ],
-      "id": "506c99f4-28cc-498d-8299-9f8342abb8d7",
+      "id": "a655b117-c1a6-4c27-9cac-8363e8bed877",
       "name": "Send Booked Notices",
       "credentials": {
         "slackApi": {
@@ -1340,10 +1340,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1328,
-        2064
+        6944,
+        2512
       ],
-      "id": "5118c0fb-90cc-4684-a5d7-938cc3a1499f",
+      "id": "3bd7b73b-9333-4215-a215-074a12750364",
       "name": "Read Series Confirm"
     },
     {
@@ -1357,10 +1357,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1568,
-        2064
+        7184,
+        2512
       ],
-      "id": "33c2e654-2cb2-4386-bc18-2f1a2464bb74",
+      "id": "a35ea189-3b0b-4d83-b869-5e55a422a3c8",
       "name": "Answer Series"
     },
     {
@@ -1386,10 +1386,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1808,
-        2064
+        7424,
+        2512
       ],
-      "id": "869e947b-eeb1-4287-86db-8bb9b28f5c48",
+      "id": "7ef8d6b9-e196-470f-935b-5415dfa8eb45",
       "name": "Read Saved Series",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -1402,10 +1402,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2048,
-        2064
+        7664,
+        2512
       ],
-      "id": "72bdb15d-4f0f-474c-ba51-91279cf6e3f3",
+      "id": "20e2137b-3113-4952-bdf3-1ccc3476ad09",
       "name": "To Book Series"
     },
     {
@@ -1436,10 +1436,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2288,
-        2064
+        7904,
+        2512
       ],
-      "id": "b8a5bfef-b9d4-4bfe-8ec5-ddc790a0bc6b",
+      "id": "3cb2873f-ffad-42e2-a0ae-b300f408a1c4",
       "name": "Series Go?"
     },
     {
@@ -1456,10 +1456,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2528,
-        2048
+        8144,
+        2496
       ],
-      "id": "5266428b-2bfe-4038-8163-6550f80b3168",
+      "id": "afd0436f-3f34-4e8b-a404-b271dfa8c6fa",
       "name": "Book Series",
       "onError": "continueRegularOutput"
     },
@@ -1470,10 +1470,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2768,
-        2064
+        8384,
+        2512
       ],
-      "id": "0440b360-9433-4c91-a7f6-bc3f1ed5a8fa",
+      "id": "e28a3f4f-8a22-4db4-bc7e-4b5c15980e73",
       "name": "After Book Series"
     },
     {
@@ -1490,10 +1490,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3008,
-        2064
+        8624,
+        2512
       ],
-      "id": "9f51b62e-7b03-44f1-8bce-d5a4598f5186",
+      "id": "9e27f77d-e711-420b-b4dd-3197529bb0b1",
       "name": "Show Series Result",
       "credentials": {
         "slackApi": {
@@ -1517,10 +1517,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3248,
-        2064
+        8864,
+        2512
       ],
-      "id": "98fb94a0-5d53-4b86-ae94-584b28c06dae",
+      "id": "58abaf34-144a-4e6f-83ca-7a6574af5e56",
       "name": "DM Series",
       "credentials": {
         "slackApi": {
@@ -1553,10 +1553,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1920,
-        2192
+        7536,
+        2640
       ],
-      "id": "4fd18880-5f2d-41cf-9d59-3cbaa9fbfad8",
+      "id": "8121a99b-fd02-462d-a501-a212dc600d02",
       "name": "Read Cache 8",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -1569,10 +1569,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3488,
-        2064
+        9104,
+        2512
       ],
-      "id": "9ba8fc21-cd3b-48a3-a029-3cde05fe3656",
+      "id": "eff83c75-6ca1-440d-972d-04ff4a29330a",
       "name": "Series Notices"
     },
     {
@@ -1589,10 +1589,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3728,
-        2064
+        9344,
+        2512
       ],
-      "id": "c5344020-5334-4711-9ac0-9d55075a6eaf",
+      "id": "5336e342-a7e9-46ad-969e-ade27608009d",
       "name": "Send Series Notices",
       "credentials": {
         "slackApi": {
@@ -1612,10 +1612,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1568,
-        2272
+        7184,
+        2720
       ],
-      "id": "1af9f7db-8841-453f-9a97-8f492f190da1",
+      "id": "4d59c7a9-09a1-4d18-8803-d2422505bfbd",
       "name": "Get Source Series",
       "credentials": {
         "slackApi": {
@@ -1632,10 +1632,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1680,
-        2272
+        7296,
+        2720
       ],
-      "id": "fa89b60d-9e7b-4539-ba6b-207f61a62138",
+      "id": "f46602fd-6486-4167-86da-6dc3568a44f0",
       "name": "Mark Source Series"
     },
     {
@@ -1666,10 +1666,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1808,
-        2272
+        7424,
+        2720
       ],
-      "id": "06e1b466-bbbf-402b-acf3-c66321bc0ebd",
+      "id": "a78d4b42-d233-444c-ab1c-87b05ea5b981",
       "name": "Series Source Shown?"
     },
     {
@@ -1686,10 +1686,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1920,
-        2320
+        7536,
+        2768
       ],
-      "id": "a1de7fed-90dd-492f-9bc6-52f00413c262",
+      "id": "8a3550b5-aed9-4d07-bdde-878262315904",
       "name": "Show Source Series",
       "credentials": {
         "slackApi": {
@@ -1706,10 +1706,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3248,
-        2272
+        8864,
+        2720
       ],
-      "id": "97abe9ae-4cf4-4313-9320-3e3ebd69a28b",
+      "id": "5a5122a3-14bc-4e11-8817-9a37c4df6c8c",
       "name": "Source Done Series"
     },
     {
@@ -1726,10 +1726,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3488,
-        2272
+        9104,
+        2720
       ],
-      "id": "34b6a6f3-5e67-4159-ab4c-6ae912944c56",
+      "id": "dc9db376-27e7-42ad-8796-ce7797233fe6",
       "name": "Update Source Series",
       "credentials": {
         "slackApi": {
@@ -1749,10 +1749,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        1264
+        6944,
+        1712
       ],
-      "id": "08d57583-a99f-4e07-a161-2f034a2b4f6d",
+      "id": "dbc31a09-1896-401e-8e31-89e27b1ea985",
       "name": "Ack My Bookings"
     },
     {
@@ -1778,10 +1778,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1568,
-        1264
+        7184,
+        1712
       ],
-      "id": "fa09b29f-9596-4a88-a607-c9eaf8924156",
+      "id": "7fb4b635-c3c2-4dfc-ab29-ba8e6269e2c1",
       "name": "Read Cache 4",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -1794,10 +1794,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1808,
-        1264
+        7424,
+        1712
       ],
-      "id": "db95677c-41fb-4dfe-b2e5-63af5946e24f",
+      "id": "7db62642-027b-4437-946d-51a58b9ee70e",
       "name": "My Window"
     },
     {
@@ -1810,10 +1810,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2048,
-        1264
+        7664,
+        1712
       ],
-      "id": "7076e379-6997-4de5-9c15-abe6ec876152",
+      "id": "c6ae8dbf-cf6d-4923-9c8f-dc5ac68208bc",
       "name": "List My Events",
       "credentials": {
         "googleCalendarOAuth2Api": {
@@ -1830,10 +1830,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        1264
+        7904,
+        1712
       ],
-      "id": "6c08850b-9df3-4e7d-ab8c-100055fdac41",
+      "id": "c9e6c204-8e42-4399-ac74-95b894edbacb",
       "name": "Render My Bookings"
     },
     {
@@ -1864,10 +1864,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2528,
-        1264
+        8144,
+        1712
       ],
-      "id": "d4a5e9c8-e450-4cb3-87e6-9763927260fa",
+      "id": "0a5e0881-9340-4f49-9ca2-d77e92083792",
       "name": "Page?"
     },
     {
@@ -1884,10 +1884,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2768,
-        1216
+        8384,
+        1664
       ],
-      "id": "437b1e73-0f42-44b3-b1f6-b8db4748d004",
+      "id": "cdd864be-72f0-4147-aa00-e22a097d54e9",
       "name": "Update List",
       "credentials": {
         "slackApi": {
@@ -1911,10 +1911,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2768,
-        1312
+        8384,
+        1760
       ],
-      "id": "db970d2f-2eb8-4b60-9d07-10f9d211199e",
+      "id": "cb0e36eb-ec09-4e49-b839-ec97f47e2f81",
       "name": "Post List",
       "credentials": {
         "slackApi": {
@@ -1931,10 +1931,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3008,
-        1264
+        8624,
+        1712
       ],
-      "id": "d09e4c50-a832-4ea4-9ada-787a062a3853",
+      "id": "04868fe6-8cd0-4a9b-91d0-a784ea7093a2",
       "name": "Report List"
     },
     {
@@ -1951,10 +1951,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3248,
-        1264
+        8864,
+        1712
       ],
-      "id": "7418b759-8f14-4295-be4e-d75a70078018",
+      "id": "0dfdb9df-b1c0-49b5-bbef-a31c165992c3",
       "name": "DM List Failed",
       "credentials": {
         "slackApi": {
@@ -1974,10 +1974,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        1584
+        6944,
+        2032
       ],
-      "id": "ac2aaf78-1010-4cb5-a722-928ad0e220d9",
+      "id": "7cc2e42d-430e-43bf-8ab9-d6b88e3c4df0",
       "name": "Ack Cancel"
     },
     {
@@ -2003,10 +2003,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1568,
-        1584
+        7184,
+        2032
       ],
-      "id": "b72c2190-1669-47ee-8641-3871b4edfa89",
+      "id": "3cd13b15-976e-446a-b179-76664e7fb713",
       "name": "Read Cache 5",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -2019,10 +2019,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1808,
-        1584
+        7424,
+        2032
       ],
-      "id": "08bdd6fc-a648-4694-a8e8-e6b5d6a1f5c7",
+      "id": "2eae492b-4f29-4b88-8253-71e6aab73e10",
       "name": "To Cancel"
     },
     {
@@ -2039,10 +2039,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2048,
-        1584
+        7664,
+        2032
       ],
-      "id": "ede66d7a-c931-4242-8d00-2b07ec591734",
+      "id": "25365f45-18d0-492c-af5d-27c32a389718",
       "name": "Cancel",
       "onError": "continueRegularOutput"
     },
@@ -2053,10 +2053,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        1584
+        7904,
+        2032
       ],
-      "id": "2060f22b-d972-4b2a-9b93-3f97d5b45b0b",
+      "id": "c78354dc-c4ea-48ba-acb5-70ff15787d4f",
       "name": "After Cancel"
     },
     {
@@ -2073,10 +2073,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2528,
-        1584
+        8144,
+        2032
       ],
-      "id": "15422d73-1aa3-4a40-a0fe-a792925b3d79",
+      "id": "57490d55-89ca-4723-870d-bf12b853d80a",
       "name": "Update Cancelled",
       "credentials": {
         "slackApi": {
@@ -2093,10 +2093,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1440,
-        1680
+        7056,
+        2128
       ],
-      "id": "83fcf95e-309f-43fc-813c-4fe33d9d1537",
+      "id": "28273af9-1e84-4c8c-a0f4-61ff0f070672",
       "name": "Mark Cancelling"
     },
     {
@@ -2113,10 +2113,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1568,
-        1680
+        7184,
+        2128
       ],
-      "id": "94d49d53-ebf5-4712-9238-b98aa870fed1",
+      "id": "946902a4-ad49-4b84-ac00-699c1c68b4fe",
       "name": "Show Cancelling",
       "credentials": {
         "slackApi": {
@@ -2154,10 +2154,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1440,
-        1584
+        7056,
+        2032
       ],
-      "id": "00ac7ecf-7d13-4ca8-999e-b0add443c410",
+      "id": "dd91a70a-4cf6-45a7-9659-a6bfa0a81f8a",
       "name": "Cancelling Shown?"
     },
     {
@@ -2170,10 +2170,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        1744
+        6944,
+        2192
       ],
-      "id": "49044540-6a51-401d-9c31-0d4810bdca06",
+      "id": "1fb2889b-8352-495f-a70e-18e1024957f1",
       "name": "Ack Change"
     },
     {
@@ -2199,10 +2199,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1568,
-        1744
+        7184,
+        2192
       ],
-      "id": "a554fd55-6198-449b-a79f-aa8a26b60043",
+      "id": "71424dea-21e7-4149-aa15-6f2ee42067d8",
       "name": "Read Cache 6",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -2215,10 +2215,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1808,
-        1744
+        7424,
+        2192
       ],
-      "id": "c4012d36-d827-4bcd-b1ce-8fd011905346",
+      "id": "f6e616bf-1f0f-4bd4-9444-48ee153b81fc",
       "name": "Build Change"
     },
     {
@@ -2235,10 +2235,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2048,
-        1744
+        7664,
+        2192
       ],
-      "id": "a474b629-b11f-4948-9062-50ae5795a6f3",
+      "id": "3b55acd2-a07a-46e3-8e9d-6096404acf44",
       "name": "Open Change",
       "credentials": {
         "slackApi": {
@@ -2255,10 +2255,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        1744
+        7904,
+        2192
       ],
-      "id": "c475b13c-83cf-44e7-9cca-0d3c41dfb032",
+      "id": "0483cfe0-03de-44ac-807e-5296a5d86e1c",
       "name": "Report Open Change"
     },
     {
@@ -2275,10 +2275,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2528,
-        1744
+        8144,
+        2192
       ],
-      "id": "11040723-12d9-44b2-b49c-43d655a586bd",
+      "id": "25a8c0a6-974a-4fd3-9228-0d4cfef65b3f",
       "name": "DM Change Failed",
       "credentials": {
         "slackApi": {
@@ -2311,10 +2311,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1200,
-        2000
+        6816,
+        2448
       ],
-      "id": "0a035e48-d605-4d73-b28e-2b4aa420af69",
+      "id": "f1d74f96-ae57-440a-85cc-07591c194fd7",
       "name": "Read Cache 10",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -2327,10 +2327,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1328,
-        1904
+        6944,
+        2352
       ],
-      "id": "2f3b7689-836c-45bb-b902-4e5d9346b86a",
+      "id": "03586013-b298-4eed-9b92-ebfc6fcbe162",
       "name": "Read Change"
     },
     {
@@ -2344,10 +2344,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1568,
-        1904
+        7184,
+        2352
       ],
-      "id": "277bbf39-0b96-418b-8c8e-0052a17183a0",
+      "id": "1d3a65ce-d1b8-4a2a-8220-1024abb68918",
       "name": "Answer Change"
     },
     {
@@ -2378,10 +2378,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1808,
-        1904
+        7424,
+        2352
       ],
-      "id": "0f12e4a0-11d8-4df6-9bba-cf711dee778f",
+      "id": "492810a5-417f-47fb-8293-53a6a2635b3e",
       "name": "Change OK?"
     },
     {
@@ -2407,10 +2407,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        2048,
-        1888
+        7664,
+        2336
       ],
-      "id": "481defdc-7314-4f64-8b0e-1516d802786e",
+      "id": "54754725-5a06-48c9-a10c-4f477f8a84ff",
       "name": "Read Cache 7",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -2423,10 +2423,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        1888
+        7904,
+        2336
       ],
-      "id": "1ad393fc-430b-44c1-9d35-1bb17452509c",
+      "id": "28d084a9-0f39-4b11-b459-5ac9993b1e2f",
       "name": "To Move"
     },
     {
@@ -2443,10 +2443,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2528,
-        1888
+        8144,
+        2336
       ],
-      "id": "42385cf7-1903-4189-bc1d-0bb41a7399cf",
+      "id": "b55d03d3-ba63-4766-b61b-438b80bd7e7b",
       "name": "Move",
       "onError": "continueRegularOutput"
     },
@@ -2457,10 +2457,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2768,
-        1888
+        8384,
+        2336
       ],
-      "id": "01841f54-074c-45be-b4dc-7ed77e9aec1b",
+      "id": "dc848ff9-3823-425b-8881-d51ec424b757",
       "name": "After Move"
     },
     {
@@ -2477,10 +2477,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3008,
-        1888
+        8624,
+        2336
       ],
-      "id": "e77afd96-1fc2-4b99-a80a-06e2c0866479",
+      "id": "c83e5c62-a8db-47d9-a535-28d4f5368286",
       "name": "Show Change Result",
       "credentials": {
         "slackApi": {
@@ -2518,10 +2518,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3248,
-        1888
+        8864,
+        2336
       ],
-      "id": "5f0809fa-d3f2-48f1-b0d8-e4167cdb23d4",
+      "id": "f3fab499-dfca-45b6-aefa-040b63059ffa",
       "name": "Moved?"
     },
     {
@@ -2534,10 +2534,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3488,
-        1872
+        9104,
+        2320
       ],
-      "id": "1cf3e8ad-2639-4ff0-8b4a-0e0f42094885",
+      "id": "816577d3-c4a5-44f3-b847-1a7928aae403",
       "name": "Get Message",
       "credentials": {
         "slackApi": {
@@ -2554,10 +2554,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3728,
-        1872
+        9344,
+        2320
       ],
-      "id": "ac63e1a1-2ae7-4e49-a0ea-1767b36fd671",
+      "id": "a50df040-a796-43c9-9714-b599e02d9dd8",
       "name": "Fix Message"
     },
     {
@@ -2574,10 +2574,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3968,
-        1872
+        9584,
+        2320
       ],
-      "id": "c3e7b160-a129-404e-a4e4-a832cc77dd08",
+      "id": "4e5feddf-2276-41f4-a5e4-34217c82df0f",
       "name": "Update Changed",
       "credentials": {
         "slackApi": {
@@ -2597,10 +2597,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1920,
-        1984
+        7536,
+        2432
       ],
-      "id": "e5e9a7c0-1d18-4a1e-9850-05cf6ce5231c",
+      "id": "44e4bc9f-1366-481c-8988-c38222320cf5",
       "name": "Get Message Before",
       "credentials": {
         "slackApi": {
@@ -2617,10 +2617,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2048,
-        1984
+        7664,
+        2432
       ],
-      "id": "a1459f73-47b6-45e0-9c5a-51462036f0f5",
+      "id": "37867821-7705-440f-ab60-40c6be736c59",
       "name": "Mark Changing"
     },
     {
@@ -2651,10 +2651,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2160,
-        1984
+        7776,
+        2432
       ],
-      "id": "cdcfecdf-ff60-4d72-a8bb-5c43703652bd",
+      "id": "5681e0be-4925-488f-9fa6-1d206f694f03",
       "name": "Changing Shown?"
     },
     {
@@ -2671,10 +2671,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2288,
-        2032
+        7904,
+        2480
       ],
-      "id": "6a22e22e-8869-4bf1-a3f9-c23e841b3eab",
+      "id": "51cc7a6b-543e-4eda-9d4a-768c39c97135",
       "name": "Show Changing",
       "credentials": {
         "slackApi": {
@@ -2691,10 +2691,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3488,
-        1984
+        9104,
+        2432
       ],
-      "id": "259d702a-b57b-4a6a-ba6d-235d9a30bf42",
+      "id": "e580ce0f-553e-489b-9711-30193d2a73d9",
       "name": "Restore Message"
     },
     {
@@ -2711,10 +2711,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3728,
-        1984
+        9344,
+        2432
       ],
-      "id": "3bae11b8-cf02-4e43-9ad4-66fbdcb3963a",
+      "id": "0903e536-5166-4f5c-8732-0cd2e37ef44e",
       "name": "Update Restored",
       "credentials": {
         "slackApi": {
@@ -2748,10 +2748,10 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.2,
       "position": [
-        1872,
-        2080
+        7488,
+        2528
       ],
-      "id": "03ba3443-a42d-4390-b1bc-0a04885c2d9f",
+      "id": "865c226b-62d7-4c94-9047-955f2e9961ec",
       "name": "Client Names",
       "alwaysOutputData": true,
       "executeOnce": true,
@@ -2791,10 +2791,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2400,
-        1888
+        8016,
+        2336
       ],
-      "id": "7fb7c24a-bbb0-47db-adae-a56f96ae6a02",
+      "id": "bea527c5-d197-45f3-801c-b3d8636c8dce",
       "name": "Go Move?"
     },
     {
@@ -2811,10 +2811,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2528,
-        2112
+        8144,
+        2560
       ],
-      "id": "327168be-b0c6-426c-8fb3-7b464748a642",
+      "id": "ef843376-13e7-4c4b-88f5-669cf53cc0de",
       "name": "Ask Again",
       "credentials": {
         "slackApi": {
@@ -2831,10 +2831,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2768,
-        2112
+        8384,
+        2560
       ],
-      "id": "725aa3e5-ec9b-46ff-83a6-f74293af8ea7",
+      "id": "f2c322e1-1db2-45e4-aaa5-83a476a74aac",
       "name": "Restore Asked"
     },
     {
@@ -2851,10 +2851,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3008,
-        2112
+        8624,
+        2560
       ],
-      "id": "948dca6c-6a83-4e80-94eb-601d2a354b7b",
+      "id": "437cb853-6477-40ba-a57f-5176df691d3e",
       "name": "Update Restored Asked",
       "credentials": {
         "slackApi": {
@@ -2871,10 +2871,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3488,
-        2160
+        9104,
+        2608
       ],
-      "id": "c5d3824e-291b-44e5-9690-de1379fbb64f",
+      "id": "2ae2924c-df28-4c42-b69a-c9a2b5deff1a",
       "name": "Change Notices"
     },
     {
@@ -2891,10 +2891,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3728,
-        2160
+        9344,
+        2608
       ],
-      "id": "a452739c-9d4c-4c40-9d0a-2306960bc932",
+      "id": "147d20b1-e4e9-4e66-abc9-0c03fbaec1b1",
       "name": "Send Change Notices",
       "credentials": {
         "slackApi": {
@@ -2918,10 +2918,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3488,
-        2272
+        9104,
+        2720
       ],
-      "id": "f32e0e93-d451-449d-b351-7c98886780c3",
+      "id": "b30dbd9b-bf7e-4259-9e59-6a9b7fbf6deb",
       "name": "DM Changed",
       "credentials": {
         "slackApi": {
@@ -2941,10 +2941,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        1424
+        6944,
+        1872
       ],
-      "id": "0905b2f2-3577-4a32-b558-ee1595385b43",
+      "id": "72cb149c-088a-4ff8-a7e1-ec8b9ec2fed8",
       "name": "Ack Note"
     },
     {
@@ -2970,10 +2970,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1440,
-        1504
+        7056,
+        1952
       ],
-      "id": "52cd596d-126d-4270-a2dd-8f19e559f2f2",
+      "id": "6da3954a-c77f-455d-a502-52b794e408f2",
       "name": "Read Cache 9",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -2986,10 +2986,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1568,
-        1424
+        7184,
+        1872
       ],
-      "id": "77d904a3-66fc-4424-9805-69120333b156",
+      "id": "eccd12e9-aa8b-4a8a-9be5-5fa6bcd8ad83",
       "name": "Note Toggle"
     },
     {
@@ -3006,10 +3006,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1808,
-        1424
+        7424,
+        1872
       ],
-      "id": "0cee627a-8a22-42d2-9aa0-bc37b3fcaa37",
+      "id": "ed9d70fe-a5ae-433f-8ace-6743edc28e25",
       "name": "Show Note",
       "credentials": {
         "slackApi": {
@@ -3028,23 +3028,23 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        0
+        5616,
+        448
       ],
-      "id": "8cefd047-f980-47b1-a995-69204eb5873f",
+      "id": "173aeae5-7727-4a7d-9d65-6c147e1ffa29",
       "name": "About"
     },
     {
       "parameters": {
         "jsCode": "// v20: Book Session gets the booking - To Prepare's output - whatever the ⏳ steps before this returned (v19 sent Slack's answer)\nreturn [{ json: $('To Prepare').first().json }];"
       },
-      "id": "10257963-6074-42e7-84ec-8dff9c158167",
+      "id": "b468773e-123e-4f97-953e-7f86ba951f9a",
       "name": "Prepare Input",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2352,
-        1184
+        7968,
+        1632
       ]
     },
     {
@@ -3074,12 +3074,12 @@
           ]
         }
       },
-      "id": "993df6c5-e686-4cb2-8199-9efef525b6d2",
+      "id": "117b417b-c59d-4a68-a76e-09a0833df399",
       "name": "Loc Projects 2",
       "type": "n8n-nodes-base.airtable",
       "position": [
-        2256,
-        1072
+        7872,
+        1520
       ],
       "typeVersion": 2.2,
       "alwaysOutputData": true,
@@ -3119,12 +3119,12 @@
           ]
         }
       },
-      "id": "a29e15af-b98a-412b-98da-25b2310433ab",
+      "id": "1ca50279-bc97-457a-ad67-dc097ece8498",
       "name": "Loc Projects 9",
       "type": "n8n-nodes-base.airtable",
       "position": [
-        1536,
-        1616
+        7152,
+        2064
       ],
       "typeVersion": 2.2,
       "alwaysOutputData": true,
@@ -3151,10 +3151,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4448,
-        1504
+        10064,
+        1952
       ],
-      "id": "5d72c75f-c3a7-4d02-a1c0-15d8bc234180",
+      "id": "de72c6c7-fb8e-47e3-854a-d419feee0817",
       "name": "DM Not Shown",
       "credentials": {
         "slackApi": {
@@ -3168,13 +3168,13 @@
       "parameters": {
         "jsCode": "// v27 (round 10): the window was gone when this answer came back (views.update not ok - closed, as the form invites), so it\n// goes to the DM instead - with a \"Book a room\" button that opens the form filled in again. Nothing to send -> no item.\nconst shown = $input.first().json || {};\nif (shown.ok !== false) return [];\nconst md = t => ({ type: 'mrkdwn', text: t });\nconst again = (R) => { const g = (R && R.again) || {}; const v = JSON.stringify(g); if (v.length <= 1900) return v;   // v55: too long for the button -\n  const w = JSON.stringify(Object.assign({}, g, { nt: undefined })); return w.length <= 1900 ? w : '{}'; };   // the note left off first, the rest kept\n// v45 (27 Oct): Continue booking - step 2 again with what was filled in (rooms checked again); Book a room only when the answers are not on it\nconst _cont = R => { const g = (R && R.again) || {}; return !!(g.d && g.p && ((g.s && g.e) || g.ad)); };\nconst bookBtn = (R) => ({ type: 'actions', elements: [{ type: 'button', style: 'primary', action_id: _cont(R) ? 'book_continue' : 'open_book', value: again(R), text: { type: 'plain_text', text: _cont(R) ? 'Continue booking' : 'Book a room' } },\n  { type: 'button', action_id: 'my_bookings', value: 'menu', text: { type: 'plain_text', text: 'My bookings' } }] });\nconst plain = t => String(t || '').replace(/\\*/g, '');\n\nconst R = $('Read Step 2').first().json || {}, A = $('After Prepare').first().json || {};\nconst warn = String(A.warn || 'Something needs an answer before this can be booked.');\nreturn [{ json: { channel: R.channel, text: 'Not booked yet: ' + plain(warn), blocks: [{ type: 'section', text: md('⚠️ *Not booked yet.* ' + warn) }, bookBtn(R)] } }];"
       },
-      "id": "7397ccee-f50b-40bd-b62b-152151aee010",
+      "id": "32920859-6cd7-4676-80cc-6fafd90a50c9",
       "name": "Question DM",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3408,
-        1248
+        9024,
+        1696
       ],
       "onError": "continueRegularOutput"
     },
@@ -3182,13 +3182,13 @@
       "parameters": {
         "jsCode": "// v27 (round 10): the window was gone when this answer came back (views.update not ok - closed, as the form invites), so it\n// goes to the DM instead - with a \"Book a room\" button that opens the form filled in again. Nothing to send -> no item.\nconst shown = $input.first().json || {};\nif (shown.ok !== false) return [];\nconst md = t => ({ type: 'mrkdwn', text: t });\nconst again = (R) => { const g = (R && R.again) || {}; const v = JSON.stringify(g); if (v.length <= 1900) return v;   // v55: too long for the button -\n  const w = JSON.stringify(Object.assign({}, g, { nt: undefined })); return w.length <= 1900 ? w : '{}'; };   // the note left off first, the rest kept\n// v45 (27 Oct): Continue booking - step 2 again with what was filled in (rooms checked again); Book a room only when the answers are not on it\nconst _cont = R => { const g = (R && R.again) || {}; return !!(g.d && g.p && ((g.s && g.e) || g.ad)); };\nconst bookBtn = (R) => ({ type: 'actions', elements: [{ type: 'button', style: 'primary', action_id: _cont(R) ? 'book_continue' : 'open_book', value: again(R), text: { type: 'plain_text', text: _cont(R) ? 'Continue booking' : 'Book a room' } },\n  { type: 'button', action_id: 'my_bookings', value: 'menu', text: { type: 'plain_text', text: 'My bookings' } }] });\nconst plain = t => String(t || '').replace(/\\*/g, '');\n\nlet A = {}; try { A = $('After Book').first().json || {}; } catch (e) { A = {}; }\nif (A.ok === true || A.req === true) return [];   // v37: a request - its card is in the DM already   // booked - the Booked card is DM'd already (DM Booked)\nconst R = $('Read Step 2').first().json || {};\nconst warn = String(A.warn || 'It couldn’t be booked just now.');\nreturn [{ json: { channel: R.channel, text: 'Not booked: ' + plain(warn), blocks: [{ type: 'section', text: md((/^Something went wrong/.test(warn) ? '⚠️ ' : '⚠️ *Not booked.* ') + warn) }, bookBtn(R)]   /* v46 */ } }];"
       },
-      "id": "0ee6cfea-0735-40e6-a505-8c6345dfadff",
+      "id": "ea6d8f7c-7b6a-44ef-b14c-343a65b08c77",
       "name": "Result DM",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4128,
-        1136
+        9744,
+        1584
       ],
       "onError": "continueRegularOutput"
     },
@@ -3196,13 +3196,13 @@
       "parameters": {
         "jsCode": "// v27 (round 10): the window was gone when this answer came back (views.update not ok - closed, as the form invites), so it\n// goes to the DM instead - with a \"Book a room\" button that opens the form filled in again. Nothing to send -> no item.\nconst shown = $input.first().json || {};\nif (shown.ok !== false) return [];\nconst md = t => ({ type: 'mrkdwn', text: t });\nconst again = (R) => { const g = (R && R.again) || {}; const v = JSON.stringify(g); if (v.length <= 1900) return v;   // v55: too long for the button -\n  const w = JSON.stringify(Object.assign({}, g, { nt: undefined })); return w.length <= 1900 ? w : '{}'; };   // the note left off first, the rest kept\nconst bookBtn = (R) => ({ type: 'actions', elements: [{ type: 'button', style: 'primary', action_id: 'open_book', value: again(R), text: { type: 'plain_text', text: 'Book a room' } },\n  { type: 'button', action_id: 'my_bookings', value: 'menu', text: { type: 'plain_text', text: 'My bookings' } }] });\nconst plain = t => String(t || '').replace(/\\*/g, '');\n\nconst R = $('Read Step 2').first().json || {}, A = $('After Prepare Series').first().json || {};\nconst n = (((R.s || {}).series || {}).dates || []).length;\nconst text = A.warn ? '⚠️ *Not booked yet.* ' + A.warn\n  : '⚠️ *Not booked yet.* Your ' + (n || 'repeating') + ' dates were checked, but the window was closed before you confirmed them. Press *Book a room* to go through it again.';\nreturn [{ json: { channel: R.channel, text: plain(text), blocks: [{ type: 'section', text: md(text) }, bookBtn(R)] } }];"
       },
-      "id": "9c8898f5-e297-4f7f-bc0f-8e213f3e40a4",
+      "id": "8a61af33-f2b6-4aaf-b155-7795573b559f",
       "name": "Series DM",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3408,
-        992
+        9024,
+        1440
       ],
       "onError": "continueRegularOutput"
     },
@@ -3210,13 +3210,13 @@
       "parameters": {
         "jsCode": "// v27 (round 10): the window was gone when this answer came back (views.update not ok - closed, as the form invites), so it\n// goes to the DM instead - with a \"Book a room\" button that opens the form filled in again. Nothing to send -> no item.\nconst shown = $input.first().json || {};\nif (shown.ok !== false) return [];\nconst md = t => ({ type: 'mrkdwn', text: t });\nconst again = (R) => { const v = JSON.stringify((R && R.again) || {}); return v.length <= 1900 ? v : '{}'; };\nconst bookBtn = (R) => ({ type: 'actions', elements: [{ type: 'button', style: 'primary', action_id: 'open_book', value: again(R), text: { type: 'plain_text', text: 'Book a room' } },\n  { type: 'button', action_id: 'my_bookings', value: 'menu', text: { type: 'plain_text', text: 'My bookings' } }] });\nconst plain = t => String(t || '').replace(/\\*/g, '');\n\nconst A = $('After Move').first().json || {};\nif (A.ok === true) return [];   // changed - the Changed card is DM'd already (DM Changed)\nconst R = $('Read Change').first().json || {};\nconst t = String(((R.b || {}).t) || 'the booking');\nconst why = String(A.why || 'It couldn’t be changed just now.');\nreturn [{ json: { channel: R.user, text: 'Not changed: ' + plain(why), blocks: [{ type: 'section', text: md('⚠️ *' + t + '* was not changed. ' + why) }] } }];"
       },
-      "id": "c4dba28d-26c0-4da6-8662-1910c8aa439f",
+      "id": "c7bc1497-5dff-41c8-b2b8-68fb4321622e",
       "name": "Change DM",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3168,
-        2016
+        8784,
+        2464
       ],
       "onError": "continueRegularOutput"
     },
@@ -3245,13 +3245,13 @@
         },
         "options": {}
       },
-      "id": "3f38a1b2-fe73-4be6-988f-a981be8983fd",
+      "id": "0ff89832-2b1d-4d9b-a521-5c5b828d7a60",
       "name": "Loc Needed?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2224,
-        1216
+        7840,
+        1664
       ]
     },
     {
@@ -3279,13 +3279,13 @@
         },
         "options": {}
       },
-      "id": "d55d19c7-f1d1-4fe7-b4f5-542576f19d2d",
+      "id": "4f99d405-776c-4b02-b7ab-7aec71721484",
       "name": "Code Typed?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1504,
-        1760
+        7120,
+        2208
       ]
     },
     {
@@ -3309,13 +3309,13 @@
         },
         "returnAll": true
       },
-      "id": "847a2357-5e23-4063-b1d0-149c92c44a92",
+      "id": "fc031b85-447c-45c1-9ccd-f48e5961cb28",
       "name": "Timings 1",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1216,
-        1056
+        6832,
+        1504
       ],
       "alwaysOutputData": true,
       "executeOnce": true,
@@ -3342,13 +3342,13 @@
         },
         "returnAll": true
       },
-      "id": "c031bd5e-4d8e-4f92-8575-492850fdd194",
+      "id": "9d86a09a-d2e5-47a6-8b71-5eda3550c660",
       "name": "Timings 2",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1456,
-        1232
+        7072,
+        1680
       ],
       "alwaysOutputData": true,
       "executeOnce": true,
@@ -3375,13 +3375,13 @@
         },
         "returnAll": true
       },
-      "id": "7a92b931-a78f-457b-b14a-73f8c971afb1",
+      "id": "5de40861-171d-4962-88b5-81490eb2c0a4",
       "name": "Timings 13",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1216,
-        2224
+        6832,
+        2672
       ],
       "alwaysOutputData": true,
       "executeOnce": true,
@@ -3408,13 +3408,13 @@
         },
         "returnAll": true
       },
-      "id": "e6eff00a-1905-431a-96d6-2ce4e73149d3",
+      "id": "5c171107-85d8-4272-b6bf-e4fd2dd56be7",
       "name": "Timings 10",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        1216,
-        2064
+        6832,
+        2512
       ],
       "alwaysOutputData": true,
       "executeOnce": true,
@@ -3424,13 +3424,13 @@
       "parameters": {
         "jsCode": "// Timing Sample (v31, round 12 #1): how long this run took, from the click (Read Request) to the answer on screen - one sample\n// for its scenario in Jessie Timings. It runs after the answer is shown, so nobody waits for it; anything odd -> no sample.\n// v32: placed above the other steps after each Show node, so it runs first (n8n runs branches top to bottom) - the DMs\n// and notices after the answer are not counted.\nconst c = $('Check Signature').first().json || {}, rq = $('Read Request').first().json || {};\nconst t0 = Number(rq.receivedAt) || 0;\nif (!t0) return [];\nconst secs = (Date.now() - t0) / 1000;\nconst dl = s => (((s || {}).series || {}).dates || []).length;\nlet scenario = '', n = 1;\nif (c.route === 5) { let s = null; try { s = $('Read Step 1').first().json.s; } catch (e) { s = null; } if (!s) return []; n = dl(s); scenario = n > 1 ? 'rooms-span' : 'rooms'; if (n > 1) n = 1; }   // v66\nelse if (c.route === 6) { let s = null; try { s = $('Read Step 2').first().json.s; } catch (e) { s = null; } if (!s) return []; n = dl(s); scenario = n > 1 ? 'check-span' : 'book'; if (n > 1) n = 1; }   // v66\nelse if (c.route === 13) { let m = null; try { m = $('Read Series Confirm').first().json.meta; } catch (e) { m = null; } n = Number((m || {}).n || 0); scenario = 'series'; }\nelse if (c.route === 11) scenario = 'change';\nif (!scenario || !(secs > 0) || secs > 1800) return [];\nn = Math.max(1, n);\nreturn [{ json: { scenario, per: Math.round(secs / n * 10) / 10, n } }];"
       },
-      "id": "59564ca8-f687-4248-b95b-c2080ae569d2",
+      "id": "0072f3b2-1a05-45b8-8446-2873a01440d5",
       "name": "Timing Sample",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3968,
-        480
+        9584,
+        928
       ],
       "onError": "continueRegularOutput"
     },
@@ -3455,13 +3455,13 @@
         },
         "returnAll": true
       },
-      "id": "7ec19e8f-20b2-4549-bb00-45a83d6f9492",
+      "id": "9e9d5634-e3d9-4dfc-bbc4-798b505296df",
       "name": "Read Timing",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        4192,
-        480
+        9808,
+        928
       ],
       "alwaysOutputData": true,
       "executeOnce": true,
@@ -3471,13 +3471,13 @@
       "parameters": {
         "jsCode": "// Next Estimate (v31; v32): the scenario's estimate after this run - the time 9 in 10 runs finish within, tracked from the\n// measured fallback: a slower run moves it up by 0.9 of a step, a faster one down by 0.1 (a step = 30% of it). v31 kept the\n// slowest of the first 5 runs, so one 2-minute hang (20 Oct 20:36) became the estimate.\nconst S = $('Timing Sample').first().json;\nconst rows = $('Read Timing').all().map(i => i.json || {});\nif (rows.some(r => r.error)) return [];   // the table could not be read - leave the estimate as it is\nconst cur = rows.find(r => r.scenario === S.scenario) || null;\nconst FB = { rooms: 10, 'rooms-series': 5, book: 30, check: 5, series: 30, change: 30, 'rooms-span': 15, 'check-span': 15 };   // v66   // the same fallbacks as the loading views\nlet q = cur ? Number(cur.seconds) || 0 : 0;\nif (!(q > 0)) q = FB[S.scenario] || 30;\nconst k = cur ? Number(cur.dates) || 0 : 0, x = Number(S.per) || 0;\nif (!(x > 0)) return [];\n{ const step = Math.max(0.5, q * 0.3); q = Math.max(1, q + (x > q ? 0.9 : -0.1) * step); }\nreturn [{ json: { scenario: S.scenario, seconds: Math.round(q * 10) / 10, dates: k + 1 } }];"
       },
-      "id": "344ccbd8-4dd4-447c-a49f-18442b0d02da",
+      "id": "392deb1b-991d-4552-9f07-16a5fb452061",
       "name": "Next Estimate",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4416,
-        480
+        10032,
+        928
       ],
       "onError": "continueRegularOutput"
     },
@@ -3545,13 +3545,13 @@
         },
         "options": {}
       },
-      "id": "5f683934-3fb3-4b3e-9e42-a7e21fc33b62",
+      "id": "f3316dbc-241f-4af1-b749-9613251694f3",
       "name": "Save Timing",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        4640,
-        480
+        10256,
+        928
       ],
       "executeOnce": true,
       "onError": "continueRegularOutput"
@@ -3566,10 +3566,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        2496
+        6944,
+        2944
       ],
-      "id": "d66b6057-ea4a-4dba-834a-f2ba8913a192",
+      "id": "d63c8315-015e-4f43-a2e7-504eb1485c51",
       "name": "Ack Keep"
     },
     {
@@ -3579,10 +3579,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1552,
-        2496
+        7168,
+        2944
       ],
-      "id": "2b2915f8-0b84-4494-ba7c-d4e89af945a5",
+      "id": "94e256cd-6b22-4eb0-953d-454256465e7a",
       "name": "Keep Row"
     },
     {
@@ -3599,10 +3599,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1776,
-        2496
+        7392,
+        2944
       ],
-      "id": "b8ae8ba0-4fc6-4eda-b26f-dbe284c0e22c",
+      "id": "0f07555d-cdc8-457a-b1d3-b1c6aad3d5bc",
       "name": "Update Kept",
       "credentials": {
         "slackApi": {
@@ -3622,10 +3622,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        2912
+        6944,
+        3360
       ],
-      "id": "552b0bd6-f4a0-4520-86d3-1c64a05410d6",
+      "id": "f477978f-a4c4-4c59-aefd-7f6f72756933",
       "name": "Ack Request"
     },
     {
@@ -3645,11 +3645,11 @@
         "options": {}
       },
       "alwaysOutputData": true,
-      "id": "0332e24c-1d5c-4831-8ef6-7b4ed916cb7b",
+      "id": "fa33cfff-3cee-4724-a3a5-d76d67c9bc61",
       "name": "Read Requests",
       "position": [
-        1568,
-        2912
+        7184,
+        3360
       ],
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -3665,13 +3665,13 @@
       "parameters": {
         "jsCode": "// Request Act (v37, slice 2): a button on a room request - is it one of the people it is for, is the request still open, and what\n// to do. Answers: 0 an ending written to the row (Keep -> REJECTED, Withdraw -> WITHDRAWN) then every message updated; 1 placed\n// through Finalize (Let them use it, I've cleared it with them on an M booth); 2 given up (cancelled as its booker, then\n// Finalize); 3 nothing; 4 already ended - its messages redrawn.\nconst c = $('Check Signature').first().json;\nconst p = $('Read Request').first().json.payload || {};\nconst a = (p.actions || [])[0] || {};\nlet v = {}; try { v = JSON.parse(a.value || '{}'); } catch (e) { v = {}; }\n// LAUNCH SWITCH: '' at launch. While testing every request message goes to Howard, so he answers for whoever it is for.\nconst DEV_REDIRECT = '';\nconst row = $input.all().map(i => i.json || {}).find(r => r['Request ID'] && String(r['Request ID']) === String(v.id || ''));\nif (!row) return [{ json: { go: 3, why: 'no such request' } }];\nconst st = String(row['Status'] || '').toUpperCase(), MB = String(row['Kind'] || '').toUpperCase() === 'MBOOTH';\nconst ids = { r: String(row['Requester'] || ''), a1: String(row['Approver'] || ''), a2: String(row['Approver 2'] || '') };\nconst names = { r: String(row['Requester Name'] || ''), a1: String(row['Approver Name'] || ''), a2: String(row['Approver 2 Name'] || '') };\nconst w = ['r', 'a1', 'a2'].indexOf(v.w) !== -1 ? v.w : '';\nif (!w || !(c.user === ids[w] || (DEV_REDIRECT && c.user === DEV_REDIRECT))) return [{ json: { go: 3, why: 'not theirs' } }];\nif (st !== 'PENDING') return [{ json: { go: 4, row, extra: { how: String(row['Resolved Via'] || '') } } }];\nconst _cl = String(row['Claim'] || ''), _at = Date.parse(_cl.split('@')[1] || '');   // v49 (PENDING 122): another answer is being acted on\nif (_cl && Number.isFinite(_at) && Date.now() - _at < 120000) return [{ json: { go: 3, why: 'being answered' } }];\nconst now = new Date().toISOString(), by = names[w], act = a.action_id;\nconst end = (status, how, more) => ({ go: 0, row, upd: Object.assign({ 'Request ID': row['Request ID'], 'Status': status, 'Resolved Via': how, 'Decided At': now }, more || {}), extra: { how, by } });\nif (act === 'cr_keep' && w !== 'r') return [{ json: end('REJECTED', 'kept') }];\nif (act === 'cr_withdraw' && w === 'r') return [{ json: end('WITHDRAWN', 'withdrawn', { 'Withdrawn At': now }) }];\nif (act === 'cr_allow' && w !== 'r' && MB) return [{ json: { go: 1, row, how: 'holder', by } }];\nif (act === 'cr_attest' && w === 'r' && MB) return [{ json: { go: 1, row, how: 'attestation', by } }];\nif (act === 'cr_giveup' && w !== 'r' && !MB) return [{ json: { go: 2, row, how: 'gave-up', by } }];\nreturn [{ json: { go: 3, why: 'not for this request' } }];\n"
       },
-      "id": "270bde21-3639-41f3-bc45-f4a80c44db37",
+      "id": "62b4aa90-6032-4f5c-ab29-1b84c357da3c",
       "name": "Request Act",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1808,
-        2912
+        7424,
+        3360
       ]
     },
     {
@@ -3683,23 +3683,23 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        2048,
-        2912
+        7664,
+        3360
       ],
-      "id": "4d573c41-8d13-4c73-bf7f-95b4570a68b1",
+      "id": "b7dc37db-8791-4d95-9a09-5ae9b411dcb4",
       "name": "Act Route"
     },
     {
       "parameters": {
         "jsCode": "// the row's new status - the sheet's columns only\nreturn [{ json: $('Request Act').first().json.upd }];\n"
       },
-      "id": "d45655d3-b657-42da-b7a0-eff62aff350d",
+      "id": "2a8c7cc1-0370-41d5-8e6d-db6b9dfb4494",
       "name": "Row Update",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        2704
+        7904,
+        3152
       ]
     },
     {
@@ -3727,11 +3727,11 @@
         },
         "options": {}
       },
-      "id": "f03edcab-a48c-40f7-9b9e-908d328b2362",
+      "id": "6de2e02f-1011-4964-b206-b8f37c701af5",
       "name": "Update Request",
       "position": [
-        2528,
-        2704
+        8144,
+        3152
       ],
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -3767,13 +3767,13 @@
           "waitForSubWorkflow": false
         }
       },
-      "id": "5c7bdbc7-1b9f-4f00-ad47-eb76440363fc",
+      "id": "d4d9cb6b-b9d5-4329-972b-8bfc254afdbf",
       "name": "End Messages",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2768,
-        2800
+        8384,
+        3248
       ],
       "alwaysOutputData": true,
       "onError": "continueRegularOutput"
@@ -3806,23 +3806,23 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2288,
-        2912
+        7904,
+        3360
       ],
-      "id": "94255817-fffe-4e93-998e-3558786b6ec0",
+      "id": "fe9eb01f-cf4a-4535-88bf-21f99d402cfa",
       "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "jsCode": "// Give Up Plan (v37): free the room - the booking cancelled as its booker (the request's authority), then Finalize places the\n// requester. From the booker's / engineer's Give it up (Request Act) or the requester's \"They gave it up\" (Read Cleared).\n// LAUNCH SWITCH: '' at launch (Howard answers for everyone while testing).\nconst DEV_REDIRECT = '';\nconst c = $('Check Signature').first().json;\nlet RC = null; try { RC = $('Read Cleared').first().json; } catch (e) { RC = null; }\nlet row = null, how = 'gave-up', by = '';\nif (RC) {\n  row = $('Read Requests C').all().map(i => i.json || {}).find(r => r['Request ID'] && String(r['Request ID']) === String(RC.rid || '')) || null;   // v49: input is Claim Check\n  how = 'cleared-gave-up';\n  if (row && !(c.user === String(row['Requester'] || '') || (DEV_REDIRECT && c.user === DEV_REDIRECT))) row = null;\n  by = row ? String(row['Requester Name'] || '') : '';\n} else { const A = $('Request Act').first().json; row = A.row; by = A.by || '';\n  try { const _f = $('Read Claim').all().map(i => i.json || {}).find(r => r['Request ID'] && String(r['Request ID']) === String((row || {})['Request ID'] || '')); if (_f) row = Object.assign({}, row, _f); } catch (e) {} }   // v49: fresh (Move v40 may have moved it)\nif (!row || String(row['Status'] || '').toUpperCase() !== 'PENDING') return [{ json: { ok: false, channel: c.channel || c.user,\n  text: 'That request isn’t open any more – nothing was changed.' } }];\n{ let _cc = null; try { _cc = $('Claim Check').first().json; } catch (e) { _cc = null; }   // v49 (PENDING 122): another answer is being acted on\n  if (_cc && _cc.mine === false) return [{ json: { ok: false, channel: c.channel || c.user, text: 'Someone answered this request at the same time – nothing was changed.' } }]; }\nlet M = {}; try { M = JSON.parse(row['Messages'] || '{}') || {}; } catch (e) { M = {}; }\nconst inc = M.inc || {};\nreturn [{ json: { ok: true, row, how, by, channel: c.channel || c.user,\n  cancel: { event_id: inc.id || String(row['Incumbent Event Id'] || ''), booking_date: inc.d || '', title: inc.t || String(row['Incumbent Title'] || ''),\n    confirmed: true, requester: String(row['Approver'] || ''), requester_name: String(row['Approver Name'] || ''), authority: '', department: '',\n    mode: '', check_code: '', card_time: '', card_room: '', booking_time: inc.s || '' } } }];\n"
       },
-      "id": "c88bc1b3-29f0-4100-9783-180379723fdf",
+      "id": "488f8201-b753-4c58-a6b9-7a5f29be9dd9",
       "name": "Give Up Plan",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        3104
+        7904,
+        3552
       ]
     },
     {
@@ -3851,11 +3851,11 @@
         },
         "options": {}
       },
-      "id": "447e3565-f39b-4005-9991-1e52b3b6db04",
+      "id": "e0761883-7bae-4de3-a960-5d5964fc62fd",
       "name": "Can Free?",
       "position": [
-        2528,
-        3104
+        8144,
+        3552
       ],
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3
@@ -3864,13 +3864,13 @@
       "parameters": {
         "jsCode": "// Cancel Booking's inputs (as its booker)\nreturn [{ json: $('Give Up Plan').first().json.cancel }];\n"
       },
-      "id": "1def35c9-39f2-41b7-b8f8-e2d493a790ef",
+      "id": "dec4597a-d666-4a66-8023-b9182cd512d9",
       "name": "To Cancel G",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2768,
-        3104
+        8384,
+        3552
       ]
     },
     {
@@ -3887,10 +3887,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        3008,
-        3104
+        8624,
+        3552
       ],
-      "id": "0c7cdebf-0f84-4311-a0b0-c302d6e03367",
+      "id": "3c161144-d6ae-4fec-bcd7-a3ef0b11df38",
       "name": "Cancel G",
       "onError": "continueRegularOutput"
     },
@@ -3920,11 +3920,11 @@
         },
         "options": {}
       },
-      "id": "8aa39dcf-0142-477d-aba2-e7ee86f3a4b5",
+      "id": "63ba8e29-b79f-4638-9e69-b1a3f119c9a3",
       "name": "Freed?",
       "position": [
-        3248,
-        3104
+        8864,
+        3552
       ],
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3
@@ -3957,23 +3957,23 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        3488,
-        3008
+        9104,
+        3456
       ],
-      "id": "9c3849fe-d89b-4e22-aed3-a4a959cfd80e",
+      "id": "6563055c-4643-494e-9ba6-d8e5b52b3071",
       "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "jsCode": "// the room could not be freed (or the request had ended) - said in the DM\nlet G = {}; try { G = $('Give Up Plan').first().json || {}; } catch (e) {}\nconst r = $input.first().json || {};\nconst text = G.ok === false ? G.text : '⚠️ Couldn’t cancel *' + ((G.cancel || {}).title || 'the booking') + '* just now – nothing was changed. Try again in a moment.';\nreturn [{ json: { channel: G.channel, text, blocks: [{ type: 'section', text: { type: 'mrkdwn', text } }] } }];\n"
       },
-      "id": "1455cfa2-d377-4c6d-8347-c0c6427d6e6a",
+      "id": "8487de0c-c2c9-42b0-b718-81580607b25f",
       "name": "Freed Note",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3488,
-        3200
+        9104,
+        3648
       ]
     },
     {
@@ -3990,10 +3990,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3728,
-        3200
+        9344,
+        3648
       ],
-      "id": "b9591f7d-1718-468a-a7ff-bed4b2c3e326",
+      "id": "3b724a99-7f1e-4316-ad09-574818089bd4",
       "name": "DM Freed Note",
       "credentials": {
         "slackApi": {
@@ -4013,23 +4013,23 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1328,
-        3504
+        6944,
+        3952
       ],
-      "id": "b7f3b402-22c8-47b5-adbc-d1f936068144",
+      "id": "ed65324c-7e6f-44fc-8ed5-91e1ef2a2a02",
       "name": "Ack Cleared"
     },
     {
       "parameters": {
         "jsCode": "// Cleared Modal (v37): \"I've cleared it with them\" on a priority request - what did they agree to? (Howard, 21 Oct: B)\nconst c = $('Check Signature').first().json;\nconst p = $('Read Request').first().json.payload || {};\nlet v = {}; try { v = JSON.parse((((p.actions || [])[0]) || {}).value || '{}'); } catch (e) { v = {}; }\nconst inc = v.inc || {};\nconst pt = t => ({ type: 'plain_text', text: t });\nconst o = (t, val) => ({ text: pt(t), value: val });\nconst opts = [o('They’ll move it – I’ll pick where', 'move'), o('They gave it up – cancel it', 'gaveup')];\nreturn [{ json: { trigger_id: c.triggerId, view: { type: 'modal', callback_id: 'cr_cleared', title: pt('Cleared with them'), submit: pt('Next'), close: pt('Cancel'),\n  private_metadata: JSON.stringify({ rid: v.id || '', as: v.as || '', inc }).slice(0, 2900),\n  blocks: [{ type: 'section', text: { type: 'mrkdwn', text: 'What did they agree to for *' + (inc.t || 'their booking') + '*?' } },\n    { type: 'input', block_id: 'cleared', label: pt('Their booking'), element: { type: 'radio_buttons', action_id: 'cleared_pick', options: opts, initial_option: opts[0] } },\n    { type: 'context', elements: [{ type: 'mrkdwn', text: 'Jessie changes or cancels it for them and tells them, then books the room for you.' }] }] } } }];\n"
       },
-      "id": "60e19665-434a-48be-9490-1509eafe8067",
+      "id": "24465a5c-c34a-4dee-9aa0-11f9856dee7e",
       "name": "Cleared Modal",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1568,
-        3504
+        7184,
+        3952
       ]
     },
     {
@@ -4046,10 +4046,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1808,
-        3504
+        7424,
+        3952
       ],
-      "id": "5b908e40-fc76-456f-8cbb-c2c01770ce94",
+      "id": "413897de-0d46-49a4-b419-692676d43e2d",
       "name": "Open Cleared",
       "credentials": {
         "slackApi": {
@@ -4063,13 +4063,13 @@
       "parameters": {
         "jsCode": "// Read Cleared (v37): move -> the Change form for their booking (changed as its booker); gave up -> cancelled, then the room is yours\nconst c = $('Check Signature').first().json;\nconst p = $('Read Request').first().json.payload || {};\nconst V = p.view || {};\nlet m = {}; try { m = JSON.parse(V.private_metadata || '{}'); } catch (e) { m = {}; }\nconst choice = ((((V.state || {}).values || {}).cleared || {}).cleared_pick || {}).selected_option || {};\nconst move = choice.value !== 'gaveup';\nconst loading = { type: 'modal', title: { type: 'plain_text', text: 'Change booking' }, close: { type: 'plain_text', text: 'Cancel' },\n  blocks: [{ type: 'section', text: { type: 'mrkdwn', text: '⏳ Opening their booking…' } }] };\nreturn [{ json: { move, rid: m.rid || '', as: m.as || '', inc: m.inc || {}, viewId: c.viewId,\n  answer: move ? { response_action: 'update', view: loading } : { response_action: 'clear' } } }];\n"
       },
-      "id": "99e7b5cb-4dfa-4bce-8607-c4582f6a40d7",
+      "id": "9630a1f6-9c48-47f9-adfe-bd9b054c18da",
       "name": "Read Cleared",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1328,
-        3808
+        6944,
+        4256
       ]
     },
     {
@@ -4083,10 +4083,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1568,
-        3808
+        7184,
+        4256
       ],
-      "id": "a27bab9f-111b-4673-88ae-ca1d62925f23",
+      "id": "645b4874-d042-4a17-98ad-616a63c8bba8",
       "name": "Answer Cleared"
     },
     {
@@ -4115,11 +4115,11 @@
         },
         "options": {}
       },
-      "id": "32964609-34dd-4c9e-b463-f3f476766224",
+      "id": "fc2b3c12-62ea-42eb-845d-fc6c6f3b4fac",
       "name": "Cleared Move?",
       "position": [
-        2048,
-        3808
+        7664,
+        4256
       ],
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3
@@ -4147,10 +4147,10 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1,
       "position": [
-        2048,
-        3712
+        7664,
+        4160
       ],
-      "id": "168a7998-1c07-4a3e-9295-5ca734de27b7",
+      "id": "06978a39-8c49-49f9-abdc-6b3aa3e3ecd1",
       "name": "Read Cache C",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -4160,13 +4160,13 @@
       "parameters": {
         "jsCode": "// v64 (Localization, 3 Nov): on a phone a multi-select with several picks reads \"2 items\" - a line under it names them. From the\n// action's own picks (the field just changed), else the form's state (same block_id), else what the field was drawn with.\nfunction pickedLines(bl, stv, act) {\n  const ACT = [];   // v75 (Howard): no Picked: line anywhere - each one cost a round trip to n8n on every pick   // v74 (Howard): not people or + Multiple studios - the field shows them   // v70: + people\n  for (let i = bl.length - 1; i >= 0; i--) if (/_picked$/.test(String((bl[i] || {}).block_id || ''))) bl.splice(i, 1);\n  for (let i = bl.length - 1; i >= 0; i--) {\n    const b = bl[i] || {}, e = b.element || {};\n    if (b.type !== 'input' || e.type !== 'multi_static_select' || ACT.indexOf(e.action_id) === -1) continue;\n    const sv = ((stv || {})[b.block_id] || {})[e.action_id];\n    const os = act && act.action_id === e.action_id ? (act.selected_options || [])\n      : sv && Array.isArray(sv.selected_options) ? sv.selected_options : (e.initial_options || []);\n    if (os.length >= 2) bl.splice(i + 1, 0, { type: 'context', block_id: String(b.block_id || '').split('~')[0] + '_picked',\n      elements: [{ type: 'mrkdwn', text: 'Picked: ' + os.map(o => String((o.text && o.text.text) || o.value).replace(/\\s*\\(usual\\)$/, '')).join(', ') }] });\n  }\n  return bl;\n}\n// v33 (Howard, 20 Oct): a Music session (every role Music Engineer / Music Arranger) puts the Arranger above the Engineer\nfunction arrFirst(data, t) { const r = ((data && data.sessionTypes) || []).find(x => String((x.fields || {}).Type || '').trim().toLowerCase() === String(t || '').trim().toLowerCase());\n  const roles = r ? [].concat((r.fields || {})['Engineer Role Required'] || []).map(x => String((x && x.name) || x).trim()).filter(Boolean) : [];\n  return roles.length > 0 && roles.every(x => /^music (?:engineer|arranger)$/i.test(x)) && roles.some(x => /arranger/i.test(x)); }\n// v33 (Howard, 20 Oct): people in Finance, Management or People & Culture are left out of the people dropdowns (typed names\n// still match anyone)\nconst NOLIST = /^(?:finance|management|p\\s*&\\s*c|people\\s*(?:&|and)\\s*culture)$/i;\nfunction listable(f) { return ![].concat((f && (f.Department || f.dept)) || []).some(d => NOLIST.test(String((d && d.name) || d).trim())); }\n// v33: a typed name that is exactly one person in Bookers (name, first name, \"Goes by\") -> their Slack id, else ''\nfunction oneBooker(data, name) { const q = String(name || '').trim().toLowerCase(); if (!q) return '';\n  const hits = ((data && data.bookers) || []).map(x => x.fields || {}).filter(f => { const full = String(f.Name || '').trim().toLowerCase(), fst = full.split(/\\s+/)[0];\n    const al = ((String(f.Info || '').match(/goes by\\s+([^\\n]*)/i) || [])[1] || '').split(/,|\\band\\b/).map(x => x.trim().replace(/\\.$/, '').toLowerCase()).filter(Boolean);\n    return q === full || q === fst || al.indexOf(q) !== -1; });\n  return hits.length === 1 ? String(hits[0]['Slack User ID'] || '').split(/[\\s,]+/).filter(Boolean)[0] || '' : ''; }\n// v24: what each session type needs, from Airtable (Session Types: Engineer Role Required); Localization Projects\nfunction typeKind(t) { t = String(t || '').trim(); if (!t) return ''; if (t === '__booth') return 'booth'; if (/^maintenance$/i.test(t)) return 'maint';   /* v89: Maintenance (IT) */ if (/^(meeting|event)$/i.test(t)) return 'meeting';\n  if (/atmos/i.test(t)) return 'atmos';   // v25: Atmos Mixing - project title or code + engineer, Studio C only\n  if (/^(localization|qc)\\b/i.test(t)) return 'loc'; if (/^(?:post processing|multimedia post)$/i.test(t)) return 'post'; return 'studio'; }\n// v25 (round 8): the booking types that use one room only - Atmos -> Studio C, Van Recording -> Studio M (the van)\nfunction onlyRoom(t) { t = String(t || '').trim(); return /atmos/i.test(t) ? 'Studio C' : /^van recording$/i.test(t) ? 'Studio M' : ''; }\n// v26: rooms that belong to one booking type - Studio M (the van) to Van Recording, Studio E to Post Processing (19 Oct)\nfunction roomAllowed(n, t) { const X = { 'studio m': 'van recording', 'studio e': 'post processing' }; const k = String(n || '').trim().toLowerCase();\n  return !X[k] || X[k] === String(t || '').trim().toLowerCase().replace(/^multimedia post$/, 'post processing'); }\nfunction cap1(x) { x = String(x || '').trim(); return x.charAt(0).toUpperCase() + x.slice(1); }   // v25: \"post weekly\" -> \"Post weekly\"\nfunction typeRoles(data, t) {\n  const r = ((data && data.sessionTypes) || []).find(x => String((x.fields || {}).Type || '').trim().toLowerCase() === String(t || '').trim().toLowerCase());\n  const roles = r ? [].concat((r.fields || {})['Engineer Role Required'] || []).map(x => String((x && x.name) || x)).filter(Boolean) : [];\n  if (!r || !roles.length) return { known: false, eng: true, arr: /music|band/i.test(String(t || '')), either: false };   // no roles in Airtable: as before\n  const eng = roles.some(x => /engineer/i.test(x)), arr = roles.some(x => /arranger/i.test(x));\n  return { known: true, eng, arr, either: eng && arr };\n}\nfunction sessionTypeOpts(data, group) {\n  const pt = x => ({ type: 'plain_text', text: x });\n  const types = ((data && data.sessionTypes) || []).map(r => String((r.fields || {}).Type || '').trim()).filter(Boolean);\n  return (group === 'meeting' ? types.filter(t => /^(meeting|event)$/i.test(t)) : types.filter(t => !/^(meeting|event)$/i.test(t)).sort())\n    .slice(0, 100).map(t => ({ text: pt(t), value: t }));\n}\nfunction locRows(items) { return (items || []).map(i => { const j = (i && i.json) || {}; return j.fields || j; }).filter(f => f && f['Project Code']); }\nfunction locFind(rows, code) { const c = String(code || '').trim().toLowerCase(); return c ? rows.find(f => String(f['Project Code']).trim().toLowerCase() === c) || null : null; }\nfunction locNames(v) { return [].concat(v || []).map(x => String((x && x.name) || x || '').trim()).filter(Boolean); }\nfunction locRoleField(t) { return /dubbing/i.test(t) ? 'Recordist' : /editing/i.test(t) ? 'Editor' : /mixing/i.test(t) ? 'Mixer' : ''; }   // QC: anyone\nfunction locIds(proj, t, data) {\n  const f = locRoleField(t); if (!proj || !f) return [];\n  const names = locNames(proj[f]).map(x => x.toLowerCase()), out = [];\n  for (const b of (data && data.bookers) || []) { const g = b.fields || {}; const id = String(g['Slack User ID'] || '').split(/[\\s,]+/).filter(Boolean)[0]; if (!id) continue;\n    const full = String(g.Name || '').trim().toLowerCase(), first = full.split(/\\s+/)[0];\n    const alias = ((String(g.Info || '').match(/goes by\\s+([^\\n]*)/i) || [])[1] || '').split(/,|\\band\\b/).map(x => x.trim().replace(/\\.$/, '').toLowerCase()).filter(Boolean);\n    const at = names.findIndex(n => n === full || n === first || alias.indexOf(n) !== -1);\n    if (at !== -1) out.push({ id, at }); }\n  return out.sort((x, y) => x.at - y.at).map(x => x.id);\n}\nfunction locInfo(proj, code) {\n  if (!proj) return '';   // v25\n  const cl = proj['Client Name'] ? String((proj['Client Name'] && proj['Client Name'].name) || proj['Client Name']).trim() : '';\n  const team = ['Recordist', 'Editor', 'Mixer'].map(k => k + ': ' + (locNames(proj[k]).join(', ') || '-')).join(' · ');\n  return '*' + String(proj['Project Title'] || '').trim() + '*' + (cl ? ' · ' + cl : '') + '\\n' + team;\n}\n\n// The newest valid row of the Jessie Reference Cache data table (same check as main's Reference Snapshot).\nfunction readCache(rows) {\n  let best = null;\n  for (const r of rows || []) {\n    if (!r || r.cache_key !== 'jessie-reference') continue;\n    let d; try { d = JSON.parse(r.payload); } catch (e) { continue; }\n    if (!d || !Array.isArray(d.rooms) || !Array.isArray(d.sessionTypes) || !Array.isArray(d.bookers)) continue;\n    const at = Date.parse(r.refreshed_at || '') || 0;\n    if (!best || at > best.at) best = { at, d };\n  }\n  return best ? best.d : null;\n}\n\n// Booking rows (v11): a booking in a message is a section (block_id bk_<id>) and its Change / Cancel buttons (bka_<id>).\n// The buttons carry the booking: {id, d: YYYY-MM-DD, s / e: HH:MM (Manila), r: room, t: title}.\nconst _DS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], _MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\nconst _DL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], _ML = ['January','February','March','April','May','June','July','August','September','October','November','December'];\nfunction t12(hm) { if (!hm) return ''; let [h, m] = String(hm).split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + String(m).padStart(2, '0') + ' ' + ap; }\nfunction dayShort(d) { const x = new Date(d + 'T12:00:00Z'); return _DS[x.getUTCDay()] + ', ' + _MS[x.getUTCMonth()] + ' ' + x.getUTCDate(); }\nfunction dayLong(d) { const x = new Date(d + 'T12:00:00Z'); return _DL[x.getUTCDay()] + ', ' + _ML[x.getUTCMonth()] + ' ' + x.getUTCDate() + ', ' + x.getUTCFullYear(); }\nfunction addDays(d, n) { return new Date(Date.parse(d + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); }\nfunction whenLine(b) { return dayShort(b.d) + ' · ' + (b.s && !(b.s === '00:00' && b.e === '00:00') ? t12(b.s) + ' – ' + t12(b.e) : 'all day') + (b.r ? ' · ' + roomMain(b.r) + (roomHold(b.r) ? ' + ' + roomHold(b.r) : '') : ''); }\nfunction bkValue(b) { return JSON.stringify({ id: b.id, d: b.d, s: b.s || '', e: b.e || '', r: b.r || '', t: String(b.t || '').slice(0, 150), st: b.st || '' }); }   // v24: st\nfunction bkButtons(b) {\n  const pt = x => ({ type: 'plain_text', text: x });\n  return { type: 'actions', block_id: 'bka_' + b.id, elements: [\n    { type: 'button', action_id: 'bk_change', value: bkValue(b), text: pt('Change') },\n    { type: 'button', action_id: 'bk_cancel', style: 'danger', value: bkValue(b), text: pt('Cancel'),\n      confirm: { title: pt('Cancel this booking?'), text: { type: 'mrkdwn', text: ('*' + b.t + '*\\n' + whenLine(b)).slice(0, 290) },\n                 confirm: pt('Cancel booking'), deny: pt('Keep it'), style: 'danger' } } ] };\n}\n// v21: a booking's rooms - the first is the studio, a later studio / M booth is its booth (\"Studio F + Studio A\"),\n// any other later room is a holding room\nfunction roomList(r) { return String(r || '').split(',').map(x => x.trim()).filter(Boolean); }\nfunction roomMain(r) { const a = roomList(r); if (a[0] && !/^(?:Studio\\s|M\\d)/i.test(a[0])) return a.join(' + ');   // v53: a meeting in several rooms (\"Likha + Katha\")\n  return [a[0]].concat(a.slice(1).filter(x => /^(?:Studio\\s|M\\d)/i.test(x))).filter(Boolean).join(' + '); }\nfunction roomHold(r) { const a = roomList(r); if (a[0] && !/^(?:Studio\\s|M\\d)/i.test(a[0])) return '';   // v53: a meeting's rooms are all its rooms\n  return a.slice(1).filter(x => !/^(?:Studio\\s|M\\d)/i.test(x)).join(', '); }\nfunction roomExtras(r) { return roomList(r).slice(1); }\nfunction bkCard(b, head) { return head + '\\n\\n*' + b.t + '*\\n*Date:* ' + dayLong(b.d) + '\\n*Time:* ' + (b.s && !(b.s === '00:00' && b.e === '00:00') ? t12(b.s) + ' – ' + t12(b.e) : 'All day') + '\\n*Room:* ' + (roomMain(b.r) || '-') + (roomHold(b.r) ? '\\n*Holding room:* ' + roomHold(b.r) : '') + noteLine(b.nt); }\n// a Google event -> a booking (Manila times; the room from its room attendee, else its location)\n// v19: a calendar room label (\"KDC Plaza-Top Level-Likha (Big Room)\") -> the room's own name (\"Likha\")\nfunction roomName(x) { return String(x || '').replace(/^KDC Plaza-Top Level-/i, '').replace(/(?:\\s*\\([^)]*\\))+\\s*$/, '').trim(); }   // v22: \"Likha (Big Room) (12)\" -> Likha\nfunction evRoom(e) { const r = (e.attendees || []).filter(a => a.resource || /@resource\\.calendar\\.google\\.com$/i.test(String(a.email || '')))\n  .map(a => roomName(a.displayName)).filter(Boolean);\n  // v22: Google lists the rooms in its own order - the booking's \"Rooms:\" line keeps studio, booth, holding rooms\n  const w = (String(e.description || '').match(/(?:^|\\|)\\s*Rooms:\\s*([^|\\n]+)/i) || [])[1];\n  if (w && r.length) { const o = w.split(',').map(x => x.trim()).filter(Boolean), lc = a => a.map(x => x.toLowerCase()).sort().join();\n    if (lc(o) === lc(r)) return r.slice().sort((x, y) => o.findIndex(z => z.toLowerCase() === x.toLowerCase()) - o.findIndex(z => z.toLowerCase() === y.toLowerCase())).join(', '); }\n  return r.length ? r.join(', ') : roomName(e.location); }\nfunction evType(e) { return ((String(e.description || '').match(/\\n\\s*SType:\\s*([^\\n]+)/) || [])[1] || '').trim(); }   // v24\n// v44 / v283 / Reminders v6 (26 Oct, Howard): the booking's note in Slack - \"*Notes:*\" at the end of a card, \"📝\" and its first\n// line in a list. From the event's \"Notes:\" block (Book Session v122) or an older booking's inline \"| Notes: …\".\nfunction evNote(e) { const d = String((e && e.description) || ''); const m = d.match(/\\n\\s*\\n\\s*Notes?:\\s*([\\s\\S]*)$/i) || d.match(/(?:^|\\|)\\s*Notes?:\\s*([^|]*)$/i) || d.match(/(?:^|\\|)\\s*Notes?:\\s*([^|\\n]*)/i); return m ? m[1].trim() : ''; }\nfunction noteLine(nt) { nt = String(nt || '').trim(); if (!nt) return ''; if (nt.length > 600) nt = nt.slice(0, 600).trim() + '…'; return '\\n*Notes:*' + (/\\n/.test(nt) ? '\\n' : ' ') + nt; }\nfunction noteRow(nt) { const f = String(nt || '').split('\\n').map(x => x.trim()).find(Boolean) || ''; return f ? '\\n📝 ' + (f.length > 80 ? f.slice(0, 80).trim() + '…' : f) : ''; }\nfunction evBooking(e) {\n  const sd = e.start && e.start.dateTime, ed = e.end && e.end.dateTime;\n  const m = x => { const d = new Date(new Date(x).getTime() + 8 * 3600000); return { d: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16) }; };\n  if (sd) { const a = m(sd), b = m(ed); return { id: e.id, d: a.d, s: a.hm, e: b.hm, r: evRoom(e), t: e.summary || '(no title)', st: evType(e), nt: evNote(e) }; }\n  return { id: e.id, d: String((e.start && e.start.date) || ''), s: '', e: '', r: evRoom(e), t: e.summary || '(no title)', st: evType(e), nt: evNote(e) };\n}\n\n// The Change form (v11): the booking's current date, start, end and room to start from; rooms of the same kind (studios,\n// M booths, conference rooms) with the current one first.\n// v30 (round 12, Howard 20 Oct): the Change form offers a Vocal booth / Holding rooms whenever the booking type offers them\n// on Book (Build Step 2's rules), not only when the booking already has one; empty = none\nfunction pairOfferC(T, data) { const K = typeKind(T); if (K !== 'studio' && K !== 'loc') return { booth: false, hold: false };\n  const ST = ((data && data.sessionTypes) || []).find(r => String((r.fields || {}).Type || '').trim().toLowerCase() === String(T || '').trim().toLowerCase());\n  const req = String(((ST || {}).fields || {})['Room Requirements'] || '');\n  const need = K === 'loc' && /vocal booth/i.test(req);\n  return { booth: need || (K === 'studio' && /recording/i.test(String(T || '')) && !onlyRoom(T)), hold: K === 'studio' && /holding|conference/i.test(req) }; }\nfunction pairBlocksC(T, data, rooms, RP, pickB, pickH, pickM, meet) {   // v53: pickM / meet - + Multiple studios / rooms\n  const pt = x => ({ type: 'plain_text', text: x }), off = pairOfferC(T, data), out = [];\n  const sortN = a => a.slice().sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));\n  const bNow = pickB != null ? [].concat(pickB) : RP.booths, hNow = pickH != null ? pickH : RP.holds;   // v53: the booths (several)\n  const bo = sortN([].concat(rooms.vb || [])).map(n => ({ text: pt(n), value: n })).slice(0, 100);\n  if (!meet && (off.booth || RP.booths.length) && bo.length) { const bi = bo.filter(o => bNow.indexOf(o.value) !== -1);   // v53: several booths, empty = no booth\n    out.push({ type: 'input', block_id: 'booth_c', optional: true, label: pt('Vocal booths'), element: Object.assign({ type: 'multi_static_select', action_id: 'booth_c_pick', placeholder: pt('No booth'), options: bo }, bi.length ? { initial_options: bi } : {}) }); }\n  const ho = sortN([].concat(rooms.common || []).filter(n => !/^lobby$/i.test(n))).map(n => ({ text: pt(n), value: n })).slice(0, 10);\n  if (!meet && (off.hold || RP.holds.length) && ho.length) { const hi = ho.filter(o => [].concat(hNow || []).indexOf(o.value) !== -1);   // v25: a dropdown (v53: a meeting's rooms below)\n    out.push({ type: 'input', block_id: 'holding_c', optional: true, label: pt('Holding rooms'), element: Object.assign({ type: 'multi_static_select', action_id: 'holding_c_pick', placeholder: pt('Select holding rooms'), options: ho }, hi.length ? { initial_options: hi } : {}) }); }\n  // v53 (Howard, 28 Oct): one booking in several studios (a meeting / event: several rooms) - one calendar event, every room on\n  // it; added or taken off here (Move checks each one free). Not for Van Recording, Atmos or Post Processing (one room each).\n  const K = typeKind(T), more = meet ? 'rooms' : ((K === 'studio' || K === 'loc') && !onlyRoom(T)) ? 'studios' : '';\n  const isS = n => [].concat(rooms.common || []).indexOf(n) === -1 && [].concat(rooms.vb || []).indexOf(n) === -1 && !/^M[1-8]$/.test(n);\n  const mNow = pickM != null ? [].concat(pickM) : (meet ? RP.studios.concat(RP.holds) : RP.studios);\n  const pool = (meet ? sortN([].concat(rooms.common || [])) : []).concat(sortN([].concat(rooms.all || []).filter(isS))).concat(mNow)\n    .filter((n, i, a) => n && a.indexOf(n) === i && n !== RP.studio && (mNow.indexOf(n) !== -1 || roomAllowed(n, T)));\n  if ((more || mNow.length) && pool.length) { const mo = pool.slice(0, 100).map(n => ({ text: pt(n), value: n })), mi = mo.filter(o => mNow.indexOf(o.value) !== -1);\n    out.push({ type: 'input', block_id: meet ? 'rooms_c' : 'studios_c', optional: true, label: pt(meet ? '+ Multiple rooms' : '+ Additional studios'   /* v80 (Howard): Additional studios */),\n      element: Object.assign({ type: 'multi_static_select', action_id: 'more_c_pick', placeholder: pt(meet ? 'Select more rooms' : 'Select more studios'), options: mo }, mi.length ? { initial_options: mi } : {}) }); }\n  pickedLines(out, null, null);   // v64\n  return out; }\nfunction changeView(b, cur, warn, meta, rooms, det) {\n  const pt = x => ({ type: 'plain_text', text: x });\n  const times = [];\n  for (let i = 0; i < 48; i++) { const mins = (6 * 60 + i * 30) % 1440, h = Math.floor(mins / 60), mm = mins % 60;\n    times.push({ text: pt(((h % 12) || 12) + ':' + String(mm).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM')), value: String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0') }); }\n  const key = v => (Number(v.split(':')[0]) * 60 + Number(v.split(':')[1]) - 360 + 1440) % 1440;\n  const tOpt = v => { if (!/^\\d{2}:\\d{2}$/.test(String(v || ''))) return null; let o = times.find(x => x.value === v); if (o) return o;\n    o = { text: pt(t12(v)), value: v }; const at = times.findIndex(x => key(x.value) > key(v)); times.splice(at === -1 ? times.length : at, 0, o); return o; };\n  const END_MID = { text: pt('11:59 PM'), value: '23:59' };   // v42: the End list ends the day at 11:59 PM\n  [b.s, b.e].filter(v => v !== '23:59').forEach(tOpt);\n  const so = tOpt(cur.s), eo = (cur.e === '23:59' || cur.e === '00:00') ? END_MID : tOpt(cur.e);\n  // v19 (Slack test: a meeting in \"Likha (Big Room)\" was offered studios): the room's own name, and only rooms of its kind\n  const br = canonRoom(b.r, rooms);\n  const kind = n => /^M[1-8]$/.test(n) ? 'booth' : (rooms.common.indexOf(n) !== -1 ? 'common' : ((rooms.vb || []).indexOf(n) !== -1 && !(/^studio e$/i.test(n) && /^(?:post processing|multimedia post)$/i.test(String(T0 || ''))) ? 'vbooth' : 'studio'));   // v22; v64: Studio E for Post Processing\n  const known = rooms.all.indexOf(br) !== -1;\n  // v25: a meeting / event can move to a studio; Studio M only for Van Recording; Atmos only in Studio C\n  const T0 = String((det && det.vals && det.vals.st) || b.st || ''), only = onlyRoom(T0);\n  const same = (known ? rooms.all.filter(n => typeKind(T0) === 'maint' || kind(n) === kind(br) || (kind(br) === 'common' && kind(n) === 'studio')).sort((x, y) => x.localeCompare(y, 'en', { numeric: true })) : [])\n    .filter(n => only ? n === only : (typeKind(T0) === 'maint' || roomAllowed(n, T0)));   // v26: Studio E only for Post Processing too\n  const rnames = (br ? [br] : []).concat(same.filter(n => n !== br)).slice(0, 100);\n  const ropts = rnames.map(n => ({ text: pt(n), value: n }));\n  const blocks = [{ type: 'section', text: { type: 'mrkdwn', text: '*' + b.t + '*\\nNow: ' + whenLine(b) } }];\n  if (warn) blocks.push({ type: 'section', block_id: 'problem', text: { type: 'mrkdwn', text: '⚠️ ' + warn } });\n  // v24: \"What's it for?\" first - the booking's session type (its event's SType line), changeable; the details below follow it\n  if (det && det.data && parseTitle(b).kind !== 'booth' && typeKind(String(b.st || '')) !== 'maint') { const grp = parseTitle(b).kind === 'meeting' ? 'meeting' : 'session';\n    const tOpts = sessionTypeOpts(det.data, grp), tNow = String((det.vals && det.vals.st) || b.st || ''), tIni = tOpts.find(o => o.value === tNow);\n    if (tOpts.length) blocks.push({ type: 'input', block_id: 'purpose_c', dispatch_action: true, optional: !tIni, label: pt(\"What's it for?\"),\n      element: Object.assign({ type: 'static_select', action_id: 'purpose_c', placeholder: pt('Select a booking type'), options: tOpts }, tIni ? { initial_option: tIni } : {}) }); }   // v25: no hint\n  blocks.push({ type: 'input', block_id: 'date', label: pt('Date'), element: Object.assign({ type: 'datepicker', action_id: 'date_pick', placeholder: pt('Select a date') }, /^\\d{4}-\\d{2}-\\d{2}$/.test(cur.d || '') ? { initial_date: cur.d } : {}) });\n  // v22: an all-day booking (no times, or 12:00 AM to 12:00 AM) - the All day box ticked, no Start / End (unticking brings them)\n  const allDay = cur.allDay === true || (cur.allDay !== false && ((!cur.s && !cur.e) || (cur.s === '00:00' && cur.e === '00:00')));\n  if (allDay) { const ad = { type: 'actions', block_id: 'allday_toggle', elements: [{ type: 'checkboxes', action_id: 'allday_toggle',\n      options: [{ text: pt('All day booking'), value: 'allday' }] }] }; ad.elements[0].initial_options = ad.elements[0].options; blocks.push(ad); }\n  else blocks.push({ type: 'input', block_id: 'start', label: pt('Start'), element: Object.assign({ type: 'static_select', action_id: 'start_pick', placeholder: pt('Select a start time'), options: times }, so ? { initial_option: so } : {}) },\n    { type: 'input', block_id: 'end', label: pt('End'), element: Object.assign({ type: 'static_select', action_id: 'end_pick', placeholder: pt('Select an end time'), options: times.map(x => x.value === '00:00' ? END_MID : x) }, eo ? { initial_option: eo } : {}) });\n  const cr = canonRoom(cur.r, rooms);\n  if (cr && known && kind(cr) === kind(br) && ropts.length && !ropts.some(o => o.value === cr)) ropts.splice(1, 0, { text: pt(cr), value: cr });   // v12: a typed room (v19: same kind only)\n  // v22: a booking with a booth or holding rooms - Studio, Booth (or No booth), Holding rooms, like Book (Move checks them free)\n  const meetC = kind(br) === 'common' || typeKind(T0) === 'meeting' || typeKind(T0) === 'maint';   // v53: a meeting / event - + Multiple rooms\n  const RP = roomParts(cur.r || b.r, rooms, meetC), PB = (kind(br) === 'studio' || meetC) ? pairBlocksC(T0, det && det.data, rooms, RP, null, null, null, meetC) : [],\n    multi = PB.some(x => x.block_id === 'booth_c' || x.block_id === 'holding_c');   // v30; v53: the Studio label as before\n  if (ropts.length) { const ro = ropts.find(o => o.value === (cr || br)) || ropts[0];\n    blocks.push({ type: 'input', block_id: 'room', label: pt(multi && kind(br) === 'studio' ? 'Studio' : 'Room'), element: { type: 'static_select', action_id: 'room_pick', options: ropts, initial_option: ro } }); }\n  if (PB.length) blocks.push(...PB);   // v30: the booth / holding rooms the booking type offers (pairBlocksC)\n  // v18: the other details behind a small checkbox (route 8); open again after a problem, with what was entered\n  const tog = { type: 'actions', block_id: 'details_toggle', elements: [{ type: 'checkboxes', action_id: 'details_toggle',\n    options: [{ text: pt('Change other details'), value: 'det' }] }] };\n  // v24: the details shown at once (no tick box)\n  if (det && det.data) blocks.push({ type: 'divider', block_id: 'det_anchor' }, ...detBlocks(b, det.data, det.vals));\n  else blocks.push(tog);\n  return { type: 'modal', callback_id: 'change_booking', title: pt('Change booking'), submit: pt('Change'), close: pt('Cancel'),\n    private_metadata: JSON.stringify(meta), blocks };\n}\n// v18: \"Change other session details\" - read from the booking's title (PROJECT / Client / initials, CODE / initials,\n// ROOM - title) and Bookers (initials -> the person)\nfunction parseTitle(b) {\n  const t = String(b.t || ''), r = String(b.r || '');\n  // v33: \"POST PROCESSING - <PROJECT> / <who>\" (or \"POST PROCESSING - <who>\")\n  { const pm = t.match(/^\\s*(?:POST PROCESSING|MULTIMEDIA POST)\\s+-\\s+(?:(.+?)\\s+\\/\\s+)?(.+?)\\s*$/i); if (pm) return { kind: 'post', project: (pm[1] || '').trim(), name: pm[2].trim() }; }\n  if (/^M[1-8]$/.test(r)) { const m = t.match(/^\\S+\\s+-\\s+(.+)$/); return { kind: 'booth', name: m ? m[1].trim() : '' }; }   // v25: the name after \"M2 - \"\n  const segs = t.split(' / ').map(x => x.trim());\n  if (segs.length === 1) { const m = t.match(/^(.+?)\\s+-\\s+(.+)$/); return { kind: 'meeting', title: m ? m[2] : t, prefix: m ? m[1] : '' }; }\n  const ini = segs[segs.length - 1].split(/\\s+x\\s+/i).map(x => (x || '').trim());\n  // v43 (Q3: \"REQUEST-QA / AEG\" opened Change with no project): a code only for a Localization / QC booking (or one with no type)\n  const _loc = /^(?:localization|qc)\\b/i.test(String(b.st || ''));\n  if (segs.length === 2 && (_loc || (!b.st && /^[A-Z0-9]+(?:-[A-Z0-9]+)+$/.test(segs[0])))) return { kind: 'loc', code: segs[0], ei: ini[0] || '', ai: '' };\n  return { kind: 'studio', project: segs[0], client: segs.length >= 3 ? segs.slice(1, -1).join(' / ') : '', ei: ini[0] || '', ai: ini[1] || '' };\n}\nfunction staffOf(data) { return ((data && data.bookers) || []).map(x => { const f = x.fields || {};\n  return { name: String(f.Name || '').trim(), info: String(f.Info || ''), ini: String(f.Initials || '').trim(), dept: [].concat(f.Department || []),\n           auth: [].concat(f.Authority || []).map(a => String((a && a.name) || a).trim().toLowerCase()),   // v88 (PENDING 161)   // v33: dept\n           slack: String(f['Slack User ID'] || '').split(/[\\s,]+/).filter(Boolean)[0] || '' }; }).filter(x => x.name && x.slack); }\nfunction byIni(st, ini) { let h = st.filter(x => ini && x.ini.toLowerCase() === String(ini).toLowerCase());\n  if (h.length > 1) h = h.filter(x => (x.auth || []).indexOf('client booking') !== -1);   // v88 (PENDING 161): shared initials - the one who books studios\n  return h.length === 1 ? h[0] : null; }\nfunction detOrig(b, data) { const P = parseTitle(b), st = staffOf(data);\n  const _ids = s => String(s || '').trim().split(/\\s+/).map(x => byIni(st, x)).filter(Boolean).map(x => x.slack).join(',');   // v70: \"HL AEG\" -> both\n  return Object.assign({}, P, { en: P.kind === 'post' ? oneBooker(data, P.name) : _ids(P.ei), ar: _ids(P.ai) || (P.kind === 'studio' ? 'none' : '') }); }   // v33: post - the title's who\nfunction detBlocks(b, data, vals) {   // v24: the fields of the booking's session type (or the type picked on the form)\n  const pt = x => ({ type: 'plain_text', text: x });\n  const O = detOrig(b, data), V = Object.assign({}, O, vals || {}), st = staffOf(data);\n  const T = String((vals && vals.st) || b.st || ''), K = typeKind(T) || O.kind;\n  // v43: the type changed on the form - the project and the code carry over to each other (nothing to type again)\n  if (K !== 'loc' && !V.project && O.code && !(vals && 'project' in vals)) V.project = O.code;\n  if (K === 'loc' && !V.code && O.project && !(vals && 'code' in vals)) V.code = O.project;\n  const R = T ? typeRoles(data, T) : { known: false, eng: K !== 'meeting', arr: K === 'studio' && !!O.ai, either: false };\n  const iv = (el, v) => { v = String(v || '').trim().slice(0, 150); if (v) el.initial_value = v; return el; };\n  const inp = (bid, label, el, opt) => Object.assign({ type: 'input', block_id: bid, label: pt(label), element: el }, opt ? { optional: true } : {});   /* v75: no multi-select sends its picks (no Picked: line) */   // v70: a multi-select names its picks (Picked:)\n  const txt = (aid, v, o) => iv(Object.assign({ type: 'plain_text_input', action_id: aid, placeholder: pt('\\u2800') }, o || {}), v);   // v25: blank boxes\n  const popt = x => ({ text: pt(x.name), value: x.slack });\n  const engs = st.filter(x => /\\bengineer\\b/i.test(x.info) && (listable(x) || String(V.en || '').split(',').indexOf(x.slack) !== -1)).sort((x, y) => x.name.localeCompare(y.name)).slice(0, 100).map(popt);   // v26: no \"No engineer\" / \"No arranger\" -\n  const arrs = st.filter(x => /\\barranger\\b/i.test(x.info) && (listable(x) || String(V.ar || '').split(',').indexOf(x.slack) !== -1)).sort((x, y) => x.name.localeCompare(y.name)).slice(0, 100).map(popt);    // an optional dropdown empties itself\n  // v70: several engineers / arrangers (not Localization) - a multi-select, its picks from a comma list (no \"none\")\n  const msel = (aid, opts, val, ph) => { const w = String(val || '').split(',').map(x => x.trim()).filter(x => x && x !== 'none'), os = opts.filter(x => x.value !== 'none');\n    const io = os.filter(x => w.indexOf(x.value) !== -1); return Object.assign({ type: 'multi_static_select', action_id: aid, placeholder: pt(ph), options: os }, io.length ? { initial_options: io } : {}); };\n  const sel = (aid, opts, val, ph) => { const o = opts.find(x => x.value === val); return Object.assign({ type: 'static_select', action_id: aid, placeholder: pt(ph), options: opts }, o ? { initial_option: o } : {}); };\n  const notes = inp('det_notes', 'Note', txt('det_notes_in', '', { multiline: true }), true);\n  const engIn = opt => K === 'loc' ? inp('det_engineer', 'Engineer', sel('det_engineer_pick', opt ? engs.concat([{ text: { type: 'plain_text', text: 'No engineer' }, value: 'none' }]) : engs, opt ? (V.en || 'none') : V.en, opt ? 'No engineer' : 'Select an engineer'), false)\n    : inp('det_engineer', 'Engineer', msel('det_engineer_pick', engs, V.en, opt ? 'No engineer' : 'Select engineers'), !!opt)   /* v70: several */   /* v39: required, \"No engineer\" picked */;\n  if (K === 'booth') return [inp('det_forname', 'Who is it for?', txt('det_forname_in', V.forname != null ? V.forname : O.name))];   // v25: the name in the title\n  if (K === 'maint') return [notes];   /* v89: Maintenance - the Note only */ if (K === 'meeting') return [inp('det_title', T === 'Event' ? 'Event title' : 'Meeting title', txt('det_title_in', V.title)), notes];\n  if (K === 'loc') { const code = String(V.code || '').trim();   // v25: a typed code (Enter: the project's people)\n    return [inp('det_code', 'Project code', txt('det_code_in', code)),   // v30: no Enter\n      engIn(false), notes]; }\n  if (K === 'post') { const _p = st.find(x => x.slack === V.en);   // v33 (Howard, 20 Oct): \"Who is it for?\" (text), the booking's person to start\n    return [inp('det_project', 'Project title', txt('det_project_in', V.project), true), inp('det_forname', 'Who is it for?', txt('det_forname_in', V.forname != null ? V.forname : (O.kind === 'post' && O.name ? O.name : (_p ? _p.name.split(/\\s+/)[0] : '')))), notes]; }\n  if (K === 'atmos') return [inp('det_project', 'Project title or code', txt('det_project_in', V.project || V.code)), engIn(false), notes];   // v25\n  const out = [inp('det_project', 'Project title', txt('det_project_in', V.project)),\n    inp('det_client', 'Client', txt('det_client_in', V.client), true)];\n  const _team = [].concat(R.eng || !R.known ? [engIn(R.either)] : []).concat(R.arr ? [(K === 'loc' ? inp('det_arranger', 'Arranger', sel('det_arranger_pick', arrs.concat([{ text: { type: 'plain_text', text: 'No arranger' }, value: 'none' }]), V.ar || 'none', 'No arranger'), false) : inp('det_arranger', 'Arranger', msel('det_arranger_pick', arrs, V.ar, 'No arranger'), true))   /* v70: several */   /* v39: required, \"No arranger\" picked */] : []);\n  out.push(...(arrFirst(data, T) ? _team.slice().reverse() : _team));   // v33: Music - the Arranger first\n  out.push(notes);\n  return out;\n}\n// the new title from the details - and a meeting's new room (it leads the title)\nfunction detTitle(b, data, d, room) {   // v24: the title follows the session type picked on the form (its kind decides the shape)\n  d = d || {};\n  const O = detOrig(b, data), st = staffOf(data), ini = id => String(id || '').split(',').map(z => { const x = st.find(y => y.slack === z.trim()); return x ? x.ini : ''; }).filter(Boolean).join(' ');   // v70: \"HL AEG\"\n  const K = typeKind(d.st || '') || O.kind;\n  if (typeKind(d.st || b.st || '') === 'maint')   // v89: \"STUDIO F - MAINTENANCE\" - the rooms, as they are now\n    return (rs => { const _n = (x, y) => x.localeCompare(y, 'en', { numeric: true }), st = rs.filter(r => /^studio\\s/i.test(r)).sort(_n),   /* v93 (Howard, 2 Dec): \"STUDIOS 7, 8, F, SALIN\" */\n    ot = rs.filter(r => !/^studio\\s/i.test(r)).sort((x, y) => (/^M\\d/i.test(x) ? 0 : 1) - (/^M\\d/i.test(y) ? 0 : 1) || _n(x, y));\n    return [].concat(st.length > 1 ? ['STUDIOS ' + st.map(r => r.replace(/^studio\\s+/i, '').toUpperCase()).join(', ')] : st.map(r => r.toUpperCase()), ot.map(r => r.toUpperCase())).join(', '); })(String(room || b.r || '').split(',').map(x => x.trim()).filter(Boolean)) + ' - MAINTENANCE';\n  if (K === 'booth' || O.kind === 'booth') {   // v25: \"M2 - <name>\" - the room and the name as now\n    const nm0 = d.forname != null && d.forname !== '' ? d.forname : (O.name || ''), nmB = nm0 === (O.name || '') ? nm0 : cap1(nm0);   // an unchanged name stays as it was\n    const rm = String(room || String(b.r || '').split(',')[0] || '').trim().toUpperCase();\n    return nmB && rm ? rm + ' - ' + nmB : b.t; }\n  if (K === 'meeting') { const t0 = O.title || O.project || '', tt = d.title != null ? String(d.title).trim() : t0;   // v25: a new title starts with a capital;\n    return String(room || O.prefix || b.r || '').toUpperCase() + ' - ' + (tt === t0 ? tt : cap1(tt)); }        // an unchanged one stays as it was (no pointless change)\n  const ok = x => x && x !== 'none';\n  const ei = d.teamShown ? (ok(d.en) ? ini(d.en) : '') : (ok(d.en) ? ini(d.en) : (d.en === 'none' ? '' : O.ei));\n  const ai = d.teamShown ? (ok(d.ar) ? ini(d.ar) : '') : (ok(d.ar) ? ini(d.ar) : (d.ar === 'none' ? '' : O.ai));\n  const inits = [ei, ai].filter(Boolean).join(' x ');\n  if (K === 'loc') return [String(d.code ? d.code : (O.code || '')).trim(), inits].filter(Boolean).join(' / ');\n  if (K === 'post') { const _who = d.forname != null && String(d.forname).trim() !== '' ? cap1(d.forname) : (O.kind === 'post' ? O.name : '');   // v33: the Post Processing title\n    const _pj = String(d.project != null ? d.project : (O.project || '')).trim().replace(/^(?:project|proj)\\s+/i, '').toUpperCase();\n    if (_who) return (/^\\s*POST PROCESSING\\s+-/i.test(String((b && b.t) || '')) ? 'POST PROCESSING - ' : 'MULTIMEDIA POST - ') + (_pj ? _pj + ' / ' : '') + _who; }   // v82: an existing booking keeps its prefix\n  if (K === 'atmos') return [String(d.project ? d.project : (O.project || O.code || '')).trim().toUpperCase(), ei].filter(Boolean).join(' / ');   // v25: PROJECT / initials\n  return [String(d.project != null && d.project !== '' ? d.project : (O.project || O.code || '')).trim().replace(/^(?:project|proj)\\s+/i, '').toUpperCase(),\n          K === 'post' ? '' : String(d.client != null ? d.client : (O.client || '')).trim(), K === 'post' ? (ei || O.ei) : inits].filter(Boolean).join(' / ');   // v30: the Booker picked\n}\n// v19: a room as the calendar or an older button names it (\"Likha (Big Room)\") -> the room list's name\nfunction canonRoom(x, rooms) { const v = roomName(String(x || '').split(',')[0]); const all = (rooms && rooms.all) || []; return all.find(a => a.toLowerCase() === v.toLowerCase()) || v; }\nfunction roomLists(data) {\n  const all = [], common = [], vb = [];\n  for (const r of (data && data.rooms) || []) { const f = r.fields || {}; const n = String(f['Room Name'] || '').trim(); if (!n) continue; all.push(n);\n    const k = [].concat(f['Room Type'] || []).map(x => String(x).toLowerCase()); if (k.indexOf('conference room') !== -1 || k.indexOf('lobby') !== -1) common.push(n);\n    if (f['Vocal Booth'] === true) vb.push(n); }   // v22\n  return { all, common, vb };\n}\n// v22: a booking's rooms by kind - the studio (or the one room), its booth(s), its holding rooms\n// v53: + the other studios (a second studio was counted as a holding room); a meeting's first room is its room (meet)\nfunction roomParts(r, rooms, meet) {\n  const all = (rooms && rooms.all) || [], cn = x => { const v = roomName(x); return all.find(a => a.toLowerCase() === v.toLowerCase()) || v; };\n  const list = String(r || '').split(',').map(x => cn(x.trim())).filter(Boolean);\n  const isC = n => ((rooms && rooms.common) || []).indexOf(n) !== -1, isB = n => ((rooms && rooms.vb) || []).indexOf(n) !== -1;\n  const isS = n => !isC(n) && !isB(n) && !/^M[1-8]$/.test(n) && all.indexOf(n) !== -1;\n  const studio = meet ? (list[0] || '') : (list.find(n => !isC(n) && !isB(n)) || list[0] || '');\n  const rest = list.filter(n => n !== studio);\n  return { studio, studios: rest.filter(isS), booths: rest.filter(isB), holds: rest.filter(n => !isB(n) && !isS(n)) };\n}\nfunction orderRooms(r, rooms, meet) { const P = roomParts(r, rooms, meet); return [P.studio].concat(P.studios, P.booths, P.holds).filter(Boolean).join(', '); }\n\n// Build Change (v11): Change was pressed on a booking - the form starts at its current values.\nconst c = $('Check Signature').first().json;\nconst p = {};\nconst RC = $('Read Cleared').first().json;   // v37: their booking, from the request\nlet b = Object.assign({}, RC.inc || {});\n// v38: only an open request, and only its requester (or Howard while testing) - a request kept, withdrawn or done opens nothing\n// LAUNCH SWITCH: '' at launch.\nconst DEV_REDIRECT = '';\nconst _row = $('Read Requests C').all().map(i => i.json || {}).find(r => r['Request ID'] && String(r['Request ID']) === String(RC.rid || ''));\nif (!_row || String(_row['Status'] || '').toUpperCase() !== 'PENDING' || !(c.user === String(_row['Requester'] || '') || (DEV_REDIRECT && c.user === DEV_REDIRECT)))\n  return [{ json: { view_id: RC.viewId, view: { type: 'modal', title: { type: 'plain_text', text: 'Change booking' }, close: { type: 'plain_text', text: 'Close' },\n    blocks: [{ type: 'section', text: { type: 'mrkdwn', text: 'That request isn’t open any more – nothing was changed.' } }] } } }];\n{ let _M = {}; try { _M = JSON.parse(_row['Messages'] || '{}') || {}; } catch (e) { _M = {}; }   // v49 (PENDING 121): the booking as the request has it now\n  if (_M.inc && _M.inc.id) b = Object.assign({}, b, _M.inc); }\n// v12: the new values typed in the chat (main v265) - the form starts there; a start alone keeps the booking's length\nconst nIn = (b.n && typeof b.n === 'object') ? b.n : null; delete b.n;\nconst mins = hm => { const m = String(hm || '').match(/^(\\d{2}):(\\d{2})$/); return m ? +m[1] * 60 + +m[2] : null; };\nconst cur = { d: b.d, s: b.s, e: b.e, r: b.r };\nif (nIn) {\n  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(String(nIn.d || ''))) cur.d = nIn.d;\n  if (nIn.r) cur.r = nIn.r;\n  if (mins(nIn.s) !== null && mins(nIn.e) !== null) { cur.s = nIn.s; cur.e = nIn.e; }\n  else if (mins(nIn.s) !== null && mins(b.s) !== null && mins(b.e) !== null) { const e = mins(nIn.s) + mins(b.e) - mins(b.s); cur.s = nIn.s;\n    cur.e = e < 1440 ? String(Math.floor(e / 60)).padStart(2, '0') + ':' + String(e % 60).padStart(2, '0') : ''; }\n  else if (mins(nIn.e) !== null) cur.e = nIn.e;\n}\nconst data = readCache($('Read Cache C').all().map(i => i.json || {}));\n// v22: the rooms in order - studio, booth, holding rooms (older bookings have no Rooms line; Google reorders them)\nif (data && b.r) { b.r = orderRooms(b.r, roomLists(data), parseTitle(b).kind === 'meeting' || typeKind(b.st || '') === 'meeting');   // v53: a meeting's first room stays first\n  if (!(nIn && nIn.r)) cur.r = b.r; }\nconst meta = { b, ch: (p.container && p.container.channel_id) || (p.channel && p.channel.id) || '', ts: (p.container && p.container.message_ts) || '', requester: c.user };\nmeta.ch = ''; meta.ts = ''; meta.as = RC.as; meta.rid = RC.rid;   // v37: changed as its booker; the request's messages are updated by Finalize\nreturn [{ json: { view_id: RC.viewId, view: changeView(b, cur, '', meta, roomLists(data), { data: data || { bookers: [], sessionTypes: [], rooms: [] } }) } }];   // v24: the details shown at once"
       },
-      "id": "ec2bbfcb-ef4d-4f16-aaf0-3be1874bcbec",
+      "id": "b2636987-6486-475d-929e-3c76d99694f2",
       "name": "Build Change C",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2288,
-        3712
+        7904,
+        4160
       ]
     },
     {
@@ -4183,10 +4183,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2528,
-        3712
+        8144,
+        4160
       ],
-      "id": "e48f18ae-0914-4039-96eb-be8aaefbd5ee",
+      "id": "ab5c02de-08cf-4d24-87aa-f6cb05487706",
       "name": "Show Change C",
       "credentials": {
         "slackApi": {
@@ -4213,11 +4213,11 @@
         "options": {}
       },
       "alwaysOutputData": true,
-      "id": "6681de87-8fa1-4907-a58c-dbe60691b99d",
+      "id": "b2f8c3e7-d7ed-4097-82d5-5e49cab84127",
       "name": "Read Requests C",
       "position": [
-        1808,
-        3808
+        7424,
+        4256
       ],
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -4239,10 +4239,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1328,
-        1776
+        6944,
+        2224
       ],
-      "id": "50ace64a-4dc5-4313-9fa5-fc80d3e28aaa",
+      "id": "861caf7d-a850-41f3-95cf-bd1bf156aee0",
       "name": "Get Message C",
       "credentials": {
         "slackApi": {
@@ -4262,10 +4262,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2176,
-        1776
+        7792,
+        2224
       ],
-      "id": "c897cd6d-5ea8-4858-b95a-7648fba88738",
+      "id": "740992fa-bb89-49a6-8413-6bcde94510ca",
       "name": "Get Message C2",
       "credentials": {
         "slackApi": {
@@ -4285,10 +4285,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1440,
-        2640
+        7056,
+        3088
       ],
-      "id": "9529bfce-2df4-494c-b8d6-ebb9132ef55b",
+      "id": "196deb31-b562-440d-b412-c70953c49c84",
       "name": "Get Message K",
       "credentials": {
         "slackApi": {
@@ -4308,10 +4308,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3376,
-        2144
+        8992,
+        2592
       ],
-      "id": "bbceda41-274b-4e34-bb37-9fb0e9b5163b",
+      "id": "0a0390d3-3267-4876-a0e3-d81149594441",
       "name": "Get Message R",
       "credentials": {
         "slackApi": {
@@ -4331,10 +4331,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2656,
-        2256
+        8272,
+        2704
       ],
-      "id": "0ed94ef2-bb03-4eec-b979-11c2f7829989",
+      "id": "24bf8c6e-cfa9-406b-9b7f-121b87dda428",
       "name": "Get Message RA",
       "credentials": {
         "slackApi": {
@@ -4372,10 +4372,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1920,
-        1104
+        7536,
+        1552
       ],
-      "id": "a7f23e86-ade5-4c5b-9542-77eb977c6f8f",
+      "id": "b58c5b4c-1dbb-4738-b246-7918096ee25a",
       "name": "Continue?"
     },
     {
@@ -4392,10 +4392,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2112,
-        1200
+        7728,
+        1648
       ],
-      "id": "42dde4eb-65c9-4b9e-83f5-000903006853",
+      "id": "d6649022-a164-4a89-819e-7e648bd549d4",
       "name": "Open Continue",
       "credentials": {
         "slackApi": {
@@ -4409,65 +4409,65 @@
       "parameters": {
         "jsCode": "// Ops Alert (v46, 27 Oct, PENDING 125): a sub-workflow call failed (Room Availability, Prepare, Book, a series, Move, Cancel).\n// The person is told by the usual answer (the form, or the DM when the window is gone); Howard gets the error here - after launch\n// too (an ops message, like Report Refused). Nothing failed -> no item.\nconst j = ($input.first() || {}).json || {};\nif (!(j.error && j.status === undefined && j.verdict === undefined && j.ok === undefined && j.booked === undefined)) return [];\nlet c = {}; try { c = $('Check Signature').first().json || {}; } catch (e) { c = {}; }\nconst err = typeof j.error === 'string' ? j.error : JSON.stringify(j.error);\nconst at = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 16).replace('T', ' ');\nconst text = '⚠️ Jessie: a step failed (' + (c.action || c.cb || c.type || 'unknown') + ') for <@' + (c.user || '?') + '>, ' + at + ' PHT:\\n' + String(err).slice(0, 1500);\nreturn [{ json: { channel: 'U08V3CKDGJF', text, blocks: [{ type: 'section', text: { type: 'mrkdwn', text: text.slice(0, 2900) } }] } }];"
       },
-      "id": "c7b5078e-e5c7-4e8f-afba-ad43ff6f6663",
+      "id": "01f929fc-9de3-4e33-b543-e2adb63d780e",
       "name": "Ops Alert",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4160,
-        1904
+        9776,
+        2352
       ]
     },
     {
       "parameters": {
         "jsCode": "// Ask DM (v46, 27 Oct, PENDING 128): the Change form's question (\"Did you mean …?\") could not be shown - the window was closed\n// (gotcha 49). It goes to the DM with Continue changing: the Change form again, with what was filled in and the question.\nconst shown = ($input.first() || {}).json || {};\nif (shown.ok !== false) return [];\nconst T = $('To Move').first().json || {}, R = $('Read Change').first().json || {};\nconst b = R.b || {};\nif (!R.user || !b.id) return [];\nconst base = { id: b.id, d: b.d, s: b.s || '', e: b.e || '', r: b.r || '', t: String(b.t || '').slice(0, 150), st: b.st || '', n: Object.assign({}, R.n || {}, R.newRooms ? { r: R.newRooms } : {}),   // v54: every room on it\n  ac: String(T.askedClient || '').slice(0, 150), w: String(T.warn || '').slice(0, 400) };\nconst vals = Object.assign({}, R.d || {}); delete vals.teamShown;\nlet val = JSON.stringify(Object.assign({}, base, { v: vals }));\nif (val.length > 1990) { delete vals.notes; val = JSON.stringify(Object.assign({}, base, { v: vals })); }\nif (val.length > 1990) val = JSON.stringify(base);\nconst DS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\nconst t12 = hm => { let [h, m] = String(hm).split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + String(m).padStart(2, '0') + ' ' + ap; };\nconst x = new Date(String(b.d) + 'T12:00:00Z');\nconst when = isNaN(x) ? '' : DS[x.getUTCDay()] + ', ' + MS[x.getUTCMonth()] + ' ' + x.getUTCDate() + ' · ' + (b.s && !(b.s === '00:00' && b.e === '00:00') ? t12(b.s) + ' – ' + t12(b.e) : 'all day')\n  + (b.r ? ' · ' + String(b.r).split(',').map(y => y.trim()).filter(Boolean).join(' + ') : '');\nconst warn = String(T.warn || 'One thing needs an answer first.');\nconst md = t => ({ type: 'mrkdwn', text: t }), pt = t => ({ type: 'plain_text', text: t });\nreturn [{ json: { channel: R.user, text: 'Not changed yet: ' + warn.replace(/\\*/g, ''), blocks: [\n  { type: 'section', block_id: 'bk_' + b.id, text: md('*' + (b.t || 'Your booking') + '*' + (when ? '\\n' + when : '')) },\n  { type: 'context', block_id: 'bkn_' + b.id, elements: [md('⚠️ *Not changed yet.* ' + warn)] },\n  { type: 'actions', block_id: 'bka_' + b.id, elements: [{ type: 'button', style: 'primary', action_id: 'bk_change', value: val, text: pt('Continue changing') },\n    { type: 'button', action_id: 'my_bookings', value: 'menu', text: pt('My bookings') }] }] } }];"
       },
-      "id": "6dcceea3-f87e-4f7a-8366-37cb70c91f46",
+      "id": "4f6a398b-066f-4f5e-8d52-907711cf54a1",
       "name": "Ask DM",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2736,
-        2320
+        8352,
+        2768
       ]
     },
     {
       "parameters": {
         "jsCode": "// Step 2 DM (v46, 27 Oct, PENDING 128): step 2 could not be shown - the \"Finding free rooms…\" window was closed. The DM gets\n// Continue booking (step 2 again, rooms checked again); a repeating booking gets Book a room (its dates are not on the button).\nconst shown = ($input.first() || {}).json || {};\nif (shown.ok !== false) return [];\nconst s = ($('Read Step 1').first().json || {}).s || {};\nif (!s.requester) return [];\nconst series = !!(s.series && (s.series.dates || []).length > 1);\nconst g = Object.assign({}, s.pre || {}, { d: s.date, s: s.allDay ? '' : s.t0, e: s.allDay ? '' : s.t1, ad: s.allDay ? 1 : 0, p: s.kind === 'booth' ? '__booth' : s.purpose });\nObject.keys(g).forEach(k => { if (!g[k]) delete g[k]; });\nlet val = JSON.stringify(g); if (val.length > 1900) val = JSON.stringify({ d: g.d, s: g.s, e: g.e, ad: g.ad, p: g.p });\nconst cont = !series && !!(g.d && g.p && ((g.s && g.e) || g.ad));\nconst pt = t => ({ type: 'plain_text', text: t });\nconst text = '⚠️ *Not booked yet* – the window closed before the rooms came up.';\nreturn [{ json: { channel: s.requester, text: 'Not booked yet - the window closed before the rooms came up.', blocks: [{ type: 'section', text: { type: 'mrkdwn', text } },\n  { type: 'actions', elements: [{ type: 'button', style: 'primary', action_id: cont ? 'book_continue' : 'open_book', value: series ? 'menu' : val, text: pt(cont ? 'Continue booking' : 'Book a room') },\n    { type: 'button', action_id: 'my_bookings', value: 'menu', text: pt('My bookings') }] }] } }];"
       },
-      "id": "35c1257b-4982-4451-ae2d-ee1dcca14d71",
+      "id": "33ad4af2-c1ad-4e3d-b768-91156b538805",
       "name": "Step 2 DM",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3216,
-        1088
+        8832,
+        1536
       ]
     },
     {
       "parameters": {
         "jsCode": "// Cancel DM (v46, 27 Oct, PENDING 128): the message the Cancel button was in could not be updated - the result goes to the DM.\nconst shown = ($input.first() || {}).json || {};\nif (shown.ok !== false) return [];\nconst A = $('After Cancel').first().json || {};\nlet c = {}; try { c = $('Check Signature').first().json || {}; } catch (e) { c = {}; }\nconst p = $('Read Request').first().json.payload || {};\nlet b = {}; try { b = JSON.parse(((p.actions || [])[0] || {}).value || '{}'); } catch (e) { b = {}; }\nif (!c.user) return [];\nconst row = (A.blocks || []).find(x => x.block_id === 'bk_' + b.id), w = (A.blocks || []).find(x => x.block_id === 'bkw_' + b.id);\nconst why = String((((w || {}).elements || [])[0] || {}).text || '').replace(/^⚠️\\s*/, '');\nconst text = A.ok ? String((row && row.text && row.text.text) || ('❌ *Cancelled.*\\n\\n*' + (b.t || 'Your booking') + '*'))\n  : '⚠️ *' + (b.t || 'The booking') + '* was not cancelled. ' + (why || 'Try again in a moment.');\nconst pt = t => ({ type: 'plain_text', text: t });\nreturn [{ json: { channel: c.user, text: text.replace(/\\*/g, '').slice(0, 300), blocks: [{ type: 'section', text: { type: 'mrkdwn', text: text.slice(0, 2900) } },\n  { type: 'actions', elements: [{ type: 'button', action_id: 'open_book', value: 'menu', text: pt('Book a room') }, { type: 'button', action_id: 'my_bookings', value: 'menu', text: pt('My bookings') }] }] } }];"
       },
-      "id": "e2f20417-e910-4901-b8d0-1bb7b7f814ec",
+      "id": "261b7947-9e2e-4c0e-a54e-a296b65c725f",
       "name": "Cancel DM",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2736,
-        1792
+        8352,
+        2240
       ]
     },
     {
       "parameters": {
         "jsCode": "function closeTo(typed, names) {   // Check Conflicts' near-miss rule (CLIENT_CHECK), up to three names\n  const _nz = s => String(s || '').toLowerCase().replace(/['’]s\\b/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();\n  const _ed = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: a.length + 1 }, (_, i) => [i].concat(Array(b.length).fill(0)));\n    for (let j = 1; j <= b.length; j++) d[0][j] = j;\n    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {\n      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));\n      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }\n    return d[a.length][b.length]; };\n  const _tt = _nz(typed), _ttok = _tt.split(' ').filter(x => x.length >= 3);\n  if (!_tt) return [];\n  const _close = (a, b2) => a === b2 || (a.length >= 4 && b2.length >= 4 && _ed(a, b2) <= (Math.min(a.length, b2.length) >= 7 ? 2 : 1));\n  const _near = n => { const nn = _nz(n); if (!nn || nn === _tt) return false; if (_ed(_tt, nn) <= Math.max(1, Math.floor(Math.max(_tt.length, nn.length) * 0.2))) return true;\n    const nt = nn.split(' ').filter(x => x.length >= 3); return _ttok.length > 0 && _ttok.every(a => nt.some(b2 => _close(a, b2))); };\n  return [...new Set((names || []).map(x => String(x || '').trim()).filter(Boolean))].filter(_near).slice(0, 3);\n}\n\n// New Client C (v47, 27 Oct, PENDING 133): a change kept a client the Clients table does not know (\"Jem Lin\" after \"Did you\n// mean Jem Lim?\") - its New Clients row, like a new booking's (Book Session's Build Log Row), with what it is close to.\n// Log Client C hands it to Jessie — Log Booking without waiting. Nothing new -> no item.\nconst A = $('After Move').first().json || {};\nif (A.ok !== true) return [];\nconst R = $('Read Change').first().json || {};\nconst typed = String(R.clientTyped || '').trim();\nif (!typed) return [];\nconst names = $('Client Names').all().map(i => String((((i.json || {}).fields) || {}).Name || (i.json || {}).Name || '').trim()).filter(Boolean);\nif (names.some(x => x.toLowerCase() === typed.toLowerCase())) return [];\nlet data = null; try { const rows = $('Read Cache 7').all().map(i => i.json || {}); for (const r of rows) { if (r.cache_key !== 'jessie-reference') continue; try { data = JSON.parse(r.payload); } catch (e) {} } } catch (e) {}\nconst me = (((data && data.bookers) || []).map(x => x.fields || {}).find(f => String(f['Slack User ID'] || '').split(/[\\s,]+/).indexOf(R.user) !== -1) || {}).Name || '';\nconst manila = d => { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })\n  .formatToParts(d || new Date()).reduce((o, x) => (o[x.type] = x.value, o), {}); return p.year + '-' + p.month + '-' + p.day + ' ' + p.hour + ':' + p.minute; };\nconst title = String(R.newTitle || ((R.b || {}).t) || '');\nconst row = { 'Client': typed, 'Status': 'For Review', 'Booked by': me, 'Project': String(title.split(' / ')[0] || '').trim(),\n  'Session Type': String(((R.d || {}).st) || ((R.b || {}).st) || ''), 'Department': (() => { try {   // v48: from the changed event's first line (Move Booking hands back its description)\n    const d = String((($('Move').first() || {}).json || {}).description || '').split(/\\n|<br\\s*\\/?>/i)[0];\n    return ((d.match(/Dept:\\s*([^|\\n]+)/) || [])[1] || '').trim(); } catch (e) { return ''; } })(), 'Booking Date': String(((R.n || {}).d) || ''),\n  'Room(s)': String(R.newRooms || ''), 'Calendar Title': title, 'Event ID': String(((A.nb || {}).id) || ''), 'Added': manila(),\n  'Close to': closeTo(typed, names).join(', ') };\nreturn [{ json: { log: '', client: JSON.stringify(row), project: '' } }];"
       },
-      "id": "3938ff86-24b2-4ddb-8932-4cd357dad678",
+      "id": "ccb638ba-e27d-4943-bb8a-8e66e6fc8ef8",
       "name": "New Client C",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2976,
-        2288
+        8592,
+        2736
       ]
     },
     {
@@ -4494,13 +4494,13 @@
           "waitForSubWorkflow": false
         }
       },
-      "id": "b4890857-a919-47f9-884d-c1f72a1fafbb",
+      "id": "11329415-7b2d-462c-a900-2c1a38627ef2",
       "name": "Log Client C",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        3168,
-        2288
+        8784,
+        2736
       ],
       "alwaysOutputData": true,
       "onError": "continueRegularOutput"
@@ -4531,11 +4531,11 @@
         },
         "options": {}
       },
-      "id": "819e74e3-c979-47a1-8880-b1580876b920",
+      "id": "0ae608ea-74d3-4234-ab50-c6b77e97c6f8",
       "name": "Claim?",
       "position": [
-        1968,
-        3216
+        7584,
+        3664
       ],
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3
@@ -4544,13 +4544,13 @@
       "parameters": {
         "jsCode": "// Claim Row (v49, 27 Oct, PENDING 122): an answer that acts on a request (Keep, Withdraw, Let them use it, Give it up, the\n// requester's \"They gave it up\") claims it first - the Claim column, this execution @ now. Write Claim, wait 2 s, Read Claim:\n// Claim Check lets only the answer whose claim is still there act. No open row, or someone else's fresh claim -> nothing written.\nlet RC = null; try { RC = $('Read Cleared').first().json; } catch (e) { RC = null; }\nlet row = null;\nif (RC) row = $('Read Requests C').all().map(i => i.json || {}).find(r => r['Request ID'] && String(r['Request ID']) === String(RC.rid || '')) || null;\nelse row = ($input.first().json || {}).row || null;\nconst rid = row ? String(row['Request ID'] || '') : '';\nlet ex = ''; try { ex = String($execution.id || ''); } catch (e) { ex = ''; }\nconst tok = (ex || Math.random().toString(36).slice(2, 10)) + '@' + new Date().toISOString();\nconst cl = row ? String(row['Claim'] || '') : '', at = Date.parse(cl.split('@')[1] || '');\nconst busy = !!cl && Number.isFinite(at) && Date.now() - at < 120000;\nconst skip = !rid || String((row || {})['Status'] || '').toUpperCase() !== 'PENDING' || busy;\nreturn [{ json: { 'Request ID': rid, 'Claim': tok, skip } }];"
       },
-      "id": "02029c25-54a6-427f-86e5-e39ff737619e",
+      "id": "5048c857-9d39-4cbb-8e29-b658de45913a",
       "name": "Claim Row",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2112,
-        3216
+        7728,
+        3664
       ]
     },
     {
@@ -4579,11 +4579,11 @@
         },
         "options": {}
       },
-      "id": "7285efd6-d841-4fff-acb6-673a1359632c",
+      "id": "db44bbe6-033c-4d22-9d42-a49fb9404e61",
       "name": "Write Claim?",
       "position": [
-        2272,
-        3216
+        7888,
+        3664
       ],
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3
@@ -4592,13 +4592,13 @@
       "parameters": {
         "jsCode": "// v49: the claim, as the row's two columns\nconst j = $('Claim Row').first().json;\nreturn [{ json: { 'Request ID': j['Request ID'], 'Claim': j['Claim'] } }];"
       },
-      "id": "354b0a5a-fdcc-43da-89d1-b5b17f8d8d98",
+      "id": "90291513-83d1-41a0-8644-8110492b8bd1",
       "name": "Claim Data",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2416,
-        3216
+        8032,
+        3664
       ]
     },
     {
@@ -4626,11 +4626,11 @@
         },
         "options": {}
       },
-      "id": "54b370bf-7b63-4e84-9c74-6bf3c8381b36",
+      "id": "cf6197ac-6fb7-4cb5-8567-13945ff7e385",
       "name": "Write Claim",
       "position": [
-        2560,
-        3216
+        8176,
+        3664
       ],
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -4649,10 +4649,10 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        2720,
-        3216
+        8336,
+        3664
       ],
-      "id": "a5f02ae0-9568-4be8-bdc5-3c2937bbc0a2",
+      "id": "e33db1ca-555e-49b3-b9e0-312c694ba614",
       "name": "Wait Claim",
       "webhookId": "18a52378-60fb-465c-8e59-e2278ca92622"
     },
@@ -4673,11 +4673,11 @@
         "options": {}
       },
       "alwaysOutputData": true,
-      "id": "22e952f6-e702-4783-ba67-59eecf4bc667",
+      "id": "a115ed91-88df-43f4-b98e-57fa4cd93592",
       "name": "Read Claim",
       "position": [
-        2864,
-        3216
+        8480,
+        3664
       ],
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -4693,13 +4693,13 @@
       "parameters": {
         "jsCode": "// Claim Check (v49, PENDING 122): the request read back 2 s after claiming - only the answer whose claim is still there (and the\n// request still open) acts; any other answer does nothing (the winner's messages update the cards). The requester's \"They gave\n// it up\" goes on to Give Up Plan either way, which says why when it may not act.\nconst CR = $('Claim Row').first().json;\nlet rows = []; try { rows = $('Read Claim').all().map(i => i.json || {}); } catch (e) { rows = []; }\nconst r = rows.find(x => x['Request ID'] && String(x['Request ID']) === String(CR['Request ID'] || '')) || null;\nconst mine = !CR.skip && !!r && String(r['Claim'] || '') === String(CR['Claim']) && String(r['Status'] || '').toUpperCase() === 'PENDING';\nlet RC = null; try { RC = $('Read Cleared').first().json; } catch (e) { RC = null; }\nif (RC) return [{ json: { go: 2, mine } }];\nconst A = $('Request Act').first().json;\nif (mine) return [{ json: Object.assign({}, A, { mine: true }) }];\nif (r && String(r['Status'] || '').toUpperCase() !== 'PENDING') return [{ json: { go: 4, row: r, extra: { how: String(r['Resolved Via'] || '') }, mine: false } }];\nreturn [{ json: { go: 3, why: 'answered by someone else', mine: false } }];"
       },
-      "id": "a0612122-7992-4d4b-8313-2c2b40542085",
+      "id": "4f3fdcfb-298c-4a52-b8bd-17451512f458",
       "name": "Claim Check",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3008,
-        3216
+        8624,
+        3664
       ]
     },
     {
@@ -4712,10 +4712,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4320,
-        1408
+        9936,
+        1856
       ],
-      "id": "60ec8b24-8b52-4d24-9c5b-a09299121c6d",
+      "id": "fda8d201-7efa-4280-8334-e563c7e5f8c3",
       "name": "Get Source 2",
       "credentials": {
         "slackApi": {
@@ -4729,13 +4729,13 @@
       "parameters": {
         "jsCode": "// Source Check (v49, 27 Oct, PENDING 122): the message as it is now - when the \"⏳\" line Mark Source put on it is gone (a\n// request card redrawn when the request ended, another update), it is left as it is; otherwise Source Done's update goes ahead.\nconst D = $('Source Done').first().json || {};\nconst m = ((($input.first() || {}).json || {}).messages || []).find(x => String(x.ts) === String(D.ts || '')) || null;\nif (m && !(m.blocks || []).some(b => b.block_id === 'src_status')) return [];\nreturn [{ json: D }];"
       },
-      "id": "b76996b1-2ebf-4c7f-bb28-4a4830319450",
+      "id": "f960956c-731d-4da2-b224-6ae1d2c0d2bf",
       "name": "Source Check",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4512,
-        1408
+        10128,
+        1856
       ]
     },
     {
@@ -4745,10 +4745,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2736,
-        1008
+        8352,
+        1456
       ],
-      "id": "5616b7b2-2e46-45ef-b6fb-963d47abb1b5",
+      "id": "677e7a2e-2295-4dc5-8b7e-115c87f59f01",
       "name": "Spread Dates"
     }
   ],
@@ -7141,7 +7141,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "aabb77ac-26e0-4571-917c-e8aec30fc192",
+  "versionId": "adfea887-f960-4c83-877d-59f71001e91a",
   "meta": {
     "instanceId": "47b8f2db30f5474de1dd72088d2efb6e9f5862c79e8ac68a94619b94d7aeb560"
   },
