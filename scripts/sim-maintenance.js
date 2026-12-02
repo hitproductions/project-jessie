@@ -10,8 +10,8 @@
 // Every name, email and Slack id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v90.json'), BS = L(process.argv[3], 'workflows/book-session-v136.json');
-const V90 = /v90 \(Howard, 2 Dec\)/.test(JSON.stringify(SI.nodes));   // since v90 / v136 the type comes from Airtable (Tel, 2 Dec)
+const SI = L(process.argv[2], 'workflows/slack-interactions-v91.json'), BS = L(process.argv[3], 'workflows/book-session-v136.json');
+const V90 = /v90 \(Howard, 2 Dec\)/.test(JSON.stringify(SI.nodes)), V91 = /v91 \(Howard\): every booked room/.test(JSON.stringify(SI.nodes));   // since v90 / v136 the type comes from Airtable (Tel, 2 Dec)
 const BS0 = L(process.argv[4], 'workflows/imported/book-session-v134-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 900))); } };
@@ -140,8 +140,15 @@ const toBook = async (rooms, extra, cache) => { cache = cache || (V90 ? CACHE_AT
     const av = gs[1] ? gs[1].options.map(o => o.value) : [];
     ok(av.join() === 'ask:P|Studio 7,ask:M|M1' && /^Studio 7 · VO Recording, 12:00 PM–5:00 PM$/.test(gs[1].options[0].text.text) && /^M1 · Rico$/.test(gs[1].options[1].text.text),
       'Studio 7 (someone else\'s booking) and M1 (a standing hold) - asked for by an IT booker with no authority, over a VO Recording', gs[1] && gs[1].options);
+    if (V91) {
+      ok(v.blocks.some(b => b.type === 'context' && b.elements[0].text === 'Taken then: Studio 2, Studio 7, Studio 8, M1, Likha'), 'v91: "Taken then" names every booked room - those asked for too (Studio 7, M1)', v.blocks.filter(b => b.type === 'context').map(b => b.elements[0].text));
+      ok(!v.blocks.some(b => b.type === 'context' && /asked for on its own/.test(b.elements[0].text)) && v.submit.text === 'Book', 'v91: no "A booked room is asked for on its own" line; Book', v.blocks.filter(b => b.type === 'context').map(b => b.elements[0].text));
+      const RA3 = Object.assign(OKRA(['M2', 'Studio 4']), { busy_detail: [BD('M2', [EVx('M2 - Tricia', 'UAP001', { start: '2026-12-09T00:00:00+08:00', end: '2026-12-10T00:00:00+08:00' })]), BD('Studio 4', [EVx('NET | PANDA | JL', 'UAP001', { start: '2026-12-09T00:00:00+08:00', end: '2026-12-10T00:00:00+08:00' })])] });
+      const g3 = (await step2(S(), [RA3], CACHE_AT)).blocks.find(b => b.block_id === 'maint_rooms').element.option_groups[1].options.map(o => o.text.text);
+      ok(g3.indexOf('M2 · Tricia, all day') !== -1 && g3.indexOf('Studio 4 · NET | PANDA | JL, all day') !== -1, 'v91: 12:00 AM to 12:00 AM reads "all day"; "M2 · Tricia" (the room not repeated)', g3);
+    } else {
     ok(v.blocks.some(b => b.type === 'context' && /Taken then: Studio 2, Studio 8, Likha/.test(b.elements[0].text)), 'not askable, named as taken: two bookings (Likha), your own (Studio 8), nobody to ask (Studio 2)', v.blocks.filter(b => b.type === 'context').map(b => b.elements[0].text));
-    ok(v.blocks.some(b => b.type === 'context' && /asked for on its own/.test(b.elements[0].text)) && v.submit.text === 'Book', 'a line says how a request works; Book', v.submit);
+    ok(v.blocks.some(b => b.type === 'context' && /asked for on its own/.test(b.elements[0].text)) && v.submit.text === 'Book', 'a line says how a request works; Book', v.submit); }
     v = await step2(S(), [Object.assign({}, RA2, { free_rooms: [] })], CACHE_AT);
     ok(v.submit && v.submit.text === 'Send request' && (v.blocks.find(b => b.block_id === 'maint_rooms').element.option_groups || []).length === 1, 'nothing free, booked rooms to ask for -> only that section, "Send request"', v.submit);
     v = await step2(S({ series: { dates: ['2026-12-09', '2026-12-16'] } }), [RA2, RA2], CACHE_AT);
