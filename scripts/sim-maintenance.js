@@ -10,7 +10,7 @@
 // Every name, email and Slack id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v91.json'), BS = L(process.argv[3], 'workflows/book-session-v136.json');
+const SI = L(process.argv[2], 'workflows/slack-interactions-v91.json'), BS = L(process.argv[3], 'workflows/book-session-v137.json');
 const V90 = /v90 \(Howard, 2 Dec\)/.test(JSON.stringify(SI.nodes)), V91 = /v91 \(Howard\): every booked room/.test(JSON.stringify(SI.nodes));   // since v90 / v136 the type comes from Airtable (Tel, 2 Dec)
 const BS0 = L(process.argv[4], 'workflows/imported/book-session-v134-imported.json');
 let pass = 0, fail = 0;
@@ -23,7 +23,7 @@ const j1 = async (...a) => (await run(...a))[0].json;
 const FX = require('./sim-fixture-rooms.js');
 const ROOMS = FX.rooms.concat([{ id: 'rm', fields: { 'Room Name': 'Studio M', 'Room Type': ['Recording Control Room'] } }, { id: 'r4', fields: { 'Room Name': 'Studio 4', 'Room Type': ['Recording Control Room'] } }]);
 const P = (id, name, dept) => ({ id: 'r' + id, fields: { Name: name, Initials: name.split(' ').map(x => x[0]).join(''), 'Slack User ID': id, Department: [dept], Info: 'IT Specialist', Email: id.toLowerCase() + '@example.com' } });
-const BOOKERS = [P('UIT001', 'Ivan Tech', 'IT'), P('UAP001', 'Ana Post', 'Audio Post')];
+const BOOKERS = [P('UIT001', 'Ivan Tech', 'IT'), P('UAP001', 'Ana Post', 'Audio Post'), (x => (x.fields.Info = 'Post Engineer, Goes by Eli.', x))(P('UENG01', 'Eli Engineer', 'Audio Post'))];
 const ST = t => ({ id: 'st-' + t, fields: { Type: t, 'Room Requirements': '', Priority: [], 'Last Resort': [], 'Engineer Role Required': [] } });
 const TYPES = FX.sessionTypes.concat([ST('Event')]);
 const cacheOf = types => [{ json: { cache_key: 'jessie-reference', refreshed_at: new Date().toISOString(), payload: JSON.stringify({ rooms: ROOMS, sessionTypes: types, bookers: BOOKERS }) } }];
@@ -178,6 +178,17 @@ const toBook = async (rooms, extra, cache) => { cache = cache || (V90 ? CACHE_AT
     const n136 = node(BS, 'Check Conflicts').parameters.jsCode;
     ok(!/_types\.push\('Maintenance'\)/.test(n136) && /maintenance/.test(n136), 'Book Session: the type comes from Airtable now (no code copy); the Maintenance rules stay');
     ok(!/\[opt\('Maintenance'\)\]/.test(node(SI, 'Build Step 1').parameters.jsCode), 'Book a room: Maintenance read from Airtable (no code copy)');
+  }
+  if (/v137 \(Howard, 2 Dec\)/.test(node(BS, 'Check Conflicts').parameters.jsCode)) {
+    console.log('Book Session v137: no engineer on a Maintenance booking');
+    const bk = await toBook(['Studio C']);
+    const asEng = Object.assign({}, bk.prep, { description: bk.prep.description.replace('Booked by: Ivan Tech | ref: UIT001', 'Booked by: Eli Engineer | ref: UENG01') });
+    let cr = ccOn(BS, asEng);
+    ok(cr.verdict === 'CLEAR' && !/Engineer:/.test(cr.final_description || '') && !cr.self_engineer, 'an engineer books Maintenance -> no "Engineer:" line (was "Engineer: <the booker>")', { v: cr.verdict, d: cr.final_description, se: cr.self_engineer });
+    const c0 = ccOn(L(null, 'workflows/imported/book-session-v136-imported.json'), asEng);
+    ok(/Engineer: Eli Engineer/.test(c0.final_description || ''), '(v136 put the booker in as the engineer - Howard\'s test, 2 Dec)', c0.final_description);
+    cr = ccOn(BS, Object.assign({}, asEng, { session_type: 'VO Recording', summary: 'PROJ / Client', client: 'Client', rooms: 'Studio 7', requester_text: 'VO Recording in Studio 7 on 2026-12-09 1:00 pm-4:00 pm, project PROJ, client Client' }));
+    ok(/Engineer: Eli Engineer/.test(cr.final_description || '') || /Eli Engineer/.test(JSON.stringify(cr)), 'a session booked by an engineer: still their own engineer (the v71 rule unchanged)', { v: cr.verdict, why: cr.reason, d: cr.final_description });
   }
   console.log('\n' + pass + ' ok, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
