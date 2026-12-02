@@ -36,11 +36,11 @@ const CAL = 'c_re5mcrg9om0macp9doqhlsi83g@group.calendar.google.com';
   const ctx = { 'Read Step 2': [{ json: { s: { date: '2026-11-12', t0: '14:00', t1: '16:00', when: 'Thursday, November 12, 2026 · 2:00 PM – 4:00 PM', purpose: 'Music Recording', kind: 'studio' }, room: 'Studio 7', viewId: 'V1', channel: 'D1' } }],
     'After Prepare': [{ json: { F: { Room: 'Studio 7' }, book: { start_iso: REQ.start_iso, end_iso: REQ.end_iso } } }] };
   const ab = await j1(si, 'After Book', [{ json: { status: 'CREATED', event_id: 'abc123def', title: 'SONG / Jem Lim / MV', html_link: ev.htmlLink } }], ctx);
-  const SIV = Number((si.name.match(/v(\d+)/) || [])[1]), V78 = SIV >= 78, V94 = SIV >= 94, V95 = SIV >= 95;   // v95: "🔗 View booking: GCal • Patchbay"   // v78: "🔗 Check your booking in GCal"; v94: GCal, then "🔗 View booking in Patchbay"
+  const SIV = Number((si.name.match(/v(\d+)/) || [])[1]), V78 = SIV >= 78, V94 = SIV >= 94, V95 = SIV >= 95, LE = SIV >= 97 ? '🗓️' : '🔗';   // v95: "🔗 View booking: GCal • Patchbay"; v97: 🗓️   // v78: "🔗 Check your booking in GCal"; v94: GCal, then "🔗 View booking in Patchbay"
   const PB = 'https://hit-patchbay-859795997771.asia-southeast1.run.app';
-  const line = V95 ? '🔗 View booking: <' + ev.htmlLink + '|GCal> • <' + PB + '|Patchbay>' : V94 ? '🔗 <' + ev.htmlLink + '|Check your booking in GCal>\n🔗 <' + PB + '|View booking in Patchbay>' : V78 ? '🔗 <' + ev.htmlLink + '|Check your booking in GCal>' : '<' + ev.htmlLink + '|Check your booking in Google Calendar>';
+  const line = V95 ? LE + ' View booking: <' + ev.htmlLink + '|GCal> • <' + PB + '|Patchbay>' : V94 ? '🔗 <' + ev.htmlLink + '|Check your booking in GCal>\n🔗 <' + PB + '|View booking in Patchbay>' : V78 ? '🔗 <' + ev.htmlLink + '|Check your booking in GCal>' : '<' + ev.htmlLink + '|Check your booking in Google Calendar>';
   const dmCard = ab.blocks.find(b => b.block_id === 'bk_abc123def'), formCard = ab.view.blocks[0];
-  ok(dmCard && dmCard.text.text.endsWith('\n\n' + line) && /^✅ \*Booked\.\*\n\n\*SONG \/ Jem Lim \/ MV\*/.test(dmCard.text.text), 'the DM card ends with ' + (V95 ? '"🔗 View booking: GCal • Patchbay" (each word its link)' : V94 ? '"🔗 Check your booking in GCal" then "🔗 View booking in Patchbay"' : V78 ? '"🔗 Check your booking in GCal"' : '"Check your booking in Google Calendar"') + ' (the link), after the details', dmCard && dmCard.text.text);
+  ok(dmCard && dmCard.text.text.endsWith('\n\n' + line) && /^✅ \*Booked\.\*\n\n\*SONG \/ Jem Lim \/ MV\*/.test(dmCard.text.text), 'the DM card ends with ' + (V95 ? '"' + LE + ' View booking: GCal • Patchbay" (each word its link)' : V94 ? '"🔗 Check your booking in GCal" then "🔗 View booking in Patchbay"' : V78 ? '"🔗 Check your booking in GCal"' : '"Check your booking in Google Calendar"') + ' (the link), after the details', dmCard && dmCard.text.text);
   ok(formCard.text.text === dmCard.text.text, 'the form\'s Booked screen shows the same');
   ok(!/google\.com|patchbay/.test(ab.text) && /^✅ \*Booked\.\*/.test(ab.text), 'the message\'s plain text (notifications, Booked Notices, what Jessie reads back) has no link', ab.text);
   ok(ab.blocks.map(b => b.block_id || b.type).join() === 'bk_abc123def,bka_abc123def,nav', 'the rest of the DM as before: Change / Cancel, Book another / My bookings');
@@ -62,8 +62,8 @@ const CAL = 'c_re5mcrg9om0macp9doqhlsi83g@group.calendar.google.com';
     const cacheR = [{ json: { cache_key: 'jessie-reference', refreshed_at: new Date().toISOString(), payload: JSON.stringify({ rooms: FXr.rooms, sessionTypes: FXr.sessionTypes, bookers: FXr.bookers }) } }];
     const am = await j1(si, 'After Move', [{ json: { status: 'MOVED', event_id: 'newev123', description: '' } }], { 'Read Change': [{ json: RC }], 'To Move': [{ json: {} }], 'Read Cache 7': cacheR });
     const gl = 'https://www.google.com/calendar/event?eid=' + Buffer.from('newev123 ' + CAL).toString('base64').replace(/=+$/, '');
-    const want = '\n\n🔗 View booking: <' + gl + '|GCal> • <' + PB + '|Patchbay>';
-    ok(am.ok && am.card.startsWith('✅ *Changed.*') && am.card.endsWith(want), 'the Changed card ends with "🔗 View booking: GCal • Patchbay" - GCal the changed booking (built from its new id)', am.card);
+    const want = '\n\n' + LE + ' View booking: <' + gl + '|GCal> • <' + PB + '|Patchbay>';
+    ok(am.ok && am.card.startsWith('✅ *Changed.*') && am.card.endsWith(want), 'the Changed card ends with "🗓️ View booking: GCal • Patchbay" - GCal the changed booking (built from its new id)', am.card);
     ok(am.view.blocks[0].text.text === am.card && am.dmBlocks[0].text.text === am.card, 'the same on the form and in the DM (and the original message, through Fix Message)');
     const ap = await j1(si, 'After Move', [{ json: { status: 'PARTIAL', event_id: 'newev123', description: '' } }], { 'Read Change': [{ json: RC }], 'To Move': [{ json: {} }], 'Read Cache 7': cacheR });
     ok(ap.card.indexOf(want) !== -1 && /could not be removed/.test(ap.card), 'PARTIAL (the new booking made, the old not removed): the links, then the warning', ap.card);
