@@ -10,8 +10,8 @@
 // Every name, email and Slack id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v92.json'), BS = L(process.argv[3], 'workflows/book-session-v137.json');
-const V90 = /v90 \(Howard, 2 Dec\)/.test(JSON.stringify(SI.nodes)), V91 = /v91 \(Howard\): every booked room/.test(JSON.stringify(SI.nodes)), V92 = /v92 \(Howard, 2 Dec\): the booking's title/.test(JSON.stringify(SI.nodes));   // since v90 / v136 the type comes from Airtable (Tel, 2 Dec)
+const SI = L(process.argv[2], 'workflows/slack-interactions-v93.json'), BS = L(process.argv[3], 'workflows/book-session-v137.json');
+const V90 = /v90 \(Howard, 2 Dec\)/.test(JSON.stringify(SI.nodes)), V91 = /v91 \(Howard\): every booked room/.test(JSON.stringify(SI.nodes)), V92 = /v92 \(Howard, 2 Dec\): the booking's title/.test(JSON.stringify(SI.nodes)), V93 = /v93 \(Howard, 2 Dec\)/.test(JSON.stringify(SI.nodes));   // since v90 / v136 the type comes from Airtable (Tel, 2 Dec)
 const BS0 = L(process.argv[4], 'workflows/imported/book-session-v134-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 900))); } };
@@ -43,6 +43,8 @@ const ccOn = (W, REQ, evs) => { const CC = node(W, 'Check Conflicts').parameters
     'Client Cache': [{ use: true, gc: [], al: [], an: [], none: true }] };
   const $ = n => ({ first: () => ({ json: (outs[n] || [{}])[0] }), all: () => (outs[n] || []).map(j => ({ json: j })) });
   return new Function('$', '$input', CC)($, { first: () => ({ json: { items } }), all: () => [{ json: { items } }] })[0].json; };
+const fns0 = () => new Function('$', 'return { detTitle, typeKind };\n' + node(SI, 'Read Change').parameters.jsCode)(() => ({ first: () => ({ json: {} }), all: () => [] }));
+const b0 = { id: 'e1', t: 'STUDIO F - MAINTENANCE', d: '2026-12-09', s: '13:00', e: '16:00', r: 'Studio F', st: 'Maintenance' }, data0 = { rooms: ROOMS, sessionTypes: TYPES, bookers: BOOKERS };
 const toBook = async (rooms, extra, cache) => { cache = cache || (V90 ? CACHE_AT : CACHE); const r2 = await read2(Object.assign({ maint_rooms: { maint_rooms_pick: ms(rooms) } }, extra || {}), S(), cache);
   const prep = await j1(SI, 'To Prepare', [], { 'Read Step 2': [{ json: r2 }], 'Read Cache 3': cache }); return { r2, prep }; };
 
@@ -94,11 +96,19 @@ const toBook = async (rooms, extra, cache) => { cache = cache || (V90 ? CACHE_AT
   ok(r.valid && r.calTitle === 'STUDIO F - MAINTENANCE' && r.prep.rooms === 'Studio F' && r.prep.session_type === 'Maintenance' && r.prep.department === 'IT' && r.prep.client === '' && r.prep.engineer === '',
     '"STUDIO F - MAINTENANCE"; Maintenance; the booker\'s department (IT); no client, no engineer', { t: r.calTitle, p: r.prep && [r.prep.rooms, r.prep.session_type, r.prep.department] });
   r = await read2({ maint_rooms: { maint_rooms_pick: ms(['Studio F', 'M2', 'Likha']) }, notes: { notes_in: { value: 'Replace patch bay' } } }, S());
-  ok(r.valid && r.calTitle === 'STUDIO F + M2 + LIKHA - MAINTENANCE' && r.prep.rooms === 'Studio F, M2, Likha' && /Notes: Replace patch bay/.test(r.prep.description) && /Booked by: Ivan Tech/.test(r.prep.description),
+  ok(r.valid && r.calTitle === (V93 ? 'STUDIO F, M2, LIKHA - MAINTENANCE' : 'STUDIO F + M2 + LIKHA - MAINTENANCE') && r.prep.rooms === 'Studio F, M2, Likha' && /Notes: Replace patch bay/.test(r.prep.description) && /Booked by: Ivan Tech/.test(r.prep.description),
     'several rooms: "STUDIO F + M2 + LIKHA - MAINTENANCE", every room on the one booking, the note', { t: r.calTitle, rooms: r.prep && r.prep.rooms, d: r.prep && r.prep.description });
   r = await read2({}, S());
   ok(!r.valid && r.answer && r.answer.errors && r.answer.errors.maint_rooms === 'Pick at least one room.', 'no room picked -> "Pick at least one room."', r.answer);
 
+  if (V93) {
+    for (const [picked, want] of [[['Studio F', 'Studio E', 'Salin'], 'STUDIOS E, F, SALIN - MAINTENANCE'], [['Studio 8', 'Salin', 'Studio F', 'Studio 7'], 'STUDIOS 7, 8, F, SALIN - MAINTENANCE'],
+      [['Studio F', 'Salin'], 'STUDIO F, SALIN - MAINTENANCE'], [['Likha', 'M2', 'Studio 4', 'M1'], 'STUDIO 4, M1, M2, LIKHA - MAINTENANCE'], [['Studio F'], 'STUDIO F - MAINTENANCE'], [['M2'], 'M2 - MAINTENANCE']]) {
+      const r9 = await read2({ maint_rooms: { maint_rooms_pick: ms(picked) } }, S());
+      ok(r9.calTitle === want, 'v93: ' + picked.join(' + ') + ' -> "' + want + '"', r9.calTitle);
+    }
+    ok(fns0().detTitle(b0, data0, {}, 'Studio 8, Studio 7, Salin') === 'STUDIOS 7, 8, SALIN - MAINTENANCE', 'v93: a Change to several rooms -> the same shape', fns0().detTitle(b0, data0, {}, 'Studio 8, Studio 7, Salin'));
+  }
   console.log('Book Session: what the form sends, through the whole Check Conflicts');
   for (const rooms of [['Studio F'], ['Studio M'], ['Studio E'], ['M2'], ['Likha'], ['Studio F', 'M2', 'Likha'], ['Studio A']]) {
     const bk = await toBook(rooms);
@@ -121,7 +131,7 @@ const toBook = async (rooms, extra, cache) => { cache = cache || (V90 ? CACHE_AT
   const data = { rooms: ROOMS, sessionTypes: TYPES, bookers: BOOKERS };
   ok(fns.typeKind('Maintenance') === 'maint' && fns.typeKind('Meeting') === 'meeting' && fns.typeKind('Event') === 'meeting', 'typeKind: Maintenance is its own kind; Meeting / Event as before');
   ok(fns.detTitle(b, data, {}, null) === 'STUDIO F - MAINTENANCE', 'unchanged -> the same title', fns.detTitle(b, data, {}, null));
-  ok(fns.detTitle(b, data, {}, 'Studio 4, M2') === 'STUDIO 4 + M2 - MAINTENANCE', 'rooms changed -> the title follows: "STUDIO 4 + M2 - MAINTENANCE"', fns.detTitle(b, data, {}, 'Studio 4, M2'));
+  ok(fns.detTitle(b, data, {}, 'Studio 4, M2') === (V93 ? 'STUDIO 4, M2 - MAINTENANCE' : 'STUDIO 4 + M2 - MAINTENANCE'), 'rooms changed -> the title follows: "STUDIO 4 + M2 - MAINTENANCE"', fns.detTitle(b, data, {}, 'Studio 4, M2'));
   ok(fns.detTitle(Object.assign({}, b, { t: 'M2 - MAINTENANCE', r: 'M2' }), data, {}, null) === 'M2 - MAINTENANCE', 'an M booth\'s maintenance stays "M2 - MAINTENANCE" (not an M booth hold\'s "M2 - <name>")');
   for (const nm of ['Build Change', 'Read Change', 'To Move', 'After Move', 'Note Toggle', 'Build Change C']) {
     const js = node(SI, nm).parameters.jsCode;
