@@ -41,7 +41,7 @@ const meta = r => { try { return JSON.parse(r.view.private_metadata || r.private
 
   r = await step2(S, { free_priority: ['Studio 2'], free_rooms: FREE.filter(n => !/^Studio [ABDE]$/.test(n)), busy: ['Studio A (1)', 'Studio B (2)', 'Studio D (3)', 'Studio E (4)'] });
   const ctx = r.view.blocks.find(x => /^booth/.test(x.block_id || ''));
-  ok(ctx && ctx.type === 'context' && /No vocal booth is free then/.test(ctx.elements[0].text) && !ctx.hint, 'no booth free -> the "No vocal booth is free then" line, as before', ctx);
+  ok(ctx && ctx.type === 'context' && /No vocal booth is free then|All vocal booths are taken then/.test(ctx.elements[0].text) && !ctx.hint, 'no booth free -> the "No vocal booth is free then" line, as before', ctx);
 
   r = await step2(Object.assign({}, S, { kind: 'studio', purpose: 'VO Recording' }), { free_priority: ['Studio 2'], free_rooms: FREE.filter(n => n !== 'Studio B'), busy: ['Studio B (X)'] });
   b = booth(r.view);

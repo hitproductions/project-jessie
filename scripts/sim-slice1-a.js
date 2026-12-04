@@ -129,7 +129,7 @@ async function __run0(wf, name, input, outs) {
   s2 = await step2(r1, { status: 'OK', free_priority: [], free_last_resort: [] });
   if (V35) ok(s2.view.submit && /Available rooms:/.test(JSON.stringify(s2.view)), 'step 2 (v35): no usual room free, other studios free -> offered, Book');
   s2 = await step2(r1, Object.assign({ status: 'OK', free_priority: [], free_last_resort: [] }, V35 ? { busy: rooms.map(r => r.fields['Room Name'] + ' (X)') } : {}));
-  ok(!s2.view.submit && /Nothing that does VO Recording is free/.test(JSON.stringify(s2.view)), 'step 2: nothing free -> no Book, go Back');
+  ok(!s2.view.submit && /Nothing that does VO Recording is free|All rooms for VO Recording are taken then/.test(JSON.stringify(s2.view)), 'step 2: nothing free -> no Book, go Back');
   s2 = await step2(r1, { status: 'CALENDAR_ERROR' });
   ok(!s2.view.submit && /could(?: not|n’t) be checked|Couldn’t check/.test(JSON.stringify(s2.view)), 'step 2: calendar error -> no Book');
   const rMeet = await read1(sub1(vals('2027-10-15', '15:00', '16:00', 'Meeting')));

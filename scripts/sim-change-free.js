@@ -40,7 +40,7 @@ const busy = (room, id) => ({ room, events: [{ id: id || 'other', title: 'X' }] 
 
   const RAall = { status: 'OK', busy_detail: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'].map(n => busy(n)) };
   am = await j1('After Move', [{ json: RAall }], Object.assign({ Move: [{ json: occ }], 'Room Availability C': [{ json: RAall }] }, base));
-  ok(am.why === 'M8 is taken then. No other M booth is free then – pick another date or time.', 'none free -> "No other M booth is free then"', am.why);
+  ok(['M8 is taken then. No other M booth is free then – pick another date or time.', 'M8 is taken then. All other M booths are taken then – pick another date or time.'].indexOf(am.why) !== -1, 'none free -> "No other M booth is free then"', am.why);
   ok(optsOf(am.view).join() === 'M8', '...and the dropdown keeps the room picked (Slack needs one option)', optsOf(am.view));
 
   const RAbad = { status: 'ERROR' };

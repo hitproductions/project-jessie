@@ -46,6 +46,20 @@ const ev = (id, title, ref, o) => Object.assign({ id, title, start: '2026-12-07'
   const sS = { date: '2026-12-07', t0: '14:00', t1: '16:00', purpose: 'Celebrity Recording', kind: 'studio', requester: 'U7', channel: 'D1', ext: 'x' };
   v = (await j1(SI, 'Build Step 2', [{ json: { status: 'OK', free_priority: ['Studio 7'], free_last_resort: [], busy: [], busy_detail: [] } }], { 'Read Step 1': [{ json: { s: sS } }], 'Read Cache 2': cache, 'Loc Projects 2': [] })).view;
   ok(!/Already booked – Ask to use/.test(JSON.stringify(v)), 'studios keep their own label');
+  if (/v102 \(Howard, 4 Dec\)/.test(node(SI, 'Build Step 2').parameters.jsCode)) {
+    console.log('v102: every M booth taken (Howard\'s screenshot, 4 Dec)');
+    const all8 = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'].map((m, i) => ({ room: m, events: [ev('z' + i, m + ' - P' + i, 'U' + (20 + i))] }));
+    v = await step2({ status: 'OK', free_rooms: [], busy: all8.map(d => d.room + ' (x)'), busy_detail: all8 });
+    const tx = JSON.stringify(v.blocks);
+    ok(/All M booths are taken then – you can request a booked room below\./.test(tx) && !/Nothing that does/.test(tx), '"All M booths are taken then – you can request a booked room below." (was "Nothing that does M booth is free then")', v.blocks.map(b => (b.text || {}).text).filter(Boolean));
+    v = await step2({ status: 'OK', free_rooms: [], busy: all8.map(d => d.room + ' (x)'), busy_detail: all8.map(d => ({ room: d.room, events: [ev('y' + d.room, d.room + ' - Me', 'U1')] })) });
+    ok(/All M booths are taken then\. Go \*Back\* and try another time\./.test(JSON.stringify(v.blocks)), 'nothing to ask for (all mine) -> "All M booths are taken then. Go Back and try another time."', v.blocks.map(b => (b.text || {}).text).filter(Boolean));
+    const b2c = node(SI, 'Build Step 2').parameters.jsCode;
+    ok(/'All meeting rooms are taken then'/.test(b2c) && /'All rooms are taken then'/.test(b2c) && /'All rooms for ' \+ label \+ ' are taken then'/.test(b2c) && /ONLY \+ ' is taken then'/.test(b2c),
+      'meetings / events and maintenance / studio types / one-room types each say it their way');
+    const allSI = JSON.stringify(SI.nodes.map(n => (n.parameters || {}).jsCode || ''));
+    ok(!/Nothing that does|No vocal booth is free|No holding room is free|No other ' \+ kw|ask to use a booked one/.test(allSI), 'no old "nothing … free" wording left in any node');
+  }
 
   console.log('Book Session v138: Decide Preempt');
   const REQ = o => Object.assign({ session_type: '', rooms: 'M8', description: 'Booked by: Howard | ref: U1', start_iso: '2026-12-07', end_iso: '2026-12-08', all_day: true, request_ok: true, reference_data: '{}' }, o || {});
@@ -125,11 +139,11 @@ const ev = (id, title, ref, o) => Object.assign({ id, title, start: '2026-12-07'
   ok(g && g.map(x => x.label.text).join() === 'Available,Already booked – Ask to use' && g[0].options.map(o => o.value).join() === 'M2,M3,M5' && rb.element.initial_option.value === 'M2',
     'the Room dropdown: Available (M2 picked) and Already booked – Ask to use', g);
   ok(g && g[1].options.map(o => o.value + '=' + o.text.text).join() === 'ask:M|M4=M4 · Jem, all day,ask:M|M8=M8 · Glenn, all day', '…the booked booths with whose they are (not mine, not two bookings, not no owner)', g && g[1].options);
-  ok(am.why === 'M8 is taken then. Free then: M2, M3, M5 – M2 is picked below. Or ask to use a booked one.', 'the problem line says so', am.why);
+  ok(/^M8 is taken then\. Free then: M2, M3, M5 – M2 is picked below\. Or (?:ask to use|request) a booked one(?: below)?\.$/.test(am.why), 'the problem line says so', am.why);
   const RAall = { status: 'OK', busy_detail: ['M2', 'M3', 'M4', 'M5', 'M6', 'M7'].map(m => ({ room: m, events: [ev('z' + m, m + ' - P' + m, 'U5')] })).concat(RAc.busy_detail.filter(x => x.room === 'M8' || x.room === 'M1')) };
   am = await j1(SI, 'After Move', [{ json: RAall }], Object.assign({}, base, { 'Room Availability C': [{ json: RAall }] }));
   const rb2 = am.view.blocks.find(b => b.block_id === 'room');
-  ok(rb2.element.option_groups.length === 1 && !rb2.element.initial_option && /no other M booth is free then – pick another date or time, or ask to use a booked one below\./i.test(am.why),
+  ok(rb2.element.option_groups.length === 1 && !rb2.element.initial_option && /(?:no other M booth is free|all other M booths are taken) then – pick another date or time, or (?:ask to use|request) a booked one below\./i.test(am.why),
     'none free: only the ask group, nothing picked; "… or ask to use a booked one below."', [am.why, rb2.element]);
   const sci = (am.view.blocks || []).filter(b => b.element && b.element.option_groups).every(b => b.element.option_groups.every(gg => gg.options.length <= 100 && gg.options.every(o => o.text.text.length <= 75 && o.value.length <= 150)));
   ok(sci, 'Slack limits: 75-character labels, 150-character values');

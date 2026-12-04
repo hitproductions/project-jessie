@@ -198,7 +198,7 @@ const uniq = bl => bl.every(b => { const a = (b.elements || []).map(e => e.actio
   ok(!JSON.stringify(v).includes('ask:'), 'a series: no requests (decided 21 Oct)');
   const allBusy = n => ['Studio 1','Studio 2','Studio 3','Studio 5','Studio 6','Studio 7','Studio 8','Studio C','Studio E','Studio M'].map(r => r + ' (x)');
   v = await step2(s, Object.assign(RAres([], [vo]), { busy: ['Studio F (x)'].concat(allBusy()) }));
-  ok(!v.blocks.some(b => b.block_id === 'room') && /you can ask for a booked room below/.test(JSON.stringify(v.blocks)) && v.submit.text === 'Send request'
+  ok(!v.blocks.some(b => b.block_id === 'room') && /you can (?:ask for|request) a booked room below/.test(JSON.stringify(v.blocks)) && v.submit.text === 'Send request'
      && v.blocks.find(b => b.block_id === 'room_other').element.option_groups.length === 1 && v.blocks.some(b => b.block_id === 'project'),
      'nothing free, one to ask for -> no dead end: the request group, the details, Send request', v.blocks.map(b => b.block_id || b.type));
   const sB = { date: '2027-10-22', t0: '10:00', t1: '12:00', purpose: '__booth', kind: 'booth', requester: 'U08JL17A50A', channel: 'D1', ext: 'x' };

@@ -189,7 +189,7 @@ async function __run0(wf, name, input, outs) {
   const step2 = async (s, ra) => (await run(si, 'Build Step 2', [{ json: ra }], { 'Read Step 1': [{ json: { s } }], 'Read Cache 2': cache }))[0].json.view;
   let v2 = await step2(r1.s, { status: 'OK', free_priority: ['Studio 8', 'Studio 7'], free_last_resort: ['Studio 4'], free_rooms: ['Studio 8', 'Studio 7', 'Studio 4'] });
   const b2 = id => v2.blocks.find(b => b.block_id === id);
-  ok((x => x.element || x.elements[0])(b2('room')).initial_option.value === 'Studio 7' && !/taken/.test(JSON.stringify(v2)), 'step 2: the room asked for, chosen (free)');
+  ok((x => x.element || x.elements[0])(b2('room')).initial_option.value === 'Studio 7' && !/\bis taken\b/.test(JSON.stringify(v2)), 'step 2: the room asked for, chosen (free)');
   ok(b2('project').element.initial_value === 'ORANGE' && b2('client').element.initial_value === 'Jem Lim' && b2('engineer').element.initial_option.value === 'U2'
      && (V25 ? !b2('engineer').hint : b2('engineer').hint.text === 'As you typed it.'), 'step 2: project, client, engineer filled in');
   v2 = await step2(r1.s, { status: 'OK', free_priority: ['Studio 8'], free_last_resort: ['Studio 4'], free_rooms: ['Studio 8', 'Studio 4'], busy: ['Studio 7 (GOLDFISH / X / HL)'] });
