@@ -76,6 +76,28 @@ const CAL = 'c_re5mcrg9om0macp9doqhlsi83g@group.calendar.google.com';
       ok(!/View booking/.test(body.text) && /^✅ \*Changed\.\*/.test(body.text), 'v97: its notification text is the card without the links line', body.text);
     }
   }
+  if (SIV >= 98) {
+    console.log('Slack Interactions v98: Patchbay opens the booking (the share link kept in n8n only)');
+    const SHARE = 'https://patchbay.example.test/studio/TESTTOKEN';   // made up - the real share link is only in n8n
+    const row = (k, v) => ({ json: { cache_key: k, payload: v, refreshed_at: '' } });
+    const ref = row('jessie-reference', JSON.stringify({ rooms: [], sessionTypes: [], bookers: [] }));
+    for (const k of ['Read Cache 3', 'Read Cache 7']) {
+      const p = si.nodes.find(n => n.name === k).parameters;
+      ok(p.matchType === 'anyCondition' && p.filters.conditions.map(c => c.keyValue).join() === 'jessie-reference,patchbay-link', k + ': fetches the "patchbay-link" row too', p.filters);
+    }
+    const abP = await j1(si, 'After Book', [{ json: { status: 'CREATED', event_id: 'abc123def', title: 'SONG / Jem Lim / MV', html_link: ev.htmlLink } }], Object.assign({}, ctx, { 'Read Cache 3': [ref, row('patchbay-link', SHARE + '/')] }));
+    ok(abP.blocks[0].text.text.endsWith('\n\n' + LE + ' View booking: <' + ev.htmlLink + '|GCal> • <' + SHARE + '?booking=abc123def|Patchbay>'), 'Booked card: "Patchbay" -> <share link>?booking=<event id> (a trailing / dropped)', abP.blocks[0].text.text);
+    const abN = await j1(si, 'After Book', [{ json: { status: 'CREATED', event_id: 'abc123def', title: 'X', html_link: ev.htmlLink } }], Object.assign({}, ctx, { 'Read Cache 3': [ref] }));
+    ok(abN.blocks[0].text.text.endsWith('|Patchbay>') && abN.blocks[0].text.text.indexOf('<' + PB + '|Patchbay>') !== -1, 'no "patchbay-link" row -> the board\'s address as in v97', abN.blocks[0].text.text);
+    const abX = await j1(si, 'After Book', [{ json: { status: 'CREATED', event_id: 'abc123def', title: 'X', html_link: ev.htmlLink } }], Object.assign({}, ctx, { 'Read Cache 3': [ref, row('patchbay-link', 'javascript:alert(1)')] }));
+    ok(abX.blocks[0].text.text.indexOf('<' + PB + '|Patchbay>') !== -1 && !/javascript/.test(JSON.stringify(abX.blocks)), 'a row that is not an https link is ignored', abX.blocks[0].text.text);
+    const RC = { viewId: 'V1', user: 'U1', meta: { ch: 'D1', ts: '5.5' }, b: { id: 'e1', d: '2026-12-29', s: '', e: '', r: 'M2', t: 'M2 - Howard TEST' }, n: { d: '2026-12-30', s: '', e: '', r: 'M2' } };
+    const FXr = require('./sim-fixture-rooms.js');
+    const cacheR = [{ json: { cache_key: 'jessie-reference', refreshed_at: new Date().toISOString(), payload: JSON.stringify({ rooms: FXr.rooms, sessionTypes: FXr.sessionTypes, bookers: FXr.bookers }) } }];
+    const amP = await j1(si, 'After Move', [{ json: { status: 'MOVED', event_id: 'newev_20261230T000000Z', description: '' } }], { 'Read Change': [{ json: RC }], 'To Move': [{ json: {} }], 'Read Cache 7': cacheR.concat([row('patchbay-link', SHARE)]) });
+    ok(amP.card.endsWith('|GCal> • <' + SHARE + '?booking=newev_20261230T000000Z|Patchbay>'), 'Changed card: "Patchbay" -> the changed booking (its new event id)', amP.card);
+    ok(amP.ok && /^✅ \*Changed\.\*/.test(amP.card), 'the rest of the Changed card as in v97 (the extra row does not disturb the cache read)');
+  }
   console.log('\n' + pass + ' ok, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('  FAIL  crashed: ' + (e && e.stack || e)); process.exit(1); });
