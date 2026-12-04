@@ -83,7 +83,7 @@ const CAL = 'c_re5mcrg9om0macp9doqhlsi83g@group.calendar.google.com';
     const ref = row('jessie-reference', JSON.stringify({ rooms: [], sessionTypes: [], bookers: [] }));
     for (const k of ['Read Cache 3', 'Read Cache 7']) {
       const p = si.nodes.find(n => n.name === k).parameters;
-      ok(p.matchType === 'anyCondition' && p.filters.conditions.map(c => c.keyValue).join() === 'jessie-reference,patchbay-link', k + ': fetches the "patchbay-link" row too', p.filters);
+      ok((p.matchType === 'anyCondition' || p.matchType === undefined /* n8n drops it: the default (gotcha 37) */) && p.filters.conditions.map(c => c.keyValue).join() === 'jessie-reference,patchbay-link', k + ': fetches the "patchbay-link" row too', p.filters);
     }
     const abP = await j1(si, 'After Book', [{ json: { status: 'CREATED', event_id: 'abc123def', title: 'SONG / Jem Lim / MV', html_link: ev.htmlLink } }], Object.assign({}, ctx, { 'Read Cache 3': [ref, row('patchbay-link', SHARE + '/')] }));
     ok(abP.blocks[0].text.text.endsWith('\n\n' + LE + ' View booking: <' + ev.htmlLink + '|GCal> • <' + SHARE + '?booking=abc123def|Patchbay>'), 'Booked card: "Patchbay" -> <share link>?booking=<event id> (a trailing / dropped)', abP.blocks[0].text.text);
