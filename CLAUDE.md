@@ -261,7 +261,8 @@ because it read like a build number.
 The **consent engine** (the three workflows above) handles two callers that both need someone's OK before
 acting: **cross-department priority preemption** (a higher-ranked session bumps a lower one, incumbent
 consents + moves) and **M-booth shared use** (a booth with a standing recurring hold; the holder consents,
-their hold instance is cancelled and the requester is booked). State lives in the `Consent Requests` tab of
+their hold instance is cancelled and the requester is booked). Since 4 Dec (PENDING 166; SI v101 / Book Session v138 / Move v51 / Finalize v12 / Sweep v5 / Request Messages v8): any one M booth
+booking, hold or not, on Book and Change - only the owner's yes hands it over, no answer keeps it. State lives in the `Consent Requests` tab of
 the Jessie Log Google Sheet (gid `431550013`), one row per request. Detection + the request are wired into
 `Book Session`/`Move Booking`; the reply-router + `Call Finalize` live in `Project Jessie v2`. Design:
 `docs/design/consent-engine.md` + `docs/design/mbooth-approval.md`. During QA, consent DMs reach the dev +
