@@ -7,7 +7,7 @@ name>` (`&view=room` for the room's week). Checked 4 Dec in a browser: a recurri
 details; `?day=…&room=Studio 1` opened that day.
 
 The share link is kept in n8n only - a row of the Jessie Reference Cache data table (cache_key "patchbay-link", payload the link),
-never in this repo. Read Cache 3 (Book a room) and Read Cache 7 (Change) also fetch that row (any of the two keys; every reader of the
+never in this repo; only a complete share link (https://<host>/studio/<code of 16+ letters / digits>) is used. Read Cache 3 (Book a room) and Read Cache 7 (Change) also fetch that row (any of the two keys; every reader of the
 cache keeps only the "jessie-reference" row, and Timings 2 after Read Cache 3 runs once). The Booked card (After Book) and the Changed
 card (After Move) link "Patchbay" to <share link>?booking=<the event id Book Session / Move Booking return>; without the row, or without
 an event id, the plain board address as in v94-v97.
@@ -29,8 +29,8 @@ for k in ("Read Cache 3", "Read Cache 7"):
 
 PB = "https://hit-patchbay-859795997771.asia-southeast1.run.app"
 def finder(node):
-    return ("let _pbShare = ''; try { for (const _it of $('" + node + "').all()) { const _j = (_it && _it.json) || {};   // v98: the share link, kept in n8n only\n"
-            "    const _v = String(_j.payload || '').trim().replace(/\\/+$/, ''); if (_j.cache_key === 'patchbay-link' && /^https:\\/\\/[^\\s?#<>|]+$/.test(_v)) _pbShare = _v; } } catch (e) { _pbShare = ''; }\n")
+    return ("let _pbShare = ''; try { for (const _it of $('" + node + "').all()) { const _j = (_it && _it.json) || {};   // v98: the share link, kept in n8n only - a complete one only\n"
+            "    const _v = String(_j.payload || '').trim().replace(/\\/+$/, ''); if (_j.cache_key === 'patchbay-link' && /^https:\\/\\/[A-Za-z0-9.-]+\\/studio\\/[A-Za-z0-9_-]{16,}$/.test(_v)) _pbShare = _v; } } catch (e) { _pbShare = ''; }\n")
 
 ab = N["After Book"]["parameters"]["jsCode"]
 a = "const PATCHBAY = '" + PB + "';\n"

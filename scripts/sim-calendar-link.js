@@ -78,7 +78,7 @@ const CAL = 'c_re5mcrg9om0macp9doqhlsi83g@group.calendar.google.com';
   }
   if (SIV >= 98) {
     console.log('Slack Interactions v98: Patchbay opens the booking (the share link kept in n8n only)');
-    const SHARE = 'https://patchbay.example.test/studio/TESTTOKEN';   // made up - the real share link is only in n8n
+    const SHARE = 'https://patchbay.example.test/studio/TESTTOKENabcdef0123456789';   // made up - the real share link is only in n8n
     const row = (k, v) => ({ json: { cache_key: k, payload: v, refreshed_at: '' } });
     const ref = row('jessie-reference', JSON.stringify({ rooms: [], sessionTypes: [], bookers: [] }));
     for (const k of ['Read Cache 3', 'Read Cache 7']) {
@@ -91,6 +91,10 @@ const CAL = 'c_re5mcrg9om0macp9doqhlsi83g@group.calendar.google.com';
     ok(abN.blocks[0].text.text.endsWith('|Patchbay>') && abN.blocks[0].text.text.indexOf('<' + PB + '|Patchbay>') !== -1, 'no "patchbay-link" row -> the board\'s address as in v97', abN.blocks[0].text.text);
     const abX = await j1(si, 'After Book', [{ json: { status: 'CREATED', event_id: 'abc123def', title: 'X', html_link: ev.htmlLink } }], Object.assign({}, ctx, { 'Read Cache 3': [ref, row('patchbay-link', 'javascript:alert(1)')] }));
     ok(abX.blocks[0].text.text.indexOf('<' + PB + '|Patchbay>') !== -1 && !/javascript/.test(JSON.stringify(abX.blocks)), 'a row that is not an https link is ignored', abX.blocks[0].text.text);
+    for (const bad of ['https://hit-patchbay-...run.app/studio/', 'https://hit-patchbay-123.example/studio/abc', SHARE + '?day=2026-12-04', 'https://patchbay.example.test/board/TESTTOKENabcdef0123456789']) {
+      const abB = await j1(si, 'After Book', [{ json: { status: 'CREATED', event_id: 'abc123def', title: 'X', html_link: ev.htmlLink } }], Object.assign({}, ctx, { 'Read Cache 3': [ref, row('patchbay-link', bad)] }));
+      ok(abB.blocks[0].text.text.indexOf('<' + PB + '|Patchbay>') !== -1, 'not a complete share link ("' + bad.slice(0, 45) + '") -> the board\'s address, never a broken link', abB.blocks[0].text.text.slice(-120));
+    }
     const RC = { viewId: 'V1', user: 'U1', meta: { ch: 'D1', ts: '5.5' }, b: { id: 'e1', d: '2026-12-29', s: '', e: '', r: 'M2', t: 'M2 - Howard TEST' }, n: { d: '2026-12-30', s: '', e: '', r: 'M2' } };
     const FXr = require('./sim-fixture-rooms.js');
     const cacheR = [{ json: { cache_key: 'jessie-reference', refreshed_at: new Date().toISOString(), payload: JSON.stringify({ rooms: FXr.rooms, sessionTypes: FXr.sessionTypes, bookers: FXr.bookers }) } }];
