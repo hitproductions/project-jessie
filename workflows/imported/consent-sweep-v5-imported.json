@@ -1,0 +1,334 @@
+{
+  "name": "Jessie — Consent Sweep — v5 (no answer keeps it)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "6039a692-25ff-4f7c-a0b6-b34070502165",
+      "name": "Every 10 min",
+      "position": [
+        -128,
+        -176
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1vIQ_cf2jJJ_WKpwFfnZQjQeKg2cxQz4tXGS6RZTEMwo"
+        },
+        "sheetName": {
+          "__rl": true,
+          "cachedResultName": "Consent Requests",
+          "mode": "list",
+          "value": "431550013"
+        },
+        "options": {}
+      },
+      "alwaysOutputData": true,
+      "id": "96c6dea4-51b6-4b0d-898f-e12f6f54c908",
+      "name": "Read Pending Rows",
+      "position": [
+        96,
+        -176
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleApi": {
+          "id": "DU75rLW4KHlVhcK1",
+          "name": "Google Sheets - Jessie Log"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Sweep: for each PENDING consent row past its deadline -> EXPIRE (v5: M booths too; before, MBOOTH -> book)\n// PREEMPT/other -> EXPIRE (mark row; never auto-move). sweepAction mirrors mbooth/logic.js (tested).\nfunction sweepAction(row, nowISO){ const status=String((row&&row.Status)||'').toUpperCase(); if(status!=='PENDING') return 'skip'; const _cl=String((row&&row.Claim)||''), _at=Date.parse(_cl.split('@')[1]||''); if(_cl && Number.isFinite(_at) && new Date(nowISO).getTime()-_at<120000) return 'wait'; /* v4 (PENDING 122): an answer is being acted on */ const now=new Date(nowISO).getTime(); const dl=(row&&row.Deadline)?new Date(row.Deadline).getTime():NaN; if(!Number.isFinite(dl)) return 'skip'; if(now<dl) return 'wait'; return 'expire'; /* v5 (Howard, 4 Dec): no answer keeps the booking - M booths too (they were booked for the requester) */ }\nconst now=new Date().toISOString(); const out=[];\nfor(const it of $input.all()){ const r=(it&&it.json)||{}; if(!r['Request ID']) continue; const a=sweepAction(r, now);\n  if(a==='book'){ out.push({ json: { _sweepAction:'book', _row:r } }); }\n  else if(a==='expire'){ out.push({ json: { 'Request ID':r['Request ID'], 'Status':'EXPIRED', 'Resolved Via':'sweep-expired', 'Decided At':now, _sweepAction:'expire', _row:r /* v3: for its messages */ } }); }\n}\nreturn out;\n"
+      },
+      "id": "4007d12a-0e2f-4dbd-be76-85010ef23a5a",
+      "name": "Sweep Decide",
+      "position": [
+        320,
+        -176
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "sb",
+              "leftValue": "={{ $json._sweepAction }}",
+              "operator": {
+                "name": "filter.operator.equals",
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "book"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "id": "f40cf4c4-0c99-4e6e-a880-564e551b9d07",
+      "name": "Sweep Route?",
+      "position": [
+        528,
+        -176
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "cachedResultName": "Finalize Consent",
+          "mode": "id",
+          "value": "TO1UnZTZ2LhtE9J3"
+        },
+        "workflowInputs": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "attestedBy": "",
+            "resolvedVia": "sweep-timeout",
+            "row": "={{ JSON.stringify($json._row) }}"
+          }
+        },
+        "mode": "each",
+        "options": {}
+      },
+      "id": "801570e5-5453-4852-a537-44774bbb389a",
+      "name": "Sweep Book",
+      "position": [
+        768,
+        -288
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1vIQ_cf2jJJ_WKpwFfnZQjQeKg2cxQz4tXGS6RZTEMwo"
+        },
+        "sheetName": {
+          "__rl": true,
+          "cachedResultName": "Consent Requests",
+          "mode": "list",
+          "value": "431550013"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "Request ID"
+          ],
+          "schema": [],
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "f34e753b-38cc-49d0-b612-320220c56bd3",
+      "name": "Mark Expired",
+      "position": [
+        992,
+        -80
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleApi": {
+          "id": "DU75rLW4KHlVhcK1",
+          "name": "Google Sheets - Jessie Log"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// v3: only the sheet's columns\nreturn $input.all().map(i => ({ json: { 'Request ID': i.json['Request ID'], 'Status': 'EXPIRED', 'Resolved Via': 'sweep-expired', 'Decided At': i.json['Decided At'] } }));\n"
+      },
+      "id": "2c2ceb37-55c7-435e-be89-4767f177ed09",
+      "name": "Expire Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        768,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// v3: each request that ran out - its messages say so (Jessie — Request Messages, mode end)\nreturn $('Sweep Decide').all().map(i => i.json || {}).filter(j => j._sweepAction === 'expire' && j._row)\n  .map(j => ({ json: { row: JSON.stringify(Object.assign({}, j._row, { 'Status': 'EXPIRED', 'Resolved Via': 'sweep-expired', 'Decided At': j['Decided At'] })),\n    extra: JSON.stringify({ how: 'sweep-expired' }) } }));\n"
+      },
+      "id": "88047355-ad86-425c-9cd5-d1514f3f24fd",
+      "name": "Expire Info",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wyrOstv3g0BcIzdV",
+          "cachedResultName": "Jessie — Request Messages"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "mode": "end",
+            "row": "={{ $json.row }}",
+            "extra": "={{ $json.extra }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {}
+      },
+      "id": "25f62888-1083-4ec2-b6d7-06e2c5701ad2",
+      "name": "Expire Messages",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        -80
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every 10 min": {
+      "main": [
+        [
+          {
+            "node": "Read Pending Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Pending Rows": {
+      "main": [
+        [
+          {
+            "node": "Sweep Decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sweep Decide": {
+      "main": [
+        [
+          {
+            "node": "Sweep Route?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sweep Route?": {
+      "main": [
+        [
+          {
+            "node": "Sweep Book",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Expire Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expire Row": {
+      "main": [
+        [
+          {
+            "node": "Mark Expired",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Expired": {
+      "main": [
+        [
+          {
+            "node": "Expire Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expire Info": {
+      "main": [
+        [
+          {
+            "node": "Expire Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e1c7e8d9-3812-4b71-a056-4dc306ff9f13",
+  "meta": {
+    "instanceId": "47b8f2db30f5474de1dd72088d2efb6e9f5862c79e8ac68a94619b94d7aeb560"
+  },
+  "nodeGroups": [],
+  "id": "QHHDevaWhMk8gSBX",
+  "tags": []
+}
