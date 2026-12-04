@@ -1,3 +1,5 @@
+> **4 Dec 2026 (PENDING 166):** any one M booth booking - hold or one-off - can be asked for, on Book and Change. Only the owner's yes hands it over; no answer keeps their booking (the timeout no longer books it). The rest of this page is the original design.
+
 # Design — M-Booth shared-use approval (a caller of the consent engine)
 
 > **Aligned 2026-09-21 with [consent-engine.md](consent-engine.md).** M-Booth shared use is now the

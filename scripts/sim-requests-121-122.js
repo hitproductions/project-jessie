@@ -92,7 +92,8 @@ ok(gp3.ok === true && gp3.cancel.event_id === 'new9', 'Give it up after the book
 console.log('122 - Consent Sweep v4');
 const sweep = rows => run(sw, 'Sweep Decide', rows.map(json => ({ json })), {});
 const due = Object.assign({}, ROW, { Kind: 'MBOOTH', Deadline: new Date(Date.now() - 60000).toISOString() });
-ok(sweep([due]).some(j => j._sweepAction === 'book'), 'past its deadline, no claim -> booked as before');
+{ const _v5 = /v5 \(Howard, 4 Dec\)/.test(JSON.stringify(sw.nodes));   // Consent Sweep v5: no answer keeps the booking, M booths too
+  ok(sweep([due]).some(j => j._sweepAction === (_v5 ? 'expire' : 'book')), _v5 ? 'past its deadline, no claim -> expired (v5: no answer keeps theirs)' : 'past its deadline, no claim -> booked as before'); }
 ok(!sweep([Object.assign({}, due, { Claim: 'ex1@' + now })]).some(j => j._sweepAction), 'past its deadline, an answer being acted on -> waits a round');
 
 console.log('122 - a "Pick another room" booking does not write an ended request card back');

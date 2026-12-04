@@ -63,9 +63,12 @@ const uniq = bl => bl.every(b => { const a = (b.elements || []).map(e => e.actio
   ok(a1.blocks[1].elements[1].confirm && a1.blocks[1].elements[2].confirm && !a1.blocks[1].elements[0].confirm, 'Give it up and Keep ask "are you sure?" first');
   o = await render('open', baseRow({ 'Kind': 'MBOOTH', 'Room/Booth': 'M4', 'Approver': 'U9', 'Approver Name': 'Jem Santos', 'Approver 2': '', 'Approver 2 Name': '', 'Incumbent Title': 'M4 - Jem',
     'Deadline': '2027-10-22T10:00:00+08:00', 'Req Payload': JSON.stringify({ summary: 'M4 - Celeste', session_type: '', rooms: 'M4' }) }));
-  ok(o.length === 2 && /asks to use M4/.test(o[1].blocks[0].text.text) && /No answer by Fri, Oct 22, 10:00 AM: it’s booked for them/.test(o[1].blocks[0].text.text)
+  const _v8 = /const HOLD = /.test(node(RM, 'Render').parameters.jsCode);   // Request Messages v8 (4 Dec): no answer keeps the booking, M booths too
+  ok(o.length === 2 && /asks to use M4/.test(o[1].blocks[0].text.text) && (_v8 ? /Please answer by \*Fri, Oct 22, 10:00 AM\* – no answer keeps your booking\.$/ : /No answer by Fri, Oct 22, 10:00 AM: it’s booked for them/).test(o[1].blocks[0].text.text)
      && btns(o[1].blocks).join() === 'cr_allow:Let them use it,cr_keep:Keep it', 'shared booth: the holder - Let them use it / Keep it, the timeout said up front', o[1].blocks[0].text.text);
-  ok(btns(o[0].blocks)[0] === 'cr_attest:I’ve cleared it with them' && o[0].blocks[1].elements[0].confirm && J(o[0].blocks[1].elements[2].value).p === '__booth', 'shared booth: I\'ve cleared it with them books at once (after a confirm); Pick another room opens an M booth form');
+  if (_v8) ok(btns(o[0].blocks).join() === 'cr_withdraw:Withdraw request,cr_pick:Pick another room' && J(o[0].blocks[1].elements[1].value).p === '__booth' && /they have until \*Fri, Oct 22, 10:00 AM\* to answer\. No answer keeps their booking\./.test(o[0].blocks[0].text.text),
+    'v8 shared booth: no "I\'ve cleared it with them" (only its owner hands it over), no answer keeps theirs; Pick another room opens an M booth form', [btns(o[0].blocks), o[0].blocks[0].text.text]);
+  else ok(btns(o[0].blocks)[0] === 'cr_attest:I’ve cleared it with them' && o[0].blocks[1].elements[0].confirm && J(o[0].blocks[1].elements[2].value).p === '__booth', 'shared booth: I\'ve cleared it with them books at once (after a confirm); Pick another room opens an M booth form');
 
   console.log('Jessie — Request Messages: end');
   const msgs = { m: [{ r: 'r', u: 'U7', c: 'D1', t: '1.1' }, { r: 'a1', u: 'U2', c: 'D1', t: '1.2' }, { r: 'a2', u: 'U3', c: 'D1', t: '1.3' }], inc: J(baseRow()['Messages']).inc };
@@ -145,11 +148,12 @@ const uniq = bl => bl.every(b => { const a = (b.elements || []).map(e => e.actio
   console.log('Consent Sweep v3');
   const due = baseRow({ 'Deadline': '2020-01-01T00:00:00Z' });
   const sd = (await run(SW, 'Sweep Decide', [{ json: due }, { json: baseRow({ 'Request ID': 'M', 'Kind': 'MBOOTH', 'Deadline': '2020-01-01T00:00:00Z' }) }], {})).map(i => i.json);
-  ok(sd[0]._sweepAction === 'expire' && sd[0]._row['Request ID'] === '20271021-U7' && sd[1]._sweepAction === 'book', 'priority past its deadline -> expire (with its row); M booth -> book');
+  const _sw5 = /v5 \(Howard, 4 Dec\)/.test(node(SW, 'Sweep Decide').parameters.jsCode);   // Consent Sweep v5: M booths expire too
+  ok(sd[0]._sweepAction === 'expire' && sd[0]._row['Request ID'] === '20271021-U7' && sd[1]._sweepAction === (_sw5 ? 'expire' : 'book'), _sw5 ? 'v5: past its deadline -> expire, M booth too (no answer keeps theirs)' : 'priority past its deadline -> expire (with its row); M booth -> book');
   const er = (await run(SW, 'Expire Row', [{ json: sd[0] }], {}))[0].json;
   ok(Object.keys(er).join() === 'Request ID,Status,Resolved Via,Decided At', 'Expire Row: the sheet\'s columns only');
   const ei = (await run(SW, 'Expire Info', [], { 'Sweep Decide': sd.map(j => ({ json: j })) })).map(i => i.json);
-  ok(ei.length === 1 && J(ei[0].row).Status === 'EXPIRED', 'Expire Info: its messages, as EXPIRED');
+  ok(ei.length === (_sw5 ? 2 : 1) && ei.every(x => J(x.row).Status === 'EXPIRED'), 'Expire Info: its messages, as EXPIRED');
   ok(node(SW, 'Sweep Book').parameters.mode === 'each' && node(SW, 'Expire Messages').parameters.mode === 'each' && nx(SW, 'Sweep Route?')[1] === 'Expire Row', 'one Finalize per request (was: only the first)');
 
   console.log('Book Session v120');
@@ -200,7 +204,7 @@ const uniq = bl => bl.every(b => { const a = (b.elements || []).map(e => e.actio
   const sB = { date: '2027-10-22', t0: '10:00', t1: '12:00', purpose: '__booth', kind: 'booth', requester: 'U08JL17A50A', channel: 'D1', ext: 'x' };
   v = await step2(sB, Object.assign(RAres([], [det('M4', [{ id: 'h1_x', title: 'M4 - Jem', start: '2027-10-22T09:00:00+08:00', end: '2027-10-22T18:00:00+08:00', ref: 'U9', recurring: true }])]), { free_rooms: ['M1'] }));
   const bg = (v.blocks.find(b => b.block_id === 'room_other') || { element: {} }).element.option_groups || [];
-  ok(bg.length && bg[bg.length - 1].options[0].value === 'ask:M|M4' && /^M4 · Jem(’s standing hold)?$/.test(bg[bg.length - 1].options[0].text.text), 'an M booth during a standing hold - anyone can ask', bg);
+  ok(bg.length && bg[bg.length - 1].options[0].value === 'ask:M|M4' && /^M4 · Jem(’s standing hold|, 9:00 AM–6:00 PM)?$/.test(bg[bg.length - 1].options[0].text.text), 'an M booth during a standing hold - anyone can ask', bg);
 
   console.log('Slack Interactions v37: picking one');
   const view = await step2(s, RAres(['Studio 7'], [vo]));

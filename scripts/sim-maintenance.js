@@ -148,7 +148,7 @@ const toBook = async (rooms, extra, cache) => { cache = cache || (V90 ? CACHE_AT
     const el = v.blocks.find(b => b.block_id === 'maint_rooms').element, gs = el.option_groups || [];
     ok(!el.options && gs.length === 2 && gs[0].label.text === 'Available' && gs[1].label.text === 'Already booked – Ask to use', 'two sections: "Available", then "Already booked – Ask to use"', gs.map(g => g.label.text));
     const av = gs[1] ? gs[1].options.map(o => o.value) : [];
-    ok(av.join() === 'ask:P|Studio 7,ask:M|M1' && (V92 ? gs[1].options[0].text.text === 'Studio 7 · PANDA / Client / LT, 12:00 PM–5:00 PM' : /^Studio 7 · VO Recording, 12:00 PM–5:00 PM$/.test(gs[1].options[0].text.text)) && /^M1 · Rico$/.test(gs[1].options[1].text.text),
+    ok(av.join() === 'ask:P|Studio 7,ask:M|M1' && (V92 ? gs[1].options[0].text.text === 'Studio 7 · PANDA / Client / LT, 12:00 PM–5:00 PM' : /^Studio 7 · VO Recording, 12:00 PM–5:00 PM$/.test(gs[1].options[0].text.text)) && /^M1 · Rico(, 12:00 PM–5:00 PM)?$/.test(gs[1].options[1].text.text) /* SI v101: and when */,
       'Studio 7 (someone else\'s booking) and M1 (a standing hold) - asked for by an IT booker with no authority, over a VO Recording', gs[1] && gs[1].options);
     if (V91) {
       ok(v.blocks.some(b => b.type === 'context' && b.elements[0].text === 'Taken then: Studio 2, Studio 7, Studio 8, M1, Likha'), 'v91: "Taken then" names every booked room - those asked for too (Studio 7, M1)', v.blocks.filter(b => b.type === 'context').map(b => b.elements[0].text));
