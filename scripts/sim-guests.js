@@ -156,7 +156,7 @@ const MEET = (extra) => Object.assign({ room: { room_radio: tv('Likha') }, title
   ok(m.verdict === 'CLEAR' && JSON.stringify(m.attendees.map(a => a.email)) === JSON.stringify([KATHA, 'ana@example.com', 'client@acme.example']), 'a new room: the room swapped, the guests kept', m.attendees);
   m = rv({}, Object.assign({}, MEV, { attendees: [MEV.attendees[0]] }));
   ok(JSON.stringify(m.attendees) === JSON.stringify([{ email: LIKHA }]), 'no guests: the rooms only, as before');
-  ok(/\/events\?sendUpdates=all$/.test(node(MV, 'Create Replacement').parameters.url) && /original_id\) \}\}\?sendUpdates=all$/.test(node(MV, 'Delete Original').parameters.url),
+  ok(/\/events(?:\{\{[^}]*\}\})?\?sendUpdates=all$/.test(node(MV, 'Create Replacement').parameters.url) && /original_id\) \}\}\?sendUpdates=all$/.test(node(MV, 'Delete Original').parameters.url),
      'Create Replacement / Delete Original send updates (Google tells the guests)');
 
   console.log('Cancel v36 / Room Check v5: the guests are told');

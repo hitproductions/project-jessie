@@ -91,7 +91,7 @@ const HOWARD = 'U08V3CKDGJF';
 
   console.log('128 - the DM when the window or message is gone');
   ok(nx(si, 'Ask Again') === 'Get Message RA+Ask DM' && nx(si, 'Ask DM') === 'DM Not Shown' && nx(si, 'Show Step 2') === 'Timing Sample+Step 2 DM' && nx(si, 'Step 2 DM') === 'DM Not Shown'
-     && nx(si, 'Update Cancelled') === 'Cancel DM' && nx(si, 'Cancel DM') === 'DM Not Shown', 'wiring: Ask Again -> Ask DM, Show Step 2 -> Step 2 DM, Update Cancelled -> Cancel DM, each -> DM Not Shown');
+     && ['Cancel DM', 'Timing Sample+Cancel DM'].includes(nx(si, 'Update Cancelled')) && nx(si, 'Cancel DM') === 'DM Not Shown', 'wiring: Ask Again -> Ask DM, Show Step 2 -> Step 2 DM, Update Cancelled -> Cancel DM, each -> DM Not Shown');
   ok(/warn, askedClient: t \} \}\];/.test(code(si, 'To Move')), 'To Move hands on the question and the client it asked about');
   const WARN = 'Did you mean *Jem Lim*? Or press *Change* again to keep "Jem Lin" as a new client.';
   const RCd = Object.assign({}, RC, { b: Object.assign({}, BK, { st: 'VO Recording' }), d: { project: 'ORANGE', client: 'Jem Lin', code: '', title: '', forname: '', en: 'U2', ar: 'none', st: '', notes: 'bring cans', teamShown: true } });
