@@ -70,7 +70,8 @@ async function turn(text, hist) {
   if (sc.go) {
     out.path = 'schedule';
     const items = CAL.filter(e => (e.start.dateTime || e.start.date + 'T00:00:00+08:00') < sc.timeMax && (e.end.dateTime || e.end.date + 'T00:00:00+08:00') > sc.timeMin);
-    out.msgs = new Function('$', '$input', jsOf('Schedule Reply'))($f(base), { first: () => ({ json: { items } }) }).map(i => i.json);
+    base['List Schedule'] = [{ json: { items } }];   // v305: Schedule Reply reads it by name (Board Free Busy comes between)
+    out.msgs = new Function('$', '$input', jsOf('Schedule Reply'))($f(base), { first: () => ({ json: /v305 \(Howard/.test(JSON.stringify(MAIN.nodes)) ? {} : { items } }) }).map(i => i.json);
     out.all = out.msgs.map(m => m.blocks.map(b => (b.text && b.text.text) || (b.elements || []).map(e => (e.text && e.text.text) || e.text || '').join(' ')).join('\n')).join('\n=====\n');
     return out;
   }
@@ -176,7 +177,8 @@ const asBot = (msg, ts) => Object.assign({ ts: ts || '1796099990.1', bot_id: 'B1
     CAL.splice(CAL.length - many.length, many.length); }
 
   console.log('Left as they were');
-  for (const [t, want] of [['book studio 7 tomorrow 2-4pm', 'form offer'], ['studio 7 dec 9 2-4pm', 'form offer'], ['is studio 4 free tomorrow?', 'later (facts / agent)'],
+  for (const [t, want] of [['book studio 7 tomorrow 2-4pm', 'form offer'], ['studio 7 dec 9 2-4pm', 'form offer'], ['is studio 4 free tomorrow?', /v305 \(Howard/.test(JSON.stringify(MAIN.nodes)) ? 'schedule' : 'later (facts / agent)'],   // v305: the room board
+    ['is studio 4 free tomorrow at 3pm?', 'later (facts / agent)'],
     ['what rooms have symphony?', 'later (facts / agent)'], ["what's in studio f", 'later (facts / agent)'], ['what do i have tomorrow', 'mine'], ['do i have studio 8 bookings', 'mine'],
     ['cancel my booking tomorrow', null], ['schedule a session in studio 7 tomorrow 2-4pm', 'form offer'], ['hi', 'menu']]) {
     o = await turn(t);

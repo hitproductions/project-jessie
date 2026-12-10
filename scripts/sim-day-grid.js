@@ -20,13 +20,16 @@ let r = run(day), b = r.reply.blocks;
 ok(b[0].text.text === '🗓️ *Thursday, December 10*', 'day heading: ' + b[0].text.text);
 ok(b[1].text.text === '✅ *Free all day*\nStudios 3, 7, C, and M.', 'free block: ' + JSON.stringify(b[1].text.text));
 ok(b[2].text.text === '⚠️ *Booked* – free outside these times', 'booked heading');
-ok(b[3].fields.length === 10 && b[4].fields.length === 2, 'fields 10 + 2: ' + b[3].fields.length + '/' + (b[4].fields || []).length);
-const cells = b[3].fields.concat(b[4].fields).map(f => f.text);
+const V305 = /v305: grouped by kind/.test(code);   // v305: Studios, then M booths, each labelled when both are there
+const FB = b.filter(x => x.fields);
+ok(V305 ? FB.map(x => x.fields.length).join() === '10,1,1' && b[3].type === 'context' && b[3].elements[0].text === 'Studios' && b.some(x => x.type === 'context' && x.elements[0].text === 'M booths')
+  : FB.map(x => x.fields.length).join() === '10,2', 'fields: ' + FB.map(x => x.fields.length).join());
+const cells = FB.flatMap(x => x.fields).map(f => f.text);
 ok(cells[0] === '*Studio 1*\n9 AM – 9 PM', cells[0]);
 ok(cells[3] === '*Studio 5*\n1 – 11 PM', cells[3]);
 ok(cells[10] === '*Studio F*\n9 AM – 12 PM, 5 – 9 PM', cells[10]);
 ok(cells[11] === '*M2*\n8 AM – 3:30 PM', cells[11]);
-ok(b[5].type === 'actions' && b.length === 6, 'buttons last, 6 blocks');
+ok(b[b.length - 1].type === 'actions' && b.length === (V305 ? 9 : 6), 'buttons last, ' + b.length + ' blocks');
 ok(r.reply.text === r.output && r.output === day, 'notification text unchanged');
 ok(b.every(x => x.type !== 'section' || !x.fields || x.fields.every(f => f.text.length < 2000)), 'field size');
 // 2. several days, a divider between them, a kept closing question
