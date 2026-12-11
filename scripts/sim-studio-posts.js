@@ -7,7 +7,7 @@
 // Fixtures are made up (no staff data); the crew's ids are read from the build.
 const fs = require('fs');
 const L = (a, d) => JSON.parse(fs.readFileSync(a || d, 'utf8'));
-const RC = L(process.argv[2], 'workflows/room-check-v8.json'), MV = L(process.argv[3], 'workflows/move-booking-v56.json');
+const RC = L(process.argv[2], 'workflows/room-check-v8.json'), MV = L(process.argv[3], 'workflows/move-booking-v57.json');
 const CX = L(process.argv[4], 'workflows/cancel-booking-v41.json'), RC0 = L(process.argv[5], 'workflows/imported/room-check-v5-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 500))); } };
@@ -89,12 +89,12 @@ const post = async (e, t) => ((await run(RC, 'Studio M New', [{ json: e }], { 'W
   const R1 = { title: 'STUDIO M - VAN TEST / Juan Test / RT', old_start: '2026-12-13T12:00:00+08:00', old_end: '2026-12-13T16:00:00+08:00', new_start: '2026-12-13T18:00:00+08:00', new_end: '2026-12-13T22:00:00+08:00' };
   const mv = async R => ((await run(MV, 'Studio M Notice', [], { 'Resolve Booking': [{ json: Object.assign({}, R1, R) }], 'When Executed by Another Workflow': [{ json: { requester_name: 'Lea Test' } }] }))[0] || {}).json.blocks[0].text.text;
   let m2 = await mv({ studio_m: true, gdesc: 'Booked by: Lea Test<br><br>' + NOTE.replace(/\n/g, '<br>') });
-  ok(m2 === '🔁 *Studio M booking changed*\n' + TAGS + '\n*STUDIO M - VAN TEST / Juan Test / RT*\n_Previously: Sunday, December 13, 2026 · 12:00 PM – 4:00 PM_\nNow: Sunday, December 13, 2026 · 6:00 PM – 10:00 PM\nChanged by: Lea Test\n\nBooked by: Lea Test\n\n' + NOTE,
-    'Move v56: the description again under the change - Booked by and the note as it is now, its lines kept', m2);
+  ok(m2 === '🔁 *Studio M booking changed*\n' + TAGS + '\n*STUDIO M - VAN TEST / Juan Test / RT*\n_Previously: Sunday, December 13, 2026 · 12:00 PM – 4:00 PM_\nNow: Sunday, December 13, 2026 · 6:00 PM – 10:00 PM\nChanged by: Lea Test\n\n' + NOTE,
+    'Move v56/v57: the note again under the change, as it is now, its lines kept; no Booked by (v57)', m2);
   m2 = await mv({ studio_m: true, gdesc: 'Booked by: Lea Test' });
-  ok(/Changed by: Lea Test\n\nBooked by: Lea Test$/.test(m2), 'no note -> Booked by only', m2);
+  ok(/Changed by: Lea Test$/.test(m2), 'no note -> ends at Changed by', m2);
   m2 = await mv({ studio_m: true, description: LINE + '\nSType: Van Recording\n\nNotes:\n' + NOTE });
-  ok(/Changed by: Lea Test\n\nBooked by: Lea Test\n\nLocation: Test place\nCall time: 10 AM\n\nContact person: Juan Test$/.test(m2), 'no Studio M description (moved out of the van) -> read from the full description', m2);
+  ok(/Changed by: Lea Test\n\nLocation: Test place\nCall time: 10 AM\n\nContact person: Juan Test$/.test(m2), 'no Studio M description (moved out of the van) -> read from the full description', m2);
   m2 = await mv({});
   ok(/Changed by: Lea Test$/.test(m2), 'nothing to read -> the post as before', m2);
   const cn = ((await run(CX, 'Studio M Notice', [], { 'Check Ownership': [{ json: { title: 'STUDIO M - VAN TEST / Juan Test / RT', start: '2026-12-13', end: '2026-12-14' } }],
