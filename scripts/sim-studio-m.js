@@ -28,6 +28,9 @@ const run = async (wf, name, input, outs) => {
 const conn = (wf, a) => (wf.connections[a] || { main: [] }).main.map(o => (o || []).map(x => x.node));
 const M = 'c_1885k4adm87fqjd2j3j2usqftph5c@resource.calendar.google.com';
 const S4 = 'c_188e94dapvbp8jvrjmuga6qbof826@resource.calendar.google.com';
+// v55 / v40 (11 Dec): the crew's tag line under a post's first line - left out to compare the rest
+const untag = x => String(x || '').replace(/^([^\n]*)\n<@[A-Z0-9]+>(?: <@[A-Z0-9]+>)*\n/, '$1\n');
+const tagged = x => /^[^\n]*\n<@[A-Z0-9]+> <@[A-Z0-9]+>\n/.test(String(x || ''));
 const JD = new Function(code(SI, 'My Window').match(/function __jd[\s\S]*?\n}\n/)[0] + 'return __jd;')();
 
 (async () => {
@@ -170,7 +173,7 @@ const JD = new Function(code(SI, 'My Window').match(/function __jd[\s\S]*?\n}\n/
   t(JSON.stringify(conn(MV, 'Log to Sheet')) === JSON.stringify([['Studio M?']]) && JSON.stringify(conn(MV, 'Studio M?')) === JSON.stringify([['Studio M Notice'], ['Read Consent Rows']])
     && JSON.stringify(conn(MV, 'Post Studio M')) === JSON.stringify([['Read Consent Rows']]), 'Move: Log to Sheet -> Studio M? -> notice -> Read Consent Rows');
   const mn = (await run(MV, 'Studio M Notice', [], { 'Resolve Booking': [{ json: rb }], 'When Executed by Another Workflow': [{ json: req() }] }))[0].json;
-  t(mn.channel === 'C0209AEV97Z' && /^🔁 \*Studio M booking changed\*\n\*STUDIO M - GCASH CARDS \/ Jem Lim \/ RT\*\nWas Thursday, December 17, 2026 · 1:00 PM – 5:00 PM\nNow Friday, December 18, 2026 · 1:00 PM – 5:00 PM\nChanged by Lea Test through Jessie\.$/.test(mn.blocks[0].text.text),
+  t(mn.channel === 'C0209AEV97Z' && /^🔁 \*Studio M booking changed\*\n\*STUDIO M - GCASH CARDS \/ Jem Lim \/ RT\*\nWas Thursday, December 17, 2026 · 1:00 PM – 5:00 PM\nNow Friday, December 18, 2026 · 1:00 PM – 5:00 PM\nChanged by Lea Test through Jessie\.$/.test(untag(mn.blocks[0].text.text)),
     'Move notice: title, was / now, who', mn.blocks[0].text.text);
   const mn2 = (await run(MV, 'Studio M Notice', [], { 'Resolve Booking': [{ json: Object.assign({}, rb, { new_start: rb.old_start, new_end: rb.old_end }) }], 'When Executed by Another Workflow': [{ json: req() }] }))[0].json;
   t(/\n\*STUDIO M - GCASH CARDS \/ Jem Lim \/ RT\*\nThursday, December 17, 2026 · 1:00 PM – 5:00 PM\nChanged/.test(mn2.blocks[0].text.text), 'Move notice: same time (details changed) -> the time once');
@@ -190,7 +193,7 @@ const JD = new Function(code(SI, 'My Window').match(/function __jd[\s\S]*?\n}\n/
   t(JSON.stringify(conn(CX, 'Log to Sheet')) === JSON.stringify([['Studio M?']]) && JSON.stringify(conn(CX, 'Studio M?')) === JSON.stringify([['Studio M Notice'], ['Notify?']])
     && JSON.stringify(conn(CX, 'Post Studio M')) === JSON.stringify([['Notify?']]), 'Cancel: Log to Sheet -> Studio M? -> notice -> Notify?');
   const cn = (await run(CX, 'Studio M Notice', [], { 'Check Ownership': [{ json: { title: 'GCASH CARDS / Jem Lim / RT', start: '2026-12-17T13:00:00+08:00', end: '2026-12-17T17:00:00+08:00' } }], 'When Executed by Another Workflow': [{ json: { requester_name: 'Lea Test' } }] }))[0].json;
-  t(cn.channel === 'C0209AEV97Z' && cn.blocks[0].text.text === '❌ *Studio M booking cancelled*\n*GCASH CARDS / Jem Lim / RT*\nThursday, December 17, 2026 · 1:00 PM – 5:00 PM\nCancelled by Lea Test through Jessie.',
+  t(cn.channel === 'C0209AEV97Z' && untag(cn.blocks[0].text.text) === '❌ *Studio M booking cancelled*\n*GCASH CARDS / Jem Lim / RT*\nThursday, December 17, 2026 · 1:00 PM – 5:00 PM\nCancelled by Lea Test through Jessie.',
     'Cancel notice', cn.blocks[0].text.text);
   const cn2 = (await run(CX, 'Studio M Notice', [], { 'Check Ownership': [{ json: { title: 'VAN DAY / RT', start: '2026-12-17', end: '2026-12-18' } }], 'When Executed by Another Workflow': [{ json: {} }] }))[0].json;
   t(/Thursday, December 17, 2026 · All day\nCancelled by someone through Jessie\.$/.test(cn2.blocks[0].text.text), 'Cancel notice: all day; no name -> someone');
