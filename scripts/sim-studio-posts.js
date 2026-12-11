@@ -66,7 +66,8 @@ const post = async (e, t) => ((await run(RC, 'Studio M New', [{ json: e }], { 'W
   ok(pn.parameters.url === 'https://slack.com/api/chat.postMessage' && JSON.stringify(pn.credentials) === JSON.stringify(N(RC, 'Send DM').credentials) && pn.onError === 'continueRegularOutput',
     'Post Studio M: chat.postMessage as Jessie (Send DM\'s credential), never fails the run');
   ok(N(RC, 'Studio M New').onError === 'continueRegularOutput', 'Studio M New never fails the run');
-  const same = RC0.nodes.every(n => JSON.stringify(n) === JSON.stringify(RC.nodes.find(x => x.name === n.name)));
+  const _core = n => { if (!n) return null; const c = Object.assign({}, n); delete c.id; delete c.position; return JSON.stringify(c); };   // an import gives nodes new ids and canvas positions
+  const same = RC0.nodes.every(n => _core(n) === _core(RC.nodes.find(x => x.name === n.name)));
   ok(same && RC.nodes.length === RC0.nodes.length + 2, 'every v5 node unchanged; two nodes added');
   ok(Object.keys(RC0.connections).every(k => k === 'Answered?' || k === 'Answered 2?' || k === 'Reread 3' || JSON.stringify(RC0.connections[k]) === JSON.stringify(RC.connections[k])), 'every other connection unchanged');
   const body = JSON.parse(new Function('$json', 'return (' + pn.parameters.jsonBody.replace(/^=\{\{\s*/, '').replace(/\s*\}\}$/, '') + ')')(await post(ev())));
