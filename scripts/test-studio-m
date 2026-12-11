@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# The Studio M round (PENDING 176): every sim, run twice on the newest builds of the round's eight workflows - once as is,
+# once with every calendar event written the Studio M way (scripts/sim-hidden-mode.js: "Booked by" + the note in the
+# description, Jessie's line in private properties). A reader that reads through __jd() gives the same output both ways.
+#   ./scripts/test-studio-m            all sims
+#   ./scripts/test-studio-m sim-x ...  only these
+# Prints one line per sim: same / DIFFERS, and how many events the hidden run converted (0 = the sim never handed a
+# Jessie booking to a node, so it proves nothing about the readers). Exit 1 if any sim differs. Stack-trace lines are left
+# out of the comparison (they name the preload). Known differences that are not the readers (11 Dec): sim-repeat-days is
+# flaky on its own (a Date.now block id); sim-hand-made and sim-client-work compare against, or copy, a fixture event the
+# preload already rewrote (Object.assign keeps its private line with a new description).
+cd "$(dirname "$0")/.." || exit 2
+PRE=./scripts/sim-hidden-mode.js
+TMP=$(mktemp -d)
+if [ $# -gt 0 ]; then SIMS=("$@"); else SIMS=($(ls scripts/sim-*.js | xargs -n1 basename | sed 's/\.js$//' | grep -v -e '^sim-hidden-mode$' -e '^sim-people-adapter$' -e '^sim-studio-m$')); fi
+bad=0; same=0; cover=0
+for s in "${SIMS[@]}"; do
+  f="scripts/${s%.js}.js"
+  NEWEST=1 HIDDEN=0 node -r "$PRE" "$f" 2>&1 | grep -v '^ *at ' > "$TMP/n"
+  NEWEST=1 HIDDEN_REPORT=1 node -r "$PRE" "$f" 2>&1 | grep -v '^ *at ' > "$TMP/h"
+  conv=$(grep -o 'events converted: [0-9]*' "$TMP/h" | tail -1 | grep -o '[0-9]*$')
+  grep -v '^\[hidden-mode\]' "$TMP/h" > "$TMP/h2"
+  res=$(tail -1 "$TMP/n" | cut -c1-60)
+  if cmp -s "$TMP/n" "$TMP/h2"; then same=$((same+1)); [ "${conv:-0}" -gt 0 ] && cover=$((cover+1)); printf '  same     %-34s converted %-4s %s\n' "${s%.js}" "${conv:-0}" "$res"
+  else bad=$((bad+1)); printf '  DIFFERS  %-34s converted %-4s\n' "${s%.js}" "${conv:-0}"; diff "$TMP/n" "$TMP/h2" | head -8 | sed 's/^/           /'; fi
+done
+rm -rf "$TMP"
+echo
+echo "$same same ($cover of them on converted events), $bad differ"
+[ $bad -eq 0 ]

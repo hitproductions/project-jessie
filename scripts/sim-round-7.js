@@ -210,7 +210,7 @@ const blk = (v, id) => v.blocks.find(b => b.block_id === id);
 
   // ---- rows: the session type rides on Change; main v274's chat lists
   const mr = main.nodes.find(n => n.name === 'Mine Reply').parameters.jsCode;
-  const helpers = new Function(mr.slice(mr.indexOf('const _DS'), mr.indexOf('// Mine Reply')) + '; return { evBooking, whenLine, bkValue };');
+  const helpers = new Function(((mr).match(/function __jd[\s\S]*?\n}\n/) || [''])[0] + mr.slice(mr.indexOf('const _DS'), mr.indexOf('// Mine Reply')) + '; return { evBooking, whenLine, bkValue };');
   let H; try { H = helpers(); } catch (e) { H = null; console.log(e); }
   const att = ['KDC Plaza-Top Level-Studio D (5)', 'KDC Plaza-Top Level-Studio F (12)', 'KDC Plaza-Top Level-Likha (Big Room) (12)'].map(d => ({ resource: true, email: 'x@resource.calendar.google.com', displayName: d }));
   const ev = { id: 'e1', summary: 'CELEB / HL', start: { dateTime: '2027-10-16T11:00:00+08:00' }, end: { dateTime: '2027-10-16T14:00:00+08:00' }, attendees: att,

@@ -130,7 +130,7 @@ const V25 = JSON.stringify(si).indexOf('function onlyRoom(') !== -1;   // v25: b
   ok(/\| Rooms: Studio F, Studio D, Likha, Katha \|/.test(' | ' + r2.prep.description + ' | '), '6: the booking keeps its rooms in order - ' + r2.prep.description);
   // Google's order, with and without the Rooms line
   const evRoomSrc = jsOf('Render My Bookings');
-  const evRoom = new Function(evRoomSrc.slice(evRoomSrc.indexOf('function roomName'), evRoomSrc.indexOf('function evBooking')) + '; return evRoom;')();
+  const evRoom = new Function(((evRoomSrc).match(/function __jd[\s\S]*?\n}\n/) || [''])[0] + evRoomSrc.slice(evRoomSrc.indexOf('function roomName'), evRoomSrc.indexOf('function evBooking')) + '; return evRoom;')();
   const att = ['KDC Plaza-Top Level-Studio D (5)', 'KDC Plaza-Top Level-Studio F (12)', 'KDC Plaza-Top Level-Likha (Big Room) (12)', 'KDC Plaza-Top Level-Katha (Small Conference) (6)']
     .map(d => ({ resource: true, email: 'x@resource.calendar.google.com', displayName: d }));
   ok(evRoom({ attendees: att, description: 'Engineer: Howard Luistro | Rooms: Studio F, Studio D, Likha, Katha | ref: U1' }) === 'Studio F, Studio D, Likha, Katha', '6: Rooms line -> studio, booth, holding (Google: D, F, Likha, Katha)');

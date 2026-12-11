@@ -73,8 +73,9 @@ const HOWARD = 'U08V3CKDGJF';
                                  [main, 'Change Reply', 'Change / cancel (typed)'], [si, 'Series Notices', 'Series Notices'], [cx, 'Check Ownership', 'Cancel'], [mv, 'Resolve Booking', 'Move']]) {
     const js = code(wf, nm), line = js.split('\n').find(l => /PENDING 127/.test(l) && /split\(\/\\n\|<br/.test(l));
     let headOk = false, d = null;
-    if (line) { const m = line.match(/=>?\s*(String\((\w+(?:\.\w+)?) \|\| ''\)[^;]*);/);   // Move: const _hd = x => String(x || '')…
-      if (m) { const f = new Function('v', 'return ' + m[1].replace(m[2], 'v'));
+    if (line) { const m = line.match(/=>?\s*(String\((__jd\(\w+\)|\w+(?:\.\w+)?) \|\| ''\)[^;]*);/);   // Move: const _hd = x => String(x || '')…
+      // the Studio M round: a reader goes through __jd(e) - taken from the same node
+      if (m) { const f = new Function('v', (js.match(/function __jd[\s\S]*?\n}\n/) || [''])[0] + 'return ' + m[1].replace(m[2], /^__jd\(/.test(m[2]) ? '__jd({ description: v })' : 'v'));
         d = [f(NEW), f(OLD), f(HEAD.replace(' | team: U1', '') + '<br><br>Notes:<br>team: U9')];
         headOk = d[0] === HEAD && !/U9|URGENT/.test(d[1]) && /^Engineer: Howard Luistro \| Booked by/.test(d[1]) && !/U9/.test(d[2]); } }
     ok(headOk, label + ' (' + nm + '): the first line, without the note block, an older inline note or a <br> note', d);
