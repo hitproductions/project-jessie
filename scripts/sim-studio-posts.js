@@ -2,13 +2,13 @@
 // Jessie posts every Studio M booking in #studio-m (PENDING 176, 11 Dec; the Zapier Calendar Bot is off): Room Check v6's
 // new-booking post, and the crew tagged on Move v55's and Cancel v40's posts.
 // v7: Time is the whole span ("12:00 PM – 4:00 PM", Howard).
-// v8: the title in bold. Move v56: "_Previously: …_" / "Now: …".
+// v8: the title in bold. Move v56: "_Previously: …_" / "Now: …", "Changed by: NAME"; Cancel v41: "Cancelled by: NAME".
 //   node scripts/sim-studio-posts.js [room-check v8] [move-booking v55] [cancel-booking v40] [room-check-before v5]
 // Fixtures are made up (no staff data); the crew's ids are read from the build.
 const fs = require('fs');
 const L = (a, d) => JSON.parse(fs.readFileSync(a || d, 'utf8'));
 const RC = L(process.argv[2], 'workflows/room-check-v8.json'), MV = L(process.argv[3], 'workflows/move-booking-v56.json');
-const CX = L(process.argv[4], 'workflows/cancel-booking-v40.json'), RC0 = L(process.argv[5], 'workflows/imported/room-check-v5-imported.json');
+const CX = L(process.argv[4], 'workflows/cancel-booking-v41.json'), RC0 = L(process.argv[5], 'workflows/imported/room-check-v5-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 500))); } };
 const N = (wf, n) => { const x = wf.nodes.find(y => y.name === n); if (!x) throw new Error('no node ' + n); return x; };
@@ -84,12 +84,12 @@ const post = async (e, t) => ((await run(RC, 'Studio M New', [{ json: e }], { 'W
   }
   const mn = ((await run(MV, 'Studio M Notice', [], { 'Resolve Booking': [{ json: { title: 'STUDIO M - VAN TEST / Juan Test / RT', old_start: '2026-12-13T12:00:00+08:00', old_end: '2026-12-13T16:00:00+08:00', new_start: '2026-12-14T12:00:00+08:00', new_end: '2026-12-14T16:00:00+08:00' } }],
     'When Executed by Another Workflow': [{ json: { requester_name: 'Lea Test' } }] }))[0] || {}).json;
-  ok(mn && mn.blocks[0].text.text === '🔁 *Studio M booking changed*\n' + TAGS + '\n*STUDIO M - VAN TEST / Juan Test / RT*\n_Previously: Sunday, December 13, 2026 · 12:00 PM – 4:00 PM_\nNow: Monday, December 14, 2026 · 12:00 PM – 4:00 PM\nChanged by Lea Test through Jessie.',
+  ok(mn && mn.blocks[0].text.text === '🔁 *Studio M booking changed*\n' + TAGS + '\n*STUDIO M - VAN TEST / Juan Test / RT*\n_Previously: Sunday, December 13, 2026 · 12:00 PM – 4:00 PM_\nNow: Monday, December 14, 2026 · 12:00 PM – 4:00 PM\nChanged by: Lea Test',
     'Move: the changed post, tagged; Previously in italics, then Now (v56)', mn && mn.blocks[0].text.text);
   const cn = ((await run(CX, 'Studio M Notice', [], { 'Check Ownership': [{ json: { title: 'STUDIO M - VAN TEST / Juan Test / RT', start: '2026-12-13', end: '2026-12-14' } }],
     'When Executed by Another Workflow': [{ json: { requester_name: 'Lea Test' } }] }))[0] || {}).json;
-  ok(cn && cn.blocks[0].text.text === '❌ *Studio M booking cancelled*\n' + TAGS + '\n*STUDIO M - VAN TEST / Juan Test / RT*\nSunday, December 13, 2026 · All day\nCancelled by Lea Test through Jessie.',
-    'Cancel: the cancelled post, tagged', cn && cn.blocks[0].text.text);
+  ok(cn && cn.blocks[0].text.text === '❌ *Studio M booking cancelled*\n' + TAGS + '\n*STUDIO M - VAN TEST / Juan Test / RT*\nSunday, December 13, 2026 · All day\nCancelled by: Lea Test',
+    'Cancel: the cancelled post, tagged; "Cancelled by: NAME" (v41)', cn && cn.blocks[0].text.text);
 
   console.log('\n' + pass + ' ok, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
