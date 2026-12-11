@@ -3,11 +3,12 @@
 // form opened with an empty Note - the Change button never carried the note. Slack Interactions v106 / Reminders v14 / main v308:
 // the button carries it (when it fits), the form opens with it, only an edited note travels, a cleared one is taken off (Move v54).
 // Runs Build Change and Read Change through the real code; Move's Resolve Booking on what they send.
-//   node scripts/sim-change-note.js [slack-interactions v106] [move-booking v54] [reminders v14] [project-jessie v308] [move-booking v53]
+// SI v107: the Booked card's own Change button (After Book built its booking without the note - Howard's re-test ~16:18).
+//   node scripts/sim-change-note.js [slack-interactions v107] [move-booking v54] [reminders v14] [project-jessie v308] [move-booking v53]
 // Fixtures are made up (no staff data).
 const fs = require('fs');
 const L = (a, d) => JSON.parse(fs.readFileSync(a || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v106.json'), MV = L(process.argv[3], 'workflows/move-booking-v54.json');
+const SI = L(process.argv[2], 'workflows/slack-interactions-v107.json'), MV = L(process.argv[3], 'workflows/move-booking-v54.json');
 const RM = L(process.argv[4], 'workflows/reminders-v14.json'), MAIN = L(process.argv[5], 'workflows/project-jessie-v308.json');
 const MV0 = L(process.argv[6], 'workflows/move-booking-v53.json');
 const FX = require('./sim-fixture-rooms.js');
@@ -58,6 +59,14 @@ const opt = (v) => ({ text: { type: 'plain_text', text: v }, value: v });
   ok(v.nt === NOTE && v.n && v.n.d === '2026-12-18', 'main: the note on the button, the typed change kept (n)', v);
   ok(MAIN.nodes.filter(n => /const nt = String\(b\.nt \|\| ''\)\.trim\(\); if \(nt\)/.test((n.parameters || {}).jsCode || '')).length === 2, 'main: Change Reply and Mine Reply');
 
+  console.log('After Book - the Booked card\'s Change button (v107)');
+  const LINE0 = 'Engineer: Rico Test | Booked by: Lea Test | ref: U1 | team: U1 | Type: Advertising | Dept: Audio Post';
+  const abCtx = { 'Read Step 2': [{ json: { s: { date: '2026-12-13', t0: '12:00', t1: '16:00', when: 'Sunday, December 13, 2026 · 12:00 PM – 4:00 PM', purpose: 'Van Recording', kind: 'studio' }, room: 'Studio M', viewId: 'V1', channel: 'D1' } }],
+    'After Prepare': [{ json: { F: { Room: 'Studio M' }, book: { start_iso: '2026-12-13T12:00:00+08:00', end_iso: '2026-12-13T16:00:00+08:00', description: LINE0 + '\nSType: Van Recording\n\nNotes:\n' + NOTE } } }] };
+  let ab = null; try { ab = await j1(SI, 'After Book', [{ json: { status: 'CREATED', event_id: 'e9', title: BK.t, html_link: 'https://www.google.com/calendar/event?eid=abc' } }], abCtx); } catch (e) { ab = { err: e.message }; }
+  const abBtn = ab && [].concat(ab.blocks || [], (ab.view || {}).blocks || []).reduce((a, x) => a.concat(x.elements || []), []).find(e => e.action_id === 'bk_change');
+  ok(abBtn && JSON.parse(abBtn.value).nt === NOTE, 'the Booked card\'s Change button carries the note', ab && (ab.err || (abBtn && abBtn.value)));
+  ok(/Contact person: Juan Test/.test(JSON.stringify(ab)), 'the card still shows the note');
   console.log('Build Change - the form opens with the note');
   const open = async (b) => j1(SI, 'Build Change', [], { 'Check Signature': [{ json: { triggerId: 'T1', user: 'U1' } }], 'Read Cache 6': cache,
     'Read Request': [{ json: { payload: { actions: [{ action_id: 'bk_change', value: bkSI(b) }], container: { channel_id: 'D1', message_ts: '1.1' } } } }] });
