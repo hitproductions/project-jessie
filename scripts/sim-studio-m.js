@@ -72,7 +72,7 @@ const JD = new Function(code(SI, 'My Window').match(/function __jd[\s\S]*?\n}\n/
   const CC1 = { final_description: LINE, final_notes: 'Location: Studio Boris, Makati\nCall time: 1 PM', final_summary: 'GCASH CARDS / Jem Lim / RT', final_color: '5',
     final_start: '2026-12-17T13:00:00+08:00', final_end: '2026-12-17T17:00:00+08:00' };
   let r = await mk(T1, CC1);
-  t(r.b.body.description === 'Booked by: Lea Test\n\nLocation: Studio Boris, Makati\nCall time: 1 PM', 'the description: Booked by + the note only', r.b.body.description);
+  t(r.b.body.description === 'Booked by: Lea Test<br><br>Location: Studio Boris, Makati<br>Call time: 1 PM', 'the description: Booked by + the note only, <br> line breaks (v140: the channel bot runs plain ones together)', r.b.body.description);
   t(JSON.stringify(r.b.body.extendedProperties) === JSON.stringify({ private: { jline: LINE, jstype: 'Van Recording' } }), 'the private properties: the line and the session type');
   t(JD(r.b.body) === r.legacy, 'read back through __jd = what Create Event would have written', [JD(r.b.body), r.legacy]);
   t(r.b.body.summary === CC1.final_summary && r.b.body.colorId === '5' && r.b.body.start.dateTime === CC1.final_start && r.b.body.end.dateTime === CC1.final_end
@@ -120,13 +120,15 @@ const JD = new Function(code(SI, 'My Window').match(/function __jd[\s\S]*?\n}\n/
   t(v.cc && v.cc.verdict === 'REJECTED' && /^(NEED_ENGINEER|TITLE_INITIALS)$/.test(v.cc.reason), 'v138: a van with no engineer is refused (the problem)', v.cc && v.cc.reason);
   v = await van(BS, false, false);
   t(v.cc && v.cc.verdict === 'CLEAR' && !/Engineer:/.test(v.cc.final_description) && /Booked by: Lea Test/.test(v.cc.final_description), 'v139: a van with no engineer -> prepared, no Engineer on the line', v.cc && (v.cc.reason || v.cc.final_description));
-  t(v.cc && v.cc.final_summary === 'GCASH CARDS / Jem Lim', 'v139: its title "PROJECT / Client" (no initials)', v.cc && v.cc.final_summary);
+  t(v.cc && v.cc.final_summary === 'STUDIO M - GCASH CARDS / Jem Lim', 'v139/v140: its title "STUDIO M - PROJECT / Client" (no initials)', v.cc && v.cc.final_summary);
   v = await van(BS, false, true);
-  t(v.cc && v.cc.verdict === 'CLEAR' && /Engineer: Rico Test/.test(v.cc.final_description) && / \/ RT$/.test(v.cc.final_summary), 'v139: with an engineer -> as before', v.cc && v.cc.final_summary);
+  t(v.cc && v.cc.verdict === 'CLEAR' && /Engineer: Rico Test/.test(v.cc.final_description) && v.cc.final_summary === 'STUDIO M - GCASH CARDS / Jem Lim / RT', 'v140: with an engineer -> "STUDIO M - GCASH CARDS / Jem Lim / RT"', v.cc && v.cc.final_summary);
   v = await van(BS, true, false);
   t(v.tp && (v.tp.all_day === true || v.tp.all_day === 'true') && v.cc && v.cc.verdict === 'CLEAR', 'v139: a van all day, no engineer -> prepared as all day', v.cc && (v.cc.reason || v.cc.human));
   v = await van(BS, true, true);
   t(v.cc && v.cc.verdict === 'CLEAR', 'v139: a van all day with an engineer -> prepared');
+  t(/'STUDIO M - ' \+ finalSummary\.trim\(\)/.test(code(BS, 'Check Conflicts')) && /!\/\^\\s\*studio\\s\*m\\b\/i\.test\(finalSummary\)/.test(code(BS, 'Check Conflicts')),
+    'Book Session: STUDIO M - added only to Studio M bookings, once');
   // a meeting still needs nothing new; a studio session with no engineer is still asked
   t(/!\/\^van recording\$\/i\.test\(_st\)/.test(code(BS, 'Check Conflicts')) && code(BS, 'Check Conflicts').split('NEED_ENGINEER').length === code(BS0, 'Check Conflicts').split('NEED_ENGINEER').length,
     'only Van Recording is let off the engineer question');
@@ -141,14 +143,19 @@ const JD = new Function(code(SI, 'My Window').match(/function __jd[\s\S]*?\n}\n/
   const resolve = async (e, o) => (await run(MV, 'Resolve Booking', [{ json: { items: [e] } }], { 'When Executed by Another Workflow': [{ json: req(o) }], 'Find By Title': [{ json: { items: [] } }] }))[0].json;
   let rb = await resolve(ev0({ description: 'Booked by: Lea Test\n\nCall time: 1 PM', extendedProperties: { private: { jline: LINE, jstype: 'Van Recording' } } }));
   t(rb.verdict === 'CLEAR', 'a hidden Studio M booking resolves (ref: read from the private line)', rb.reason || rb.human);
-  t(rb.title === 'GCASH CARDS / Jem Lim / RT' && Array.isArray(rb.team) && 'color_id' in rb && rb.in_place === false && rb.original_id === 'e1', 'Resolve Booking keeps every field it returned before (title, team, colour)', Object.keys(rb));
+  t(rb.title === 'STUDIO M - GCASH CARDS / Jem Lim / RT' && Array.isArray(rb.team) && 'color_id' in rb && rb.in_place === false && rb.original_id === 'e1', 'Resolve Booking keeps every field it returned before (title, team, colour)', Object.keys(rb));
   t(rb.description === LINE + '\nSType: Van Recording\n\nNotes:\nCall time: 1 PM', 'its description for the notices = the usual one', rb.description);
-  t(rb.gdesc === 'Booked by: Lea Test\n\nCall time: 1 PM' && JSON.stringify(rb.gprops) === JSON.stringify({ private: { jline: LINE, jstype: 'Van Recording' } }) && rb.studio_m === true,
+  t(rb.gdesc === 'Booked by: Lea Test<br><br>Call time: 1 PM' && JSON.stringify(rb.gprops) === JSON.stringify({ private: { jline: LINE, jstype: 'Van Recording' } }) && rb.studio_m === true,
     'the replacement: Booked by + note, the rest private', [rb.gdesc, rb.gprops]);
+  let rbT = await resolve(ev0({ summary: 'Studio M - GCASH CARDS / Jem Lim / RT', description: LEG }), { title: 'Studio M - GCASH CARDS / Jem Lim / RT', new_summary: 'Studio M - GCASH CARDS / Jem Lim / RT' });
+  t(rbT.title === 'Studio M - GCASH CARDS / Jem Lim / RT', 'Move: a title already starting Studio M -> not prefixed again', rbT.title);
+  rbT = await resolve(ev0({ description: LEG }), { new_summary: 'NEW PROJ / Jem Lim / RT' });
+  t(rbT.title === 'STUDIO M - NEW PROJ / Jem Lim / RT', 'Move: a new title on Change -> prefixed once', rbT.title);
   const rbOld = await resolve(ev0({ description: LEG }));
-  t(rbOld.gdesc === 'Booked by: Lea Test\n\nCall time: 1 PM\nContact: Miguel' && rbOld.gprops && rbOld.gprops.private.jline === LINE, 'an older Studio M booking (all in the description) -> written the new way on a change', rbOld.gdesc);
+  t(rbOld.gdesc === 'Booked by: Lea Test<br><br>Call time: 1 PM<br>Contact: Miguel' && rbOld.gprops && rbOld.gprops.private.jline === LINE, 'an older Studio M booking (all in the description) -> written the new way on a change', rbOld.gdesc);
   const ev4 = ev0({ attendees: [{ email: S4, resource: true, responseStatus: 'accepted' }], location: 'Studio 4', description: LEG });
   let rb4 = await resolve(ev4);
+  t(rb4.title === 'GCASH CARDS / Jem Lim / RT', 'Move: Studio 4 -> its title untouched', rb4.title);
   t(rb4.gdesc === rb4.description && rb4.gprops === null && rb4.studio_m === false, 'Studio 4 -> the description as before, no private properties', [rb4.gdesc, rb4.gprops]);
   rb4 = await resolve(Object.assign({}, ev4, { description: 'Booked by: Lea Test\n\nCall time: 1 PM', extendedProperties: { private: { jline: LINE, jstype: 'Van Recording' } } }));
   t(rb4.gdesc === LINE + '\nSType: Van Recording\n\nNotes:\nCall time: 1 PM' && JSON.stringify(rb4.gprops) === JSON.stringify({ private: { jline: '', jstype: '' } }),
@@ -163,10 +170,10 @@ const JD = new Function(code(SI, 'My Window').match(/function __jd[\s\S]*?\n}\n/
   t(JSON.stringify(conn(MV, 'Log to Sheet')) === JSON.stringify([['Studio M?']]) && JSON.stringify(conn(MV, 'Studio M?')) === JSON.stringify([['Studio M Notice'], ['Read Consent Rows']])
     && JSON.stringify(conn(MV, 'Post Studio M')) === JSON.stringify([['Read Consent Rows']]), 'Move: Log to Sheet -> Studio M? -> notice -> Read Consent Rows');
   const mn = (await run(MV, 'Studio M Notice', [], { 'Resolve Booking': [{ json: rb }], 'When Executed by Another Workflow': [{ json: req() }] }))[0].json;
-  t(mn.channel === 'C0209AEV97Z' && /^🔁 \*Studio M booking changed\*\n\*GCASH CARDS \/ Jem Lim \/ RT\*\nWas Thursday, December 17, 2026 · 1:00 PM – 5:00 PM\nNow Friday, December 18, 2026 · 1:00 PM – 5:00 PM\nChanged by Lea Test through Jessie\.$/.test(mn.blocks[0].text.text),
+  t(mn.channel === 'C0209AEV97Z' && /^🔁 \*Studio M booking changed\*\n\*STUDIO M - GCASH CARDS \/ Jem Lim \/ RT\*\nWas Thursday, December 17, 2026 · 1:00 PM – 5:00 PM\nNow Friday, December 18, 2026 · 1:00 PM – 5:00 PM\nChanged by Lea Test through Jessie\.$/.test(mn.blocks[0].text.text),
     'Move notice: title, was / now, who', mn.blocks[0].text.text);
   const mn2 = (await run(MV, 'Studio M Notice', [], { 'Resolve Booking': [{ json: Object.assign({}, rb, { new_start: rb.old_start, new_end: rb.old_end }) }], 'When Executed by Another Workflow': [{ json: req() }] }))[0].json;
-  t(/\n\*GCASH CARDS \/ Jem Lim \/ RT\*\nThursday, December 17, 2026 · 1:00 PM – 5:00 PM\nChanged/.test(mn2.blocks[0].text.text), 'Move notice: same time (details changed) -> the time once');
+  t(/\n\*STUDIO M - GCASH CARDS \/ Jem Lim \/ RT\*\nThursday, December 17, 2026 · 1:00 PM – 5:00 PM\nChanged/.test(mn2.blocks[0].text.text), 'Move notice: same time (details changed) -> the time once');
   const g = N(MV, 'Studio M?').parameters.conditions.conditions[0].leftValue;
   t(/Resolve Booking.*studio_m === true/.test(g) && N(MV, 'Post Studio M').onError === 'continueRegularOutput', 'Move: posts only for Studio M; a refused post never stops the change');
 
