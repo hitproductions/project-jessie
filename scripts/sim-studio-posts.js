@@ -2,11 +2,12 @@
 // Jessie posts every Studio M booking in #studio-m (PENDING 176, 11 Dec; the Zapier Calendar Bot is off): Room Check v6's
 // new-booking post, and the crew tagged on Move v55's and Cancel v40's posts.
 // v7: Time is the whole span ("12:00 PM – 4:00 PM", Howard).
-//   node scripts/sim-studio-posts.js [room-check v7] [move-booking v55] [cancel-booking v40] [room-check-before v5]
+// v8: the title in bold.
+//   node scripts/sim-studio-posts.js [room-check v8] [move-booking v55] [cancel-booking v40] [room-check-before v5]
 // Fixtures are made up (no staff data); the crew's ids are read from the build.
 const fs = require('fs');
 const L = (a, d) => JSON.parse(fs.readFileSync(a || d, 'utf8'));
-const RC = L(process.argv[2], 'workflows/room-check-v7.json'), MV = L(process.argv[3], 'workflows/move-booking-v55.json');
+const RC = L(process.argv[2], 'workflows/room-check-v8.json'), MV = L(process.argv[3], 'workflows/move-booking-v55.json');
 const CX = L(process.argv[4], 'workflows/cancel-booking-v40.json'), RC0 = L(process.argv[5], 'workflows/imported/room-check-v5-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 500))); } };
@@ -38,9 +39,11 @@ const post = async (e, t) => ((await run(RC, 'Studio M New', [{ json: e }], { 'W
   console.log('Room Check v6 - the new-booking post');
   let p = await post(ev());
   ok(p && p.channel === 'C0209AEV97Z', 'posts to #studio-m', p);
-  const want = '*New Studio M Booking* 🚙💨\n' + TAGS + '\n\nSTUDIO M - VAN TEST / Juan Test / RT\nDate: Dec 13, 2026\nTime: 12:00 PM – 4:00 PM\n\nBooked by: Lea Test\n\n' + NOTE + '\n\n_Please monitor this thread for future updates_ ✨';
+  const want = '*New Studio M Booking* 🚙💨\n' + TAGS + '\n\n*STUDIO M - VAN TEST / Juan Test / RT*\nDate: Dec 13, 2026\nTime: 12:00 PM – 4:00 PM\n\nBooked by: Lea Test\n\n' + NOTE + '\n\n_Please monitor this thread for future updates_ ✨';
   ok(p && p.blocks[0].text.text === want, 'the post in the Calendar Bot\'s layout (Howard): title, Date, Time, Booked by, the note with its lines', p && p.blocks[0].text.text);
-  ok(p && p.text === 'New Studio M Booking: STUDIO M - VAN TEST / Juan Test / RT', 'the notification text');
+  ok(p && p.text === 'New Studio M Booking: STUDIO M - VAN TEST / Juan Test / RT', 'the notification text (no asterisks)');
+  p = await post(ev({ summary: 'STUDIO M - *URGENT* / Juan Test / RT' }));
+  ok(p && /\n\n\*STUDIO M - URGENT \/ Juan Test \/ RT\*\nDate:/.test(p.blocks[0].text.text), 'an asterisk typed in the title -> left out of the bold title', p && p.blocks[0].text.text);
   p = await post(ev({ start: { dateTime: '2026-12-05T09:30:00+08:00' }, end: { dateTime: '2026-12-05T11:00:00+08:00' } }));
   ok(p && /\nDate: Dec 05, 2026\nTime: 9:30 AM – 11:00 AM\n/.test(p.blocks[0].text.text), 'a morning booking: the whole span (v7, Howard), the day padded like the bot (Dec 05)', p && p.blocks[0].text.text);
   p = await post(ev({ start: { date: '2026-12-13' }, end: { date: '2026-12-14' } }), { all_day: 'true' });
