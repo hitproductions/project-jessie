@@ -86,6 +86,17 @@ const post = async (e, t) => ((await run(RC, 'Studio M New', [{ json: e }], { 'W
     'When Executed by Another Workflow': [{ json: { requester_name: 'Lea Test' } }] }))[0] || {}).json;
   ok(mn && mn.blocks[0].text.text === '🔁 *Studio M booking changed*\n' + TAGS + '\n*STUDIO M - VAN TEST / Juan Test / RT*\n_Previously: Sunday, December 13, 2026 · 12:00 PM – 4:00 PM_\nNow: Monday, December 14, 2026 · 12:00 PM – 4:00 PM\nChanged by: Lea Test',
     'Move: the changed post, tagged; Previously in italics, then Now (v56)', mn && mn.blocks[0].text.text);
+  const R1 = { title: 'STUDIO M - VAN TEST / Juan Test / RT', old_start: '2026-12-13T12:00:00+08:00', old_end: '2026-12-13T16:00:00+08:00', new_start: '2026-12-13T18:00:00+08:00', new_end: '2026-12-13T22:00:00+08:00' };
+  const mv = async R => ((await run(MV, 'Studio M Notice', [], { 'Resolve Booking': [{ json: Object.assign({}, R1, R) }], 'When Executed by Another Workflow': [{ json: { requester_name: 'Lea Test' } }] }))[0] || {}).json.blocks[0].text.text;
+  let m2 = await mv({ studio_m: true, gdesc: 'Booked by: Lea Test<br><br>' + NOTE.replace(/\n/g, '<br>') });
+  ok(m2 === '🔁 *Studio M booking changed*\n' + TAGS + '\n*STUDIO M - VAN TEST / Juan Test / RT*\n_Previously: Sunday, December 13, 2026 · 12:00 PM – 4:00 PM_\nNow: Sunday, December 13, 2026 · 6:00 PM – 10:00 PM\nChanged by: Lea Test\n\nBooked by: Lea Test\n\n' + NOTE,
+    'Move v56: the description again under the change - Booked by and the note as it is now, its lines kept', m2);
+  m2 = await mv({ studio_m: true, gdesc: 'Booked by: Lea Test' });
+  ok(/Changed by: Lea Test\n\nBooked by: Lea Test$/.test(m2), 'no note -> Booked by only', m2);
+  m2 = await mv({ studio_m: true, description: LINE + '\nSType: Van Recording\n\nNotes:\n' + NOTE });
+  ok(/Changed by: Lea Test\n\nBooked by: Lea Test\n\nLocation: Test place\nCall time: 10 AM\n\nContact person: Juan Test$/.test(m2), 'no Studio M description (moved out of the van) -> read from the full description', m2);
+  m2 = await mv({});
+  ok(/Changed by: Lea Test$/.test(m2), 'nothing to read -> the post as before', m2);
   const cn = ((await run(CX, 'Studio M Notice', [], { 'Check Ownership': [{ json: { title: 'STUDIO M - VAN TEST / Juan Test / RT', start: '2026-12-13', end: '2026-12-14' } }],
     'When Executed by Another Workflow': [{ json: { requester_name: 'Lea Test' } }] }))[0] || {}).json;
   ok(cn && cn.blocks[0].text.text === '❌ *Studio M booking cancelled*\n' + TAGS + '\n*STUDIO M - VAN TEST / Juan Test / RT*\nSunday, December 13, 2026 · All day\nCancelled by: Lea Test',
