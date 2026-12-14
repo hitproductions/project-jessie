@@ -6,7 +6,7 @@
 // Every name, email and Slack id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v109.json'), MV = L(process.argv[3], 'workflows/move-booking-v59.json');
+const SI = L(process.argv[2], 'workflows/slack-interactions-v110.json'), MV = L(process.argv[3], 'workflows/move-booking-v60.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 700))); } };
 const node = (w, n) => w.nodes.find(x => x.name === n);
@@ -144,7 +144,7 @@ const BK = { id: 'evm1', d: '2026-12-16', s: '10:00', e: '11:00', r: 'Likha', t:
 
   console.log('Slack Interactions: the cards');
   const am = node(SI, 'After Move').parameters.jsCode;
-  ok(/g: Array\.isArray\(r\.guest_emails\) \? r\.guest_emails\.join\(','\) : b\.g \}/.test(am) && /const card = bkCard\(nb, '✅ \*Changed\.\*'\) \+ _gN \+/.test(am) && /readCache\(\$\('Read Cache 7'\)/.test(am.slice(am.indexOf('const _gN'), am.indexOf('const _gN') + 400)),
+  ok(/g: Array\.isArray\(r\.guest_emails\) \? r\.guest_emails\.join\(','\) : b\.g[ ,}]/.test(am) && /const card = bkCard\(nb, '✅ \*Changed\.\*'\) \+ _gN \+/.test(am) && /readCache\(\$\('Read Cache 7'\)/.test(am.slice(am.indexOf('const _gN'), am.indexOf('const _gN') + 400)),
      'the Changed card: "Guests: …" (names from Bookers), its Change button knows the new list');
   const ab = await j1(SI, 'After Book', [{ json: { status: 'CREATED', event_id: 'evm1', title: 'LIKHA - Weekly sync' } }], { 'Read Step 2': [{ json: { s: { kind: 'meeting', purpose: 'Meeting', date: '2026-12-16', t0: '10:00', t1: '11:00', when: 'x · y' }, guests: 'ana@example.com,client@outside.example', guestNames: 'Ana Guest, client@outside.example', room: 'Likha', viewId: 'V1', channel: 'D1' } }],
     'After Prepare': [{ json: { F: { Room: 'Likha' }, book: { description: '', start_iso: '2026-12-16T10:00:00+08:00', end_iso: '2026-12-16T11:00:00+08:00' } } }] });
@@ -155,27 +155,27 @@ const BK = { id: 'evm1', d: '2026-12-16', s: '10:00', e: '11:00', r: 'Likha', t:
   const LINK = 'https://meet.google.com/abc-defg-hij', L2 = 'https://meet.google.com/xyz-uvwx-rst', GL = 'https://www.google.com/calendar/event?eid=ZXZtMQ';
   const abM = await j1(SI, 'After Book', [{ json: { status: 'CREATED', event_id: 'evm1', title: 'LIKHA - Weekly sync', hangout_link: LINK, html_link: GL } }], { 'Read Step 2': [{ json: { s: { kind: 'meeting', purpose: 'Meeting', date: '2026-12-16', t0: '10:00', t1: '11:00', when: 'x · y' }, guests: 'ana@example.com', guestNames: 'Ana Guest', room: 'Likha', viewId: 'V1', channel: 'D1' } }],
     'After Prepare': [{ json: { F: { Room: 'Likha' }, book: { description: 'Booked by: Booker Person | ref: UBOOK01\nAgenda: things', meet: '1', start_iso: '2026-12-16T10:00:00+08:00', end_iso: '2026-12-16T11:00:00+08:00' } } }] });
-  ok(abM.text.endsWith('\n\n📞 <' + LINK + '|Go to Google Meet>') && !/Join>|\*Google Meet:\*/.test(abM.text), 'the Booked card: "📞 Go to Google Meet" (the link Google made) at the end, after the note', abM.text);
-  ok(abM.blocks[0].text.text.endsWith('📞 <' + LINK + '|Go to Google Meet>\n🗓️ View booking in <' + GL + '|GCal>'), 'the GCal line right under it', abM.blocks[0].text.text);
+  ok(abM.text.endsWith('\n\n📞 Go to <' + LINK + '|Google Meet>') && !/Join>|\*Google Meet:\*/.test(abM.text), 'the card\'s text (the guests\' invite): "📞 Go to Google Meet" at the end - only "Google Meet" the link', abM.text);
+  ok(abM.blocks[0].text.text.endsWith('\n\n🗓️ View booking in <' + GL + '|GCal>\n📞 Go to <' + LINK + '|Google Meet>') && (abM.blocks[0].text.text.match(/📞/g) || []).length === 1, 'the Booked card: the Meet line UNDER the GCal line', abM.blocks[0].text.text);
   const nbM = (await run(SI, 'Booked Notices', [{ json: {} }], { 'Read Step 2': [{ json: { s: { requester: 'UBOOK01', kind: 'meeting', purpose: 'Meeting' }, guestIds: 'UANA01', guests: 'ana@example.com' } }], 'Read Cache 3': cache, 'After Book': [{ json: abM }] })).map(x => x.json);
   const nAna = nbM.find(x => /would notify Ana|^👋/.test(x.text) && JSON.stringify(x.blocks).includes('UANA01')) || nbM[0];
-  ok(nAna && nAna.blocks[0].text.text.includes('📞 <' + LINK + '|Go to Google Meet>') && !nAna.blocks[0].text.text.includes('GCal>'), 'the guest\'s invite has the Meet link (not the GCal link)', nAna && nAna.blocks[0].text.text);
+  ok(nAna && nAna.blocks[0].text.text.includes('📞 Go to <' + LINK + '|Google Meet>') && !nAna.blocks[0].text.text.includes('GCal>'), 'the guest\'s invite has the Meet link (not the GCal link)', nAna && nAna.blocks[0].text.text);
   const abN = await j1(SI, 'After Book', [{ json: { status: 'CREATED', event_id: 'evm1', title: 'LIKHA - Weekly sync', html_link: GL } }], { 'Read Step 2': [{ json: { s: { kind: 'meeting', purpose: 'Meeting', date: '2026-12-16', t0: '10:00', t1: '11:00' }, room: 'Likha', viewId: 'V1', channel: 'D1' } }],
     'After Prepare': [{ json: { F: { Room: 'Likha' }, book: { description: '', start_iso: '2026-12-16T10:00:00+08:00', end_iso: '2026-12-16T11:00:00+08:00' } } }] });
   ok(!/📞/.test(abN.blocks[0].text.text) && /\n\n🗓️ View booking in/.test(abN.blocks[0].text.text), 'no Meet: no line, the GCal line as before');
   const conv = new Function('$', node(SI, 'Render My Bookings').parameters.jsCode.replace(/\n(const|let) [A-Za-z_]+ = \$\([\s\S]*$/, '') + '\nreturn { bkCard };')(() => wrap([]));
-  ok(conv.bkCard(Object.assign({}, BK, { ml: LINK }), 'x').endsWith('\n📞 <' + LINK + '|Go to Google Meet>'), 'My bookings: "📞 Go to Google Meet"');
+  ok(conv.bkCard(Object.assign({}, BK, { ml: LINK }), 'x').endsWith('\n📞 Go to <' + LINK + '|Google Meet>'), 'My bookings: "📞 Go to Google Meet"');
   const amS = node(SI, 'After Move').parameters.jsCode;
-  ok(amS.includes("'\\n\\n📞 <' + r.hangout_link + '|Go to Google Meet>' + _links.replace(/^\\n\\n/, '\\n')"), 'the Changed card: "📞 Go to Google Meet", the GCal line right under it');
+  ok(amS.includes("(_links ? _links + '\\n' : '\\n\\n') + '📞 Go to <' + r.hangout_link + '|Google Meet>'"), 'the Changed card: the Meet line UNDER the GCal line');
   const brM = brec(rv(ND({ Guests: 'ana@example.com,cat@example.com' })), { id: 'evm1', hangoutLink: LINK });
-  ok(brM.filter(x => /^U(ANA|CAT)01$/.test(x.to)).every(x => x.blocks[0].text.text.includes('\n\n📞 <' + LINK + '|Go to Google Meet>')) && !JSON.stringify(brM).includes('|Join>'), 'Move\'s guest messages: "📞 Go to Google Meet"');
+  ok(brM.filter(x => /^U(ANA|CAT)01$/.test(x.to)).every(x => x.blocks[0].text.text.includes('\n\n📞 Go to <' + LINK + '|Google Meet>')) && !JSON.stringify(brM).includes('|Join>'), 'Move\'s guest messages: "📞 Go to Google Meet"');
   const sbs = (links, dates) => j1(SI, 'After Book Series', [{ json: { status: 'BOOKED_SERIES', booked: dates, skipped: [], failed: [] } }],
     { 'Read Series Confirm': [{ json: { key: 'k', meta: { channel: 'D1', time: '10:00-11:00' }, user: 'UBOOK01', viewId: 'V3' } }], 'To Book Series': [{ json: { go: true, title: 'LIKHA - Weekly sync', rooms: 'Likha', description: '' } }],
       'Book Series': [{ json: { event_ids: dates.map((d, i) => 'e' + i), meet_links: links } }], 'Read Cache 8': cache });
   let X = await sbs([LINK, L2], ['2026-12-16', '2026-12-23']);
   ok(X.text.includes('📞 Go to Google Meet: <' + LINK + '|Wed, Dec 16> · <' + L2 + '|Wed, Dec 23>'), 'a series: each date\'s own link', X.text);
   X = await sbs([LINK, LINK], ['2026-12-16', '2026-12-23']);
-  ok(X.text.includes('\n\n📞 <' + LINK + '|Go to Google Meet>'), 'a series with one link: one line');
+  ok(X.text.includes('\n\n📞 Go to <' + LINK + '|Google Meet>'), 'a series with one link: one line');
   X = await sbs(Array.from({ length: 14 }, (_, i) => 'https://meet.google.com/aaa-bbbb-c' + String.fromCharCode(97 + i)), Array.from({ length: 14 }, (_, i) => new Date(Date.UTC(2027, 0, 4 + i)).toISOString().slice(0, 10)));
   ok(/ · \+2 more in My bookings/.test(X.text) && (X.text.match(/meet\.google\.com/g) || []).length === 12, 'a long series: 12 dates, then "+2 more in My bookings"');
   X = await sbs(['', ''], ['2026-12-16', '2026-12-23']);
