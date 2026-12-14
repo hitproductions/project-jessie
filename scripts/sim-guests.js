@@ -50,7 +50,7 @@ const MEET = (extra) => Object.assign({ room: { room_radio: tv('Likha') }, title
   ok(g && /invite/.test(g.hint.text) && /message from Jessie/.test(g.hint.text), 'its hint: the Google invite and a message from Jessie', g && g.hint);
   ok(ge && ge.optional && ge.label.text === 'Other guests (emails)' && ge.element.type === 'plain_text_input' && ge.element.action_id === 'guest_emails_in' && /outside Hit/.test(ge.hint.text) && /commas/.test(ge.hint.text) && /invite/.test(ge.hint.text),
      '"Other guests (emails)" - optional, typed; hint: outside Hit, the invite, commas', ge && ge.hint);
-  ok(ids(v).indexOf('guests') > ids(v).indexOf('title') && ids(v).indexOf('guest_emails') === ids(v).indexOf('guests') + 1 && ids(v).indexOf('notes') === ids(v).indexOf('guest_emails') + 1,
+  ok(ids(v).indexOf('guests') > ids(v).indexOf('title') && ids(v).indexOf('guest_emails') === ids(v).indexOf('guests') + 1 && ids(v).indexOf('notes') === ids(v).indexOf('guest_emails') + 1 + (ids(v).indexOf('meet') === -1 ? 0 : 1),   /* v108: Create Google Meet in between */
      'after the title / department, before the note', ids(v));
   v = await step2(S('Event', 'meeting'));
   ok(blk(v, 'guests') && blk(v, 'guest_emails'), 'Event: the same two fields');
@@ -150,13 +150,13 @@ const MEET = (extra) => Object.assign({ room: { room_radio: tv('Likha') }, title
       { email: 'client@acme.example', responseStatus: 'needsAction', optional: true }, { email: 'kdc@example.com', self: true, organizer: true, responseStatus: 'accepted' }] };
   const rv = (o, e) => new Function('$', '$input', node(MV, 'Resolve Booking').parameters.jsCode)(n => wrap(n === 'When Executed by Another Workflow' ? [{ json: Object.assign({}, REQ, o) }] : []), wrap([{ json: { items: [e || MEV] } }]))[0].json;
   let m = rv({});
-  ok(m.verdict === 'CLEAR' && JSON.stringify(m.attendees) === JSON.stringify([{ email: LIKHA }, { email: 'ana@example.com' }, { email: 'client@acme.example', optional: true }]),
+  ok(m.verdict === 'CLEAR' && JSON.stringify(m.attendees.map(a => { const x = Object.assign({}, a); if (x.responseStatus === 'needsAction') delete x.responseStatus; return x; })) === JSON.stringify([{ email: LIKHA }, { email: 'ana@example.com' }, { email: 'client@acme.example', optional: true }]),   /* Move v58: a new time sets each guest's answer back to needsAction */
      'a new time: the room and every guest on the replacement (the calendar itself left out)', m.attendees);
   m = rv({ new_rooms: 'Katha' });
   ok(m.verdict === 'CLEAR' && JSON.stringify(m.attendees.map(a => a.email)) === JSON.stringify([KATHA, 'ana@example.com', 'client@acme.example']), 'a new room: the room swapped, the guests kept', m.attendees);
   m = rv({}, Object.assign({}, MEV, { attendees: [MEV.attendees[0]] }));
   ok(JSON.stringify(m.attendees) === JSON.stringify([{ email: LIKHA }]), 'no guests: the rooms only, as before');
-  ok(/\/events(?:\{\{[^}]*\}\})?\?sendUpdates=all$/.test(node(MV, 'Create Replacement').parameters.url) && /original_id\) \}\}\?sendUpdates=all$/.test(node(MV, 'Delete Original').parameters.url),
+  ok(/\/events(?:\{\{[^}]*\}\})?\?sendUpdates=all(?:&conferenceDataVersion=1)?$/.test(node(MV, 'Create Replacement').parameters.url) && /original_id\) \}\}\?sendUpdates=all$/.test(node(MV, 'Delete Original').parameters.url),
      'Create Replacement / Delete Original send updates (Google tells the guests)');
 
   console.log('Cancel v36 / Room Check v5: the guests are told');

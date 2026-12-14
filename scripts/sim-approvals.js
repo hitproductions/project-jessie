@@ -239,7 +239,7 @@ const uniq = bl => bl.every(b => { const a = (b.elements || []).map(e => e.actio
   ok((await sig('block_actions', 'cr_keep')) === 16 && (await sig('block_actions', 'cr_giveup')) === 16 && (await sig('block_actions', 'cr_allow')) === 16 && (await sig('block_actions', 'cr_withdraw')) === 16
      && (await sig('block_actions', 'cr_attest')) === 16 && (await sig('block_actions', 'cr_cleared')) === 17 && (await sig('view_submission', '', 'cr_cleared')) === 18
      && (await sig('block_actions', 'cr_move')) === 10 && (await sig('block_actions', 'cr_pick')) === 4, 'routes: buttons 16, cleared 17 / 18, Move my booking -> Change, Pick another room -> Book a room');
-  ok(nx(SI, 'Route')[16] === 'Ack Request' && nx(SI, 'Route')[17] === 'Ack Cleared' && nx(SI, 'Route')[18] === 'Read Cleared' && node(SI, 'Route').parameters.numberOutputs === 19, 'Route has 19 outputs');
+  ok(nx(SI, 'Route')[16] === 'Ack Request' && nx(SI, 'Route')[17] === 'Ack Cleared' && nx(SI, 'Route')[18] === 'Read Cleared' && node(SI, 'Route').parameters.numberOutputs >= 19, 'Route has 19 outputs (20 since v108: RSVP)');
   const act = async (user, action_id, w, row) => (await run(SI, 'Request Act', [{ json: row || baseRow() }], { 'Check Signature': [{ json: { user } }],
     'Read Request': [{ json: { payload: { actions: [{ action_id, value: JSON.stringify({ id: '20271021-U7', w }) }] } } }] }))[0].json;
   let x = await act('U2', 'cr_keep', 'a1');
