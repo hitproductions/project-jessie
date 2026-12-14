@@ -8,8 +8,8 @@
 // Every name, email, Slack id and event id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v111.json'), BS = L(process.argv[3], 'workflows/book-session-v142.json');
-const BSER = L(process.argv[4], 'workflows/book-series-v14.json'), MV = L(process.argv[5], 'workflows/move-booking-v61.json');
+const SI = L(process.argv[2], 'workflows/slack-interactions-v112.json'), BS = L(process.argv[3], 'workflows/book-session-v142.json');
+const BSER = L(process.argv[4], 'workflows/book-series-v14.json'), MV = L(process.argv[5], 'workflows/move-booking-v62.json');
 const CX = L(process.argv[6], 'workflows/cancel-booking-v43.json'), BS0 = L(process.argv[7], 'workflows/imported/book-session-v140-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 700))); } };
@@ -39,6 +39,7 @@ const read2 = async (vv, s) => j1(SI, 'Read Step 2', [], { 'Check Signature': [{
 const MEETF = extra => Object.assign({ room: { room_radio: tv('Likha') }, title: { title_in: { value: 'weekly sync' } }, department: { department_pick: tv('Marketing') } }, extra || {});
 const TICK = { meet: { meet_pick: { selected_options: [{ value: 'meet' }] } } };
 const LINK = 'https://meet.google.com/abc-defg-hij', LIKHA = 'c_1886t6cjgrq0ihgpime01uibcqsg6@resource.calendar.google.com';
+const EID = (id, em) => 'https://www.google.com/calendar/event?eid=' + Buffer.from(id + ' ' + em).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').replace(/\}\}$/, ''))(n => wrap(outs[n] || [{ json: {} }]));
 
 (async () => {
@@ -131,6 +132,16 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
     && x.blocks[3].elements.map(e => e.action_id).join() === 'my_bookings,open_book'; }
   ok(JSON.stringify(JSON.parse(rs(ana).elements[0].value)) === JSON.stringify({ i: ['evm1'], e: 'ana@example.com', u: 'UANA01' }), 'the buttons carry the event, the guest\'s email on it, the guest', rs(ana).elements[0].value);
   ok(JSON.parse(rs(ben).elements[0].value).e === 'ben.alt@example.com', 'a guest invited by their Alt email: that email (the one on the event)', rs(ben).elements[0].value);
+  // Slack Interactions v112 (Howard, 14 Dec): "View booking in GCal" above the Meet line - the guest's own copy of the event
+  ok(ana.blocks[0].text.text.includes('\n\n🗓️ View booking in <' + EID('evm1', 'ana@example.com') + '|GCal>\n📞 Go to <' + LINK + '|Google Meet>'),
+     'v112: the guest\'s message has "View booking in GCal" (their own copy: event id + their email) right above "Go to Google Meet"', ana.blocks[0].text.text);
+  ok(ben.blocks[0].text.text.includes(EID('evm1', 'ben.alt@example.com')), 'v112: a guest invited by their Alt email: the link to that calendar\'s copy');
+  ok(/unfurl_links: false, unfurl_media: false/.test(node(SI, 'Send Booked Notices').parameters.jsonBody) && /unfurl_links: false/.test(node(SI, 'Send Series Notices').parameters.jsonBody)
+     && /unfurl_links: false/.test(node(SI, 'Post List').parameters.jsonBody) && /unfurl_links: false/.test(node(SI, 'Send Change Notices').parameters.jsonBody) && /unfurl_links: false/.test(node(SI, 'DM Series').parameters.jsonBody),
+     'v112: no meet.google.com preview box under the guests\' messages, My bookings or the series messages');
+  const abN = await j1(SI, 'After Book', [{ json: { status: 'CREATED', event_id: 'evm1', title: 'LIKHA - Weekly sync' } }], ctx0);
+  const anaN = (await nb(r, abN)).find(x => x.channel === 'UANA01');
+  ok(anaN && /\n\n🗓️ View booking in <[^|]+\|GCal>$/.test(anaN.blocks[0].text.text), 'v112: no Meet: the GCal line last', anaN && anaN.blocks[0].text.text);
   const R2 = Object.assign({}, r, { engineerId: 'UBEN01', guestIds: 'UANA01' });
   out = await nb(R2, ab);
   ok(!out.find(x => x.channel === 'UBEN01').blocks.some(b => b.block_id === 'rsvp'), 'someone told as the engineer: no RSVP (not a guest message)');
@@ -276,6 +287,8 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
   let rec = brec(rv({}, MEVM), { id: 'evm2', hangoutLink: LINK });
   const ga = rec.find(x => x.to === 'UANA01');
   ok(ga && /^A meeting you’re invited to was moved by Booker Person:/.test(ga.blocks[0].text.text) && ga.blocks[0].text.text.includes('📞 Go to <' + LINK + '|Google Meet>'), 'a guest: "A meeting you’re invited to was moved by …" with the booking and the Meet link', ga && ga.blocks[0].text.text);
+  ok(ga.blocks[0].text.text.includes('\n\n🗓️ View booking in <' + EID('evm2', 'ana@example.com') + '|GCal>\n📞 Go to <' + LINK + '|Google Meet>'), 'Move v62: the guest\'s change message: "View booking in GCal" (the event as it is now, their copy) above the Meet line', ga.blocks[0].text.text);
+  ok(/unfurl_links: false, unfurl_media: false/.test(node(MV, 'Send DMs').parameters.jsonBody), 'Move v62: no link preview');
   const grs = ga.blocks.find(b => b.block_id === 'rsvp');
   ok(grs && JSON.stringify(JSON.parse(grs.elements[0].value)) === JSON.stringify({ i: ['evm2'], e: 'ana@example.com', u: 'UANA01' }) && /please answer again/.test(ga.blocks.find(b => b.block_id === 'rsvp_q').text.text),
      'a new time: RSVP again ("please answer again") for the new event', ga.blocks);
@@ -284,6 +297,7 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
   const gb = rec.find(x => x.to === 'UANA01');
   ok(gb && /was (?:changed|moved) by/.test(gb.blocks[0].text.text) && !gb.blocks.some(b => b.block_id === 'rsvp') && gb.blocks.some(b => b.type === 'actions' && b.elements[0].action_id === 'my_bookings'),
      'a new room, same time: told, no RSVP (their answer stands), My bookings', gb && gb.blocks);
+  ok(gb.blocks[0].text.text.endsWith('\n\n🗓️ View booking in <' + EID('evm1', 'ana@example.com') + '|GCal>'), 'Move v62: no Meet: the GCal line only', gb.blocks[0].text.text);
   const MRT = Object.assign({}, MR, { guests: [] }); rec = brec(MRT, { id: 'evm2' });
   ok(!rec.some(x => /invited/.test(JSON.stringify(x.blocks))), 'no guests in Bookers: no guest messages');
   const rmv = await j1(MV, 'Return Moved', [], { 'Resolve Booking': [{ json: MR }], 'Create Replacement': [{ json: { id: 'evm2', hangoutLink: LINK, description: 'x' } }] });

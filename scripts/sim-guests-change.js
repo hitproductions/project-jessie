@@ -6,7 +6,7 @@
 // Every name, email and Slack id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v111.json'), MV = L(process.argv[3], 'workflows/move-booking-v61.json');
+const SI = L(process.argv[2], 'workflows/slack-interactions-v112.json'), MV = L(process.argv[3], 'workflows/move-booking-v62.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 700))); } };
 const node = (w, n) => w.nodes.find(x => x.name === n);
@@ -135,6 +135,9 @@ const BK = { id: 'evm1', d: '2026-12-16', s: '10:00', e: '11:00', r: 'Likha', t:
   const rq = cat.blocks.find(b => b.block_id === 'rsvp_q'), rb = cat.blocks.find(b => b.block_id === 'rsvp');
   ok(rq && rq.text.text === '*RSVP:*' && JSON.stringify(JSON.parse(rb.elements[0].value)) === JSON.stringify({ i: ['evm1'], e: 'cat@example.com', u: 'UCAT01' }), 'and the RSVP buttons (no "please answer again")', cat.blocks);
   ok(ana && /^You were taken off a meeting by Booker Person:/.test(ana.blocks[0].text.text) && !ana.blocks.some(b => b.block_id === 'rsvp'), 'Ana: "You were taken off a meeting by Booker Person:", no RSVP', ana && ana.blocks[0].text.text);
+  const _eid = (id, em) => 'https://www.google.com/calendar/event?eid=' + Buffer.from(id + ' ' + em).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  ok(cat.blocks[0].text.text.includes('🗓️ View booking in <' + _eid('evm1', 'cat@example.com') + '|GCal>\n📞 Go to <https://meet.google.com/abc-defg-hij|Google Meet>'), 'Move v62: Cat\'s invite: "View booking in GCal" (her copy) above the Meet line', cat.blocks[0].text.text);
+  ok(!/GCal/.test(ana.blocks[0].text.text), 'Move v62: taken off: no link');
   ok(!rec.find(x => x.to === 'UBEN01'), 'Ben (stays, only the guests changed): not messaged');
   rec = brec(rv(Object.assign(ND({ Guests: 'ana@example.com,cat@example.com' }), { new_start_iso: '2026-12-16T14:00:00+08:00', new_end_iso: '2026-12-16T15:00:00+08:00' })), { id: 'evm2' });
   ok(/was moved by/.test(rec.find(x => x.to === 'UANA01').blocks[0].text.text) && /please answer again/.test(JSON.stringify(rec.find(x => x.to === 'UANA01').blocks))
@@ -159,7 +162,7 @@ const BK = { id: 'evm1', d: '2026-12-16', s: '10:00', e: '11:00', r: 'Likha', t:
   ok(abM.blocks[0].text.text.endsWith('\n\n🗓️ View booking in <' + GL + '|GCal>\n📞 Go to <' + LINK + '|Google Meet>') && (abM.blocks[0].text.text.match(/📞/g) || []).length === 1, 'the Booked card: the Meet line UNDER the GCal line', abM.blocks[0].text.text);
   const nbM = (await run(SI, 'Booked Notices', [{ json: {} }], { 'Read Step 2': [{ json: { s: { requester: 'UBOOK01', kind: 'meeting', purpose: 'Meeting' }, guestIds: 'UANA01', guests: 'ana@example.com' } }], 'Read Cache 3': cache, 'After Book': [{ json: abM }] })).map(x => x.json);
   const nAna = nbM.find(x => /would notify Ana|^👋/.test(x.text) && JSON.stringify(x.blocks).includes('UANA01')) || nbM[0];
-  ok(nAna && nAna.blocks[0].text.text.includes('📞 Go to <' + LINK + '|Google Meet>') && !nAna.blocks[0].text.text.includes('GCal>'), 'the guest\'s invite has the Meet link (not the GCal link)', nAna && nAna.blocks[0].text.text);
+  ok(nAna && nAna.blocks[0].text.text.includes('📞 Go to <' + LINK + '|Google Meet>') && /🗓️ View booking in <https:\/\/www\.google\.com\/calendar\/event\?eid=[A-Za-z0-9_-]+\|GCal>\n📞 Go to/.test(nAna.blocks[0].text.text), 'the guest\'s invite has the Meet link, under their own "View booking in GCal" (v112)', nAna && nAna.blocks[0].text.text);
   const abN = await j1(SI, 'After Book', [{ json: { status: 'CREATED', event_id: 'evm1', title: 'LIKHA - Weekly sync', html_link: GL } }], { 'Read Step 2': [{ json: { s: { kind: 'meeting', purpose: 'Meeting', date: '2026-12-16', t0: '10:00', t1: '11:00' }, room: 'Likha', viewId: 'V1', channel: 'D1' } }],
     'After Prepare': [{ json: { F: { Room: 'Likha' }, book: { description: '', start_iso: '2026-12-16T10:00:00+08:00', end_iso: '2026-12-16T11:00:00+08:00' } } }] });
   ok(!/📞/.test(abN.blocks[0].text.text) && /\n\n🗓️ View booking in/.test(abN.blocks[0].text.text), 'no Meet: no line, the GCal line as before');
@@ -168,7 +171,7 @@ const BK = { id: 'evm1', d: '2026-12-16', s: '10:00', e: '11:00', r: 'Likha', t:
   const amS = node(SI, 'After Move').parameters.jsCode;
   ok(amS.includes("(_links ? _links + '\\n' : '\\n\\n') + '📞 Go to <' + r.hangout_link + '|Google Meet>'"), 'the Changed card: the Meet line UNDER the GCal line');
   const brM = brec(rv(ND({ Guests: 'ana@example.com,cat@example.com' })), { id: 'evm1', hangoutLink: LINK });
-  ok(brM.filter(x => /^U(ANA|CAT)01$/.test(x.to)).every(x => x.blocks[0].text.text.includes('\n\n📞 Go to <' + LINK + '|Google Meet>')) && !JSON.stringify(brM).includes('|Join>'), 'Move\'s guest messages: "📞 Go to Google Meet"');
+  ok(brM.filter(x => /^U(ANA|CAT)01$/.test(x.to)).every(x => /\|GCal>\n📞 Go to </.test(x.blocks[0].text.text) && x.blocks[0].text.text.includes('📞 Go to <' + LINK + '|Google Meet>')) && !JSON.stringify(brM).includes('|Join>'), 'Move\'s guest messages: "📞 Go to Google Meet" under "View booking in GCal" (v62)');
   const sbs = (links, dates) => j1(SI, 'After Book Series', [{ json: { status: 'BOOKED_SERIES', booked: dates, skipped: [], failed: [] } }],
     { 'Read Series Confirm': [{ json: { key: 'k', meta: { channel: 'D1', time: '10:00-11:00' }, user: 'UBOOK01', viewId: 'V3' } }], 'To Book Series': [{ json: { go: true, title: 'LIKHA - Weekly sync', rooms: 'Likha', description: '' } }],
       'Book Series': [{ json: { event_ids: dates.map((d, i) => 'e' + i), meet_links: links } }], 'Read Cache 8': cache });
