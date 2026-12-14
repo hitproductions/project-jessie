@@ -109,11 +109,11 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
   r = await read2(MEETF(Object.assign({ guests: { guests_pick: ms(['UANA01']) }, guest_emails: { guest_emails_in: { value: 'ben.alt@example.com, client@outside.example' } } }, TICK)), S('Meeting', 'meeting'));
   const ctx = { 'Read Step 2': [{ json: Object.assign({}, r, { viewId: 'V1', channel: 'D1' }) }], 'After Prepare': [{ json: { F: { Room: 'Likha' }, book: { description: '', meet: '1', start_iso: T0.start_iso, end_iso: T0.end_iso } } }] };
   let ab = await j1(SI, 'After Book', [{ json: { status: 'CREATED', event_id: 'evm1', title: 'LIKHA - Weekly sync', hangout_link: LINK } }], ctx);
-  ok(ab.text.includes('\n*Google Meet:* <' + LINK + '|Join>'), 'the card: "Google Meet: Join" (the link)', ab.text);
+  ok(ab.text.includes('\n*Google Meet:* <' + LINK + '|Join>') || ab.text.endsWith('\n\n📞 <' + LINK + '|Go to Google Meet>'), 'the card: the Meet link (v108 "Google Meet: Join", v109 "📞 Go to Google Meet")', ab.text);
   const btn = (x, aid) => [].concat(x.blocks || []).reduce((a, b) => a.concat(b.elements || []), []).find(el => el.action_id === aid);
   ok(JSON.parse(btn(ab, 'bk_change').value).mt === 1, 'its Change button knows it has a Meet (mt 1)');
   let ab2 = await j1(SI, 'After Book', [{ json: { status: 'CREATED', event_id: 'evm1', title: 'LIKHA - Weekly sync' } }], ctx);
-  ok(/\*Google Meet:\* the link will be in My bookings/.test(ab2.text), 'asked for but no link back yet: "the link will be in My bookings"', ab2.text);
+  ok(/\*Google Meet:\* the link will be in My bookings|📞 The Google Meet link will be in My bookings\./.test(ab2.text), 'asked for but no link back yet: "the link will be in My bookings"', ab2.text);
   const ctx0 = { 'Read Step 2': ctx['Read Step 2'], 'After Prepare': [{ json: { F: { Room: 'Likha' }, book: { description: '', start_iso: T0.start_iso, end_iso: T0.end_iso } } }] };
   ab2 = await j1(SI, 'After Book', [{ json: { status: 'CREATED', event_id: 'evm1', title: 'LIKHA - Weekly sync' } }], ctx0);
   ok(!/Google Meet/.test(ab2.text) && JSON.parse(btn(ab2, 'bk_change').value).mt === 0, 'no Meet: no line, mt 0', ab2.text);
@@ -192,7 +192,7 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
   console.log('My bookings: the Meet link and the Change form\'s tick box');
   const conv = new Function('$', node(SI, 'Render My Bookings').parameters.jsCode.replace(/\n(const|let) [A-Za-z_]+ = \$\([\s\S]*$/, '') + '\nreturn { bkCard, bkValue };')(() => wrap([]));
   const BKM = { id: 'evm1', d: '2026-12-16', s: '10:00', e: '11:00', r: 'Likha', t: 'LIKHA - Weekly sync', st: 'Meeting', nt: '', mt: 1, ml: LINK };
-  ok(conv.bkCard(BKM, 'x').endsWith('\n*Google Meet:* <' + LINK + '|Join>') && !/Google Meet/.test(conv.bkCard(Object.assign({}, BKM, { ml: '' }), 'x')), 'My bookings: the card has the Meet link when there is one');
+  ok((conv.bkCard(BKM, 'x').endsWith('\n*Google Meet:* <' + LINK + '|Join>') || conv.bkCard(BKM, 'x').endsWith('\n📞 <' + LINK + '|Go to Google Meet>')) && !/Google Meet/.test(conv.bkCard(Object.assign({}, BKM, { ml: '' }), 'x')), 'My bookings: the card has the Meet link when there is one');
   ok(JSON.parse(conv.bkValue(BKM)).mt === 1 && !('ml' in JSON.parse(conv.bkValue(BKM))) && !('mt' in JSON.parse(conv.bkValue(Object.assign({}, BKM, { mt: undefined })))), 'the Change button carries mt (not the link); unknown -> left out');
   const HELP = SI.nodes.filter(n => /mt: \(e\.hangoutLink \|\| \(e\.conferenceData && e\.conferenceData\.conferenceId\)\) \? 1 : 0/.test(n.parameters.jsCode || ''));
   ok(HELP.length === 14 && HELP.every(n => (n.parameters.jsCode.match(/mt: \(e\.hangoutLink/g) || []).length === 2), 'every node that turns an event into a booking (14, timed and all day) sets mt', HELP.length);
@@ -268,7 +268,7 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
     : n === 'Create Replacement' ? [{ json: cr2 }] : [{ json: {} }])).map(i => i.json);
   let rec = brec(rv({}, MEVM), { id: 'evm2', hangoutLink: LINK });
   const ga = rec.find(x => x.to === 'UANA01');
-  ok(ga && /^A meeting you’re invited to was moved by Booker Person:/.test(ga.blocks[0].text.text) && ga.blocks[0].text.text.includes('<' + LINK + '|Join>'), 'a guest: "A meeting you’re invited to was moved by …" with the booking and the Meet link', ga && ga.blocks[0].text.text);
+  ok(ga && /^A meeting you’re invited to was moved by Booker Person:/.test(ga.blocks[0].text.text) && (ga.blocks[0].text.text.includes('<' + LINK + '|Join>') || ga.blocks[0].text.text.includes('📞 <' + LINK + '|Go to Google Meet>')), 'a guest: "A meeting you’re invited to was moved by …" with the booking and the Meet link', ga && ga.blocks[0].text.text);
   const grs = ga.blocks.find(b => b.block_id === 'rsvp');
   ok(grs && JSON.stringify(JSON.parse(grs.elements[0].value)) === JSON.stringify({ i: ['evm2'], e: 'ana@example.com', u: 'UANA01' }) && /please answer again/.test(ga.blocks.find(b => b.block_id === 'rsvp_q').text.text),
      'a new time: RSVP again ("please answer again") for the new event', ga.blocks);
@@ -284,7 +284,7 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
 
   console.log('Slack Interactions: the Changed card');
   const amSrc = node(SI, 'After Move').parameters.jsCode;
-  ok(/mt: String\(r\.hangout_link \|\| ''\) \? 1 : 0[ ,}]/.test(amSrc) && /\\n\*Google Meet:\* <' \+ r\.hangout_link \+ '\|Join>'/.test(amSrc), 'the Changed card: the Meet line; its Change button knows (mt)');
+  ok(/mt: String\(r\.hangout_link \|\| ''\) \? 1 : 0[ ,}]/.test(amSrc) && /<' \+ r\.hangout_link \+ '\|(?:Join|Go to Google Meet)>'/.test(amSrc), 'the Changed card: the Meet line; its Change button knows (mt)');
 
   console.log('Cancel v42: the guests are told');
   const CREQ = { event_id: 'evm1', requester: 'UBOOK01', confirmed: true, booking_date: '2026-12-16', title: 'LIKHA - Weekly sync', authority: 'Standard', department: 'Marketing', requester_name: 'Booker Person', people: REQ.people };

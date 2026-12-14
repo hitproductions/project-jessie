@@ -163,3 +163,37 @@ sub(mv, 'Return Moved', "  from: R.old_start, to: R.new_start, hangout_link:",
     "  from: R.old_start, to: R.new_start, hangout_link:")
 retitle(mv, 'v59 (Google Meet, guests told, guests on Change)')
 save(mv, 'move-booking-v59.json')
+
+
+# ---------------------------------------------------------------- 📞 Go to Google Meet (Howard, 14 Dec)
+# "let's also add: 📞 Go to Google Meet - this should be the google meet link that is produced, if ever a google meet was
+# created". Replaces v108's "*Google Meet:* <link|Join>" everywhere: the Booked card (and so the notices that copy it - the
+# guests' invite), the Changed card, My bookings, Move's guest messages; a series lists each date's own link.
+si = json.load(open(W('slack-interactions-v109.json')))
+MRX = r"/^https:\/\/meet\.google\.com\/[A-Za-z0-9_-]+(?:\?[^\s|<>]*)?$/"
+sub(si, 'After Book',
+    "  + (" + MRX + ".test(String(r.hangout_link || '')) ? '\\n*Google Meet:* <' + r.hangout_link + '|Join>'\n"
+    "     : /^(1|true)$/i.test(String((A.book || {}).meet || '')) ? '\\n*Google Meet:* the link will be in My bookings' : '')   // v108 (PENDING 177)\n"
+    "  + noteLine(evNote({ description: (A.book || {}).description }));",
+    "  + noteLine(evNote({ description: (A.book || {}).description }))\n"
+    "  // v109 (Howard, 14 Dec): 📞 Go to Google Meet - the link Google made, under the card (v108: \"Google Meet: Join\")\n"
+    "  + (" + MRX + ".test(String(r.hangout_link || '')) ? '\\n\\n📞 <' + r.hangout_link + '|Go to Google Meet>'\n"
+    "     : /^(1|true)$/i.test(String((A.book || {}).meet || '')) ? '\\n\\n📞 The Google Meet link will be in My bookings.' : '');")
+sub(si, 'After Book', "? '\\n\\n🗓️ View booking in <' + _gl + '|GCal>' : '');",
+    "? (/\\n📞 [^\\n]*$/.test(card) ? '\\n' : '\\n\\n') + '🗓️ View booking in <' + _gl + '|GCal>' : '');   // v109: right under the Meet line")
+sub(si, 'After Move',
+    "_gN + /* v108: the Meet */ (" + MRX + ".test(String(r.hangout_link || '')) ? '\\n*Google Meet:* <' + r.hangout_link + '|Join>' : '') + _links +",
+    "_gN + /* v109: 📞 Go to Google Meet, the GCal link right under it */ (" + MRX + ".test(String(r.hangout_link || '')) ? '\\n\\n📞 <' + r.hangout_link + '|Go to Google Meet>' + _links.replace(/^\\n\\n/, '\\n') : _links) +")
+sub(si, 'Render My Bookings', "? '\\n*Google Meet:* <' + b.ml + '|Join>' : ''); }", "? '\\n📞 <' + b.ml + '|Go to Google Meet>' : ''); }   // v109")
+sub(si, 'After Book Series', "  + noteLine(evNote({ description: T.description }))   // v44: the note",
+    "  + noteLine(evNote({ description: T.description }))   // v44: the note\n"
+    "  // v109 (Howard, 14 Dec): 📞 Go to Google Meet - one link, or each date's own (Book Series v14's meet_links, in booked order)\n"
+    "  + (function () { let L = []; try { L = [].concat($('Book Series').first().json.meet_links || []).map(String); } catch (e) { L = []; }\n"
+    "      const P = booked.map((d, i) => [d, L[i] || '']).filter(p => " + MRX + ".test(p[1])); if (!P.length) return '';\n"
+    "      if (P.every(p => p[1] === P[0][1])) return '\\n\\n📞 <' + P[0][1] + '|Go to Google Meet>';\n"
+    "      return '\\n\\n📞 Go to Google Meet: ' + P.slice(0, 12).map(p => '<' + p[1] + '|' + sh(p[0]) + '>').join(' · ') + (P.length > 12 ? ' · +' + (P.length - 12) + ' more in My bookings' : ''); })()")
+save(si, 'slack-interactions-v109.json')
+
+mv = json.load(open(W('move-booking-v59.json')))
+sub(mv, 'Build Recipients', "'\\n*Google Meet:* <' + _ml + '|Join>'", "'\\n\\n📞 <' + _ml + '|Go to Google Meet>'", count=2)
+save(mv, 'move-booking-v59.json')
