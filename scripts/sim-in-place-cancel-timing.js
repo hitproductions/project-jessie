@@ -60,7 +60,7 @@ const u1 = ex(CR.url, { in_place: true, original_id: 'h1_20261209T050000Z' }), u
 ok(/\/events\/h1_20261209T050000Z\?sendUpdates=all$/.test(u1), 'in place: PATCH /events/<the original id>?sendUpdates=all', u1);
 ok(/\/events\?sendUpdates=all$/.test(u0) && u0 === ex(node(MV0, 'Create Replacement').parameters.url, {}), 'otherwise the URL is v51\'s', u0);
 ok(CR.jsonBody === node(MV0, 'Create Replacement').parameters.jsonBody, 'the body is v51\'s (title, description, location, rooms + guests, times, colour)');
-ok(outs(MV, 'Create Replacement', 0).join() === 'In Place?' && outs(MV, 'Create Replacement', 1).join() === 'Return Rejection', 'Create Replacement -> In Place? (an error -> Return Rejection, as before)');
+ok((outs(MV, 'Create Replacement', 0).join() === 'In Place?' || (outs(MV, 'Create Replacement', 0).join() === 'Booker Back' && outs(MV, 'Pass On', 0).join() === 'In Place?')) && outs(MV, 'Create Replacement', 1).join() === 'Return Rejection', 'Create Replacement -> In Place? (since Move v63 through Booker Back ... Pass On; an error -> Return Rejection, as before)');
 ok(outs(MV, 'In Place?', 0).join() === 'Build Log Row' && outs(MV, 'In Place?', 1).join() === 'Delete Original', 'In Place? yes -> Build Log Row (no delete); no -> Delete Original');
 ok(JSON.stringify(MV.connections['Delete Original']) === JSON.stringify(MV0.connections['Delete Original']), 'Delete Original wired as before');
 const IP = node(MV, 'In Place?').parameters.conditions.conditions[0];

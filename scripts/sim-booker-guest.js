@@ -7,7 +7,7 @@
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
 const BS = L(process.argv[2], 'workflows/book-session-v142.json'), SI = L(process.argv[3], 'workflows/slack-interactions-v111.json');
-const MV = L(process.argv[4], 'workflows/move-booking-v61.json'), CX = L(process.argv[5], 'workflows/cancel-booking-v43.json');
+const MV = L(process.argv[4], 'workflows/move-booking-v63.json'), CX = L(process.argv[5], 'workflows/cancel-booking-v43.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 700))); } };
 const node = (w, n) => w.nodes.find(x => x.name === n);
@@ -100,6 +100,27 @@ const ALLB = BOOKERS.map(b => ({ json: { fields: b.fields } }));
   ok(m.attendees.map(a => a.email).join() === [LIKHA, 'client@outside.example', 'booker@example.com'].join() && m.guests_removed.map(g => g.id).join() === 'UANA01', 'a guest edit without the booker: the booker kept, Ana taken off, the client added', m.attendees.map(a => a.email));
   const rmv = await j1(MV, 'Return Moved', [], { 'Resolve Booking': [{ json: m }], 'Create Replacement': [{ json: { id: 'evm1', attendees: m.attendees } }] });
   ok(JSON.stringify(rmv.guest_emails) === '["client@outside.example"]', 'Return Moved: guest_emails without the booker (the Changed card\'s Guests line)', rmv.guest_emails);
+
+  console.log('Move v63: Google reset the booker on a new time (an in-place change) - set back to Attending, quietly');
+  if (!node(MV, 'Booker Back')) ok(false, 'Move has no Booker Back (v62 and before: the booker comes back "awaiting" after a change of date or time)');
+  else {
+    m = rv({});
+    const back = cr => new Function('$', node(MV, 'Booker Back').parameters.jsCode)(n => wrap(n === 'Resolve Booking' ? [{ json: m }] : n === 'Create Replacement' ? [{ json: cr }] : []))[0].json;
+    const reset = { id: 'evm1', attendees: [{ email: LIKHA, resource: true, responseStatus: 'accepted' }, { email: 'ana@example.com', responseStatus: 'needsAction' }, { email: 'booker@example.com', responseStatus: 'needsAction' }] };
+    let b = back(reset);
+    ok(b.go === true && b.id === 'evm1' && b.body.attendees.map(a => a.email + ':' + a.responseStatus).join() === LIKHA + ':accepted,ana@example.com:needsAction,booker@example.com:accepted',
+       'Google reset everyone: the booker back to Attending, Ana still asked again, the room as it was', b);
+    ok(!back(Object.assign({}, reset, { attendees: reset.attendees.map(a => /booker/.test(a.email) ? Object.assign({}, a, { responseStatus: 'accepted' }) : a) })).go, 'the booker still Attending: no second save');
+    ok(!back({ id: 'evs1', attendees: [{ email: 'c_x@resource.calendar.google.com', resource: true }] }).go, 'a studio session (the booker not on it): nothing');
+    ok(!back({ error: { message: 'x' } }).go, 'the change failed: nothing');
+    const sb = node(MV, 'Set Booker Attending').parameters;
+    ok(sb.method === 'PATCH' && /sendUpdates=none/.test(sb.url) && node(MV, 'Set Booker Attending').onError === 'continueRegularOutput', 'Set Booker Attending: a PATCH, no emails, never fails the change');
+    const nx = n => (((MV.connections[n] || {}).main) || []).map(o => (o || []).map(t => t.node).join('+'));
+    ok(nx('Create Replacement').join('|') === 'Booker Back|Return Rejection' && nx('Booker Back').join() === 'Booker Back?' && nx('Booker Back?').join('|') === 'Set Booker Attending|Pass On'
+       && nx('Set Booker Attending').join() === 'Pass On' && nx('Pass On').join() === 'In Place?', 'wired: Create Replacement -> Booker Back -> (Set Booker Attending) -> Pass On -> In Place? as before', ['Create Replacement', 'Booker Back', 'Booker Back?', 'Set Booker Attending', 'Pass On'].map(nx));
+    const po = new Function('$', node(MV, 'Pass On').parameters.jsCode)(n => wrap(n === 'Create Replacement' ? [{ json: reset }] : []))[0].json;
+    ok(po === reset, 'Pass On hands on exactly what Create Replacement answered');
+  }
 
   console.log('Cancel v43: the booker told once');
   const CREQ = { event_id: 'evm1', requester: 'UBOOK01', confirmed: true, booking_date: '2026-12-16', title: 'LIKHA - Weekly sync', authority: 'Standard', department: 'Sales & Accounts', requester_name: 'Booker Person', people: REQ.people };
