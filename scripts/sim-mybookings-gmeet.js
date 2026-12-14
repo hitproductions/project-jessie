@@ -35,7 +35,7 @@ const line2 = (bl, id) => sec(bl, id).split('\n')[1];
     console.log(label);
     const bl = await get([STUDIO, MYMEET, INV, BADMEET]);
     ok(/ · 10:00 AM – 11:00 AM( · [^•]+)? • 📞 <https:\/\/meet\.google\.com\/abc-defg-hij\|GMeet>$/.test(line2(bl, 'mtg1')), 'a meeting with a Meet: "… • 📞 GMeet" at the end of the date line', line2(bl, 'mtg1'));
-    ok(/ • 📞 <https:\/\/meet\.google\.com\/abc-defg-hij\|GMeet>$/.test(line2(bl, 'inv1')) && /\n_You’re invited_$/.test(sec(bl, 'inv1')), 'invited: the same, then "You’re invited"', sec(bl, 'inv1'));
+    ok(/ • 📞 <https:\/\/meet\.google\.com\/abc-defg-hij\|GMeet>$/.test(line2(bl, 'inv1')) && (/\n_You’re invited_$/.test(sec(bl, 'inv1')) || !/invited/.test(sec(bl, 'inv1'))), 'invited: the same (then "You’re invited" before SI v115 / main v312)', sec(bl, 'inv1'));
     ok(/^📝 bring the scripts$/.test(sec(bl, 'mtg1').split('\n')[2] || ''), 'the note stays on its own line under it', sec(bl, 'mtg1'));
     ok(!/📞|GMeet|GCal|🔗/.test(sec(bl, 'stu1')) && !/📞|GMeet/.test(sec(bl, 'bad1')), 'no Meet (or not a Google Meet link): nothing added', [sec(bl, 'stu1'), sec(bl, 'bad1')]);
     ok(!JSON.stringify(bl).includes('GCal') && !bl.some(b => /^bkn_/.test(b.block_id || '')) && !/Go to/.test(JSON.stringify(bl)), 'no GCal link, no small links line, no "Go to Google Meet" line');
