@@ -6,7 +6,7 @@
 // Every name, email and Slack id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v110.json'), MV = L(process.argv[3], 'workflows/move-booking-v60.json');
+const SI = L(process.argv[2], 'workflows/slack-interactions-v111.json'), MV = L(process.argv[3], 'workflows/move-booking-v61.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 700))); } };
 const node = (w, n) => w.nodes.find(x => x.name === n);

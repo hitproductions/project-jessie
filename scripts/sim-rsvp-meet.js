@@ -8,9 +8,9 @@
 // Every name, email, Slack id and event id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v110.json'), BS = L(process.argv[3], 'workflows/book-session-v141.json');
-const BSER = L(process.argv[4], 'workflows/book-series-v14.json'), MV = L(process.argv[5], 'workflows/move-booking-v60.json');
-const CX = L(process.argv[6], 'workflows/cancel-booking-v42.json'), BS0 = L(process.argv[7], 'workflows/imported/book-session-v140-imported.json');
+const SI = L(process.argv[2], 'workflows/slack-interactions-v111.json'), BS = L(process.argv[3], 'workflows/book-session-v142.json');
+const BSER = L(process.argv[4], 'workflows/book-series-v14.json'), MV = L(process.argv[5], 'workflows/move-booking-v61.json');
+const CX = L(process.argv[6], 'workflows/cancel-booking-v43.json'), BS0 = L(process.argv[7], 'workflows/imported/book-session-v140-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 700))); } };
 const node = (w, n) => w.nodes.find(x => x.name === n);
@@ -70,8 +70,10 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
   const cond = node(BS, 'Studio M?').parameters.conditions.conditions[0].leftValue;
   const T0 = { rooms: 'Likha', start_iso: '2026-12-16T10:00:00+08:00', end_iso: '2026-12-16T11:00:00+08:00', session_type: 'Meeting', guests: 'ana@example.com' };
   ok(expr(cond, { 'When Executed by Another Workflow': [{ json: Object.assign({}, T0, { meet: '1' }) }] }) === true, 'meet "1": the HTTP create (it can ask Google for a Meet)');
-  ok(expr(cond, { 'When Executed by Another Workflow': [{ json: T0 }] }) === false && expr(cond, { 'When Executed by Another Workflow': [{ json: Object.assign({}, T0, { meet: '' }) }] }) === false,
-     'no meet: the Google Calendar node, as before');
+  // Book Session v142: every meeting / event is made by the HTTP create (the booker added Attending) - a studio session without a Meet is not
+  const T0s = Object.assign({}, T0, { session_type: 'VO Recording', rooms: 'Studio 7' });
+  ok(expr(cond, { 'When Executed by Another Workflow': [{ json: T0s }] }) === false && expr(cond, { 'When Executed by Another Workflow': [{ json: Object.assign({}, T0s, { meet: '' }) }] }) === false,
+     'no meet, a studio session: the Google Calendar node, as before');
   ok(expr(cond, { 'When Executed by Another Workflow': [{ json: { rooms: 'Studio M' } }] }) === true, 'Studio M: the HTTP create, as before');
   const CC = { final_description: 'Booked by: Booker Person | ref: UBOOK01 | Dept: Marketing', final_summary: 'LIKHA - Weekly sync', final_notes: 'Agenda in the doc', final_color: '5',
     final_start: T0.start_iso, final_end: T0.end_iso };
