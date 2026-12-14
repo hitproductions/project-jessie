@@ -82,7 +82,7 @@ const ON = [{ text: { type: 'plain_text', text: 'Add Google Meet' }, value: 'mee
   ok(ids(await rmb(SIB, 'UBOOK01', [MINE, INV, INV2, NOT])) === 'm1', '(v109 showed only yours)');
   const row = id => r.blocks.filter(b => String(b.block_id || '').endsWith(id));
   const i1 = row('i1');
-  ok(/_You’re invited_/.test(i1[0].text.text) && i1[0].text.text.includes('📞 Go to <' + LINK + '|Google Meet>'), 'the invited row: "You\'re invited" and the Meet link', i1[0].text.text);
+  ok(/_You’re invited_/.test(i1[0].text.text) && (i1[0].text.text.includes('📞 Go to <' + LINK + '|Google Meet>') || i1.some(b => b.block_id === 'bkn_i1' && b.elements[0].text.includes('<' + LINK + '|Google Meet>'))), 'the invited row: "You\'re invited" and the Meet link (SI v113: on its small links line)', i1.map(b => (b.text || b.elements[0] || {}).text));
   ok(i1.some(b => b.block_id === 'rsvp_q~i1' && b.elements[0].text === '*RSVP:* ❔ Maybe'), 'your answer: "RSVP: ❔ Maybe" (from the event)');
   const rb = i1.find(b => b.block_id === 'rsvp~i1');
   ok(rb && rb.elements.map(e => e.action_id).join() === 'rsvp_yes,rsvp_no,rsvp_maybe' && rb.elements.find(e => e.style === 'primary').action_id === 'rsvp_maybe', 'the RSVP buttons, Maybe highlighted', rb);

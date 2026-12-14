@@ -113,7 +113,7 @@ const asBot = (msg, ts) => Object.assign({ ts: ts || '1796099990.1', bot_id: 'B1
     o = await turn('show all bookings');
     const outs = Array.isArray(o.replyAll) ? o.replyAll : [];
     const titles = outs.flatMap(m => m.blocks.filter(b => /^bk_/.test(b.block_id || '')).map(b => b.text.text));
-    ok(outs.length === 4 && outs.every(m => m.blocks.length <= 50), outs.length + ' messages, each 50 blocks or fewer (was: the first 20)', outs.map(m => m.blocks.length));
+    ok((outs.length === 4 || (outs.length === 5 && outs.some(m => m.blocks.some(b => /^bkn_/.test(b.block_id || ''))))) && outs.every(m => m.blocks.length <= 50), outs.length + ' messages, each 50 blocks or fewer (was: the first 20; 5 since main v310 - the links line)', outs.map(m => m.blocks.length));
     ok(titles.length === 62 + 4 - 0 || titles.filter(x => /SERIES/.test(x)).length === 62, 'every booking of the month listed (62 series + the others)', titles.length);
     ok(/Your bookings/.test(outs[0].blocks[0].text.text) && outs[outs.length - 1].blocks.some(b => b.block_id === 'menu_nav') && !outs[0].blocks.some(b => b.block_id === 'menu_nav'), 'the header on the first, Book a room on the last', outs.map(m => m.blocks.map(b => b.block_id || b.type).slice(0, 2)));
     CAL.splice(CAL.length - many.length, many.length);

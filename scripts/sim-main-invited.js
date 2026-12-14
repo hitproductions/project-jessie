@@ -32,8 +32,9 @@ const btnOf = (bl, aid) => [].concat(bl || []).reduce((a, b) => a.concat(b.eleme
   const bl = out[0].blocks, ids = bl.map(b => b.block_id).filter(Boolean);
   ok(ids.includes('bk_inv1') && ids.includes('bk_inv2') && ids.includes('bk_mine1') && !ids.includes('bk_oth1'), 'yours and the two you are invited to (Email, Alt email); not someone else\'s', ids);
   const sec = id => bl.find(b => b.block_id === 'bk_' + id).text.text;
-  ok(/\n_You’re invited_\n📞 Go to <https:\/\/meet\.google\.com\/abc-defg-hij\|Google Meet>$/.test(sec('inv1')), 'an invited row: "You’re invited", then the Meet line', sec('inv1'));
-  ok(/\n📞 Go to <https:\/\/meet\.google\.com\/abc-defg-hij\|Google Meet>$/.test(sec('mine1')) && !/invited/.test(sec('mine1')), 'your own meeting with a Meet: the Meet line, not "invited"', sec('mine1'));
+  const lk = id => (bl.find(b => b.block_id === 'bkn_' + id) || { elements: [{ text: '' }] }).elements[0].text;   // main v310: the links line
+  ok(/\n_You’re invited_(\n📞 Go to <https:\/\/meet\.google\.com\/abc-defg-hij\|Google Meet>)?$/.test(sec('inv1')) && (/📞 Go to/.test(sec('inv1')) || /<https:\/\/meet\.google\.com\/abc-defg-hij\|Google Meet>/.test(lk('inv1'))), 'an invited row: "You’re invited", then the Meet line (v310: on the links line)', [sec('inv1'), lk('inv1')]);
+  ok((/\n📞 Go to <https:\/\/meet\.google\.com\/abc-defg-hij\|Google Meet>$/.test(sec('mine1')) || /<https:\/\/meet\.google\.com\/abc-defg-hij\|Google Meet>/.test(lk('mine1'))) && !/invited/.test(sec('mine1')), 'your own meeting with a Meet: the Meet line, not "invited"', [sec('mine1'), lk('mine1')]);
   const q = bl.find(b => b.block_id === 'rsvp_q~inv1'), a = bl.find(b => b.block_id === 'rsvp~inv1');
   ok(q && q.type === 'context' && q.elements[0].text === '*RSVP:* not answered yet' && a && a.elements.map(e => e.action_id).join() === 'rsvp_yes,rsvp_no,rsvp_maybe' && !a.elements.some(e => e.style),
      'not answered: "RSVP: not answered yet", Attending / Not attending / Maybe, none highlighted', [q, a]);
@@ -61,7 +62,8 @@ const btnOf = (bl, aid) => [].concat(bl || []).reduce((a, b) => a.concat(b.eleme
   ok(out.every(m => m.blocks.length <= 50) && out.reduce((s, m) => s + m.blocks.filter(b => /^bk_/.test(b.block_id || '')).length, 0) === 40, '40 invitations: every message within 50 blocks, all 40 listed', out.map(m => m.blocks.length));
   const mine40 = Array.from({ length: 45 }, (_, i) => ev('m' + i, '2026-12-' + (14 + (i % 7)), { description: 'Booked by: Guest Person | ref: UGUEST1' }));
   out = await mineReply(mine40);
-  ok(out.map(m => m.blocks.filter(b => /^bk_/.test(b.block_id || '')).length).join() === '20,20,5', 'your own bookings: 20 a message, as v303', out.map(m => m.blocks.filter(b => /^bk_/.test(b.block_id || '')).length));
+  { const per = out.map(m => m.blocks.filter(b => /^bk_/.test(b.block_id || '')).length).join();   // main v310: a row is 3 blocks with its links line
+    ok((per === '20,20,5' || per === '15,15,15') && out.every(m => m.blocks.length <= 50), 'your own bookings: 20 a message as v303 (15 since v310, the links line), within 50 blocks', per); }
   out = await mineReply([OTHER, MINE], 'UGUEST1');
   ok(out[0].blocks.filter(b => /^rsvp/.test(b.block_id || '')).length === 0, 'nothing you are invited to: no RSVP rows (as before)');
 
