@@ -8,8 +8,8 @@
 // Every name, email, Slack id and event id here is made up.
 const fs = require('fs');
 const L = (p, d) => JSON.parse(fs.readFileSync(p || d, 'utf8'));
-const SI = L(process.argv[2], 'workflows/slack-interactions-v108.json'), BS = L(process.argv[3], 'workflows/book-session-v141.json');
-const BSER = L(process.argv[4], 'workflows/book-series-v14.json'), MV = L(process.argv[5], 'workflows/move-booking-v58.json');
+const SI = L(process.argv[2], 'workflows/slack-interactions-v109.json'), BS = L(process.argv[3], 'workflows/book-session-v141.json');
+const BSER = L(process.argv[4], 'workflows/book-series-v14.json'), MV = L(process.argv[5], 'workflows/move-booking-v59.json');
 const CX = L(process.argv[6], 'workflows/cancel-booking-v42.json'), BS0 = L(process.argv[7], 'workflows/imported/book-session-v140-imported.json');
 let pass = 0, fail = 0;
 const ok = (c, m, d) => { if (c) { pass++; console.log('  ok    ' + m); } else { fail++; console.log('  FAIL  ' + m + (d === undefined ? '' : '  :: ' + JSON.stringify(d).slice(0, 700))); } };
@@ -201,7 +201,7 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
   const BK = { id: 'evm1', d: '2026-12-16', s: '10:00', e: '11:00', r: 'Likha', t: 'LIKHA - Weekly sync', st: 'Meeting' };
   let cvw = await open(Object.assign({}, BK, { mt: 1 })), dm = blk(cvw, 'det_meet');
   ok(dm && dm.optional && dm.element.type === 'checkboxes' && dm.element.initial_options && dm.element.options[0].text.text === 'Google Meet' && dm.hint.text === 'Untick to remove the Meet link.'
-     && ids(cvw).indexOf('det_meet') === ids(cvw).indexOf('det_notes') - 1 && ids(cvw).indexOf('det_meet') === ids(cvw).indexOf('det_title') + 1,
+     && ids(cvw).indexOf('det_meet') === ids(cvw).indexOf('det_notes') - 1 && ids(cvw).indexOf('det_meet') > ids(cvw).indexOf('det_title'),   /* v109: the guests in between */
      'has a Meet: "Google Meet" ticked, "Untick to remove", between the title and the Note', [dm, ids(cvw)]);
   cvw = await open(Object.assign({}, BK, { mt: 0 })); dm = blk(cvw, 'det_meet');
   ok(dm && !dm.element.initial_options && dm.element.options[0].text.text === 'Create Google Meet' && !dm.hint, 'no Meet: "Create Google Meet", unticked');
@@ -284,7 +284,7 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
 
   console.log('Slack Interactions: the Changed card');
   const amSrc = node(SI, 'After Move').parameters.jsCode;
-  ok(/mt: String\(r\.hangout_link \|\| ''\) \? 1 : 0 \};/.test(amSrc) && /\\n\*Google Meet:\* <' \+ r\.hangout_link \+ '\|Join>'/.test(amSrc), 'the Changed card: the Meet line; its Change button knows (mt)');
+  ok(/mt: String\(r\.hangout_link \|\| ''\) \? 1 : 0[ ,}]/.test(amSrc) && /\\n\*Google Meet:\* <' \+ r\.hangout_link \+ '\|Join>'/.test(amSrc), 'the Changed card: the Meet line; its Change button knows (mt)');
 
   console.log('Cancel v42: the guests are told');
   const CREQ = { event_id: 'evm1', requester: 'UBOOK01', confirmed: true, booking_date: '2026-12-16', title: 'LIKHA - Weekly sync', authority: 'Standard', department: 'Marketing', requester_name: 'Booker Person', people: REQ.people };
