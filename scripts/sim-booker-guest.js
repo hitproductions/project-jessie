@@ -62,7 +62,7 @@ const ALLB = BOOKERS.map(b => ({ json: { fields: b.fields } }));
   ok(bk.o === 'UBOOK01' && bk.g === 'ana@example.com,booker@example.com,client@outside.example', 'every booking knows its owner (o) and who is on it (g)', bk);
   const bv = conv.bkValue(bk);
   ok(JSON.parse(bv).o === 'UBOOK01', 'the Change button carries the owner', bv);
-  ok(SI.nodes.filter(n => /o: \(String\(__jd\(e\) \|\| ''\)\.match\(\/ref:/.test(n.parameters.jsCode || '')).length === 14, 'in all 14 nodes that turn an event into a booking');
+  ok(SI.nodes.filter(n => /o: \(String\(__jd\(e\) \|\| ''\)\.match\(\/ref:/.test(n.parameters.jsCode || '')).length >= 14, 'in all 14 nodes that turn an event into a booking (15 since SI v117: Later Plan\'s copy)');
   const open = async (b, user) => (await j1(SI, 'Build Change', [], { 'Check Signature': [{ json: { triggerId: 'T1', user: user || 'UBOOK01' } }], 'Read Cache 6': cache,
     'Read Request': [{ json: { payload: { actions: [{ action_id: 'bk_change', value: conv.bkValue(b) }], container: { channel_id: 'D1', message_ts: '1.1' } } } }] })).view;
   const v = await open(bk);
@@ -84,7 +84,7 @@ const ALLB = BOOKERS.map(b => ({ json: { fields: b.fields } }));
   r = await submit(v, { 'det_guests.det_guests_pick.selected_options': [opt('UANA01'), opt('UBOOK01')] });
   ok(r.valid === false || !(r.newDetails && /booker/.test(String(r.newDetails.Guests || ''))), 'the booker picked as a guest: not sent (they are already on it)', r.newDetails || r.answer);
   const RCsrc = node(SI, 'After Move').parameters.jsCode, ABsrc = node(SI, 'After Book').parameters.jsCode;
-  ok(/st: String\(\(R\.d && R\.d\.st\) \|\| b\.st \|\| ''\), o: b\.o \}/.test(RCsrc) && /o: String\(\(R\.s && R\.s\.requester\) \|\| ''\),   \/\/ v111/.test(ABsrc), 'the Booked and Changed cards\' buttons carry the owner too');
+  ok(/st: String\(\(R\.d && R\.d\.st\) \|\| b\.st \|\| ''\), o: b\.o(?: \}|, sr: b\.sr)/.test(RCsrc) && /o: String\(\(R\.s && R\.s\.requester\) \|\| ''\),   \/\/ v111/.test(ABsrc), 'the Booked and Changed cards\' buttons carry the owner too');
 
   console.log('Move v61: the booker kept, Attending, told once');
   const REQ = { event_id: 'evm1', booking_date: '2026-12-16', title: 'LIKHA - Weekly sync', new_start_iso: '2026-12-16T14:00:00+08:00', new_end_iso: '2026-12-16T15:00:00+08:00',

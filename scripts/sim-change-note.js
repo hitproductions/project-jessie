@@ -51,7 +51,7 @@ const opt = (v) => ({ text: { type: 'plain_text', text: v }, value: v });
   ok(!('nt' in JSON.parse(bkSI(long))) && bkSI(long).length <= 2000, 'SI: a note too long for Slack\'s 2,000 -> left off, the value as before', bkSI(long).length);
   ok(bkSI(Object.assign({}, BK, { nt: '' })) === JSON.stringify({ id: 'e1', d: BK.d, s: BK.s, e: BK.e, r: BK.r, t: BK.t, st: BK.st }), 'SI: no note -> exactly the old value');
   const all = SI.nodes.filter(n => /function bkValue\(/.test((n.parameters || {}).jsCode || ''));
-  ok(all.length === 14 && all.every(n => /const nt = String\(b\.nt \|\| ''\)\.trim\(\); if \(nt\)/.test(n.parameters.jsCode)), 'SI: every node\'s bkValue (14) carries it', all.length);
+  ok((all.length === 14 || all.length === 15) &&   /* SI v117: Later Plan's copy */ all.every(n => /const nt = String\(b\.nt \|\| ''\)\.trim\(\); if \(nt\)/.test(n.parameters.jsCode)), 'SI: every node\'s bkValue (14) carries it', all.length);
   v = JSON.parse(fn(RM, 'Build Reminders', 'bkValue')(BK));
   ok(v.nt === NOTE, 'Reminders: the note on the reminder\'s Change button');
   const bkM = new Function('$', code(MAIN, 'Mine Reply').match(/function bkValue\(b, n\) \{[\s\S]*?\n  return JSON\.stringify\(v\); \}/)[0] + '\nreturn bkValue;')();

@@ -156,11 +156,12 @@ const MEET = (extra) => Object.assign({ room: { room_radio: tv('Likha') }, title
   ok(m.verdict === 'CLEAR' && JSON.stringify(m.attendees.map(a => a.email)) === JSON.stringify([KATHA, 'ana@example.com', 'client@acme.example']), 'a new room: the room swapped, the guests kept', m.attendees);
   m = rv({}, Object.assign({}, MEV, { attendees: [MEV.attendees[0]] }));
   ok(JSON.stringify(m.attendees) === JSON.stringify([{ email: LIKHA }]), 'no guests: the rooms only, as before');
-  ok(/\/events(?:\{\{[^}]*\}\})?\?sendUpdates=all(?:&conferenceDataVersion=1)?$/.test(node(MV, 'Create Replacement').parameters.url) && /original_id\) \}\}\?sendUpdates=all$/.test(node(MV, 'Delete Original').parameters.url),
+  const _su = u => String(u).replace(/\?sendUpdates=\{\{ \(\$\('When Executed by Another Workflow'\)[^}]*? \? 'none' : 'all' \}\}/, '?sendUpdates=all');   // Move v65: none only for a quiet series date
+  ok(/\/events(?:\{\{[^}]*\}\})?\?sendUpdates=all(?:&conferenceDataVersion=1)?$/.test(_su(node(MV, 'Create Replacement').parameters.url)) && /original_id\) \}\}\?sendUpdates=all$/.test(_su(node(MV, 'Delete Original').parameters.url)),
      'Create Replacement / Delete Original send updates (Google tells the guests)');
 
   console.log('Cancel v36 / Room Check v5: the guests are told');
-  ok(JSON.stringify(node(CX, 'Delete Event').parameters.options) === '{"sendUpdates":"all"}', 'Cancel: Delete Event sends updates (the guests get the cancellation)');
+  ok(JSON.stringify(node(CX, 'Delete Event').parameters.options) === '{"sendUpdates":"all"}' || /^=\{\{ Q \? 'none' : 'all' \}\}$/.test(String(node(CX, 'Delete Event').parameters.options.sendUpdates).replace(/\(\$\('When Executed[^?]*\)\s*/, 'Q ')),   /* Cancel v44: none only for a quiet series date */ 'Cancel: Delete Event sends updates (the guests get the cancellation)');
   ok(/event_id \|\| ''\)\) \}\}\?sendUpdates=all$/.test(node(RC, 'Delete Declined').parameters.url), 'Room Check: a declined booking deleted with updates (guests invited seconds before are told)');
 
   console.log('\n' + pass + ' ok, ' + fail + ' failed');

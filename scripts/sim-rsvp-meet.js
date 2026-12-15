@@ -209,7 +209,7 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
   ok(conv.bkCard(BKM, 'x').endsWith('\n📞 Go to <' + LINK + '|Google Meet>') && !/Google Meet/.test(conv.bkCard(Object.assign({}, BKM, { ml: '' }), 'x')), 'My bookings: the card has the Meet link when there is one');
   ok(JSON.parse(conv.bkValue(BKM)).mt === 1 && !('ml' in JSON.parse(conv.bkValue(BKM))) && !('mt' in JSON.parse(conv.bkValue(Object.assign({}, BKM, { mt: undefined })))), 'the Change button carries mt (not the link); unknown -> left out');
   const HELP = SI.nodes.filter(n => /mt: \(e\.hangoutLink \|\| \(e\.conferenceData && e\.conferenceData\.conferenceId\)\) \? 1 : 0/.test(n.parameters.jsCode || ''));
-  ok(HELP.length === 14 && HELP.every(n => (n.parameters.jsCode.match(/mt: \(e\.hangoutLink/g) || []).length === 2), 'every node that turns an event into a booking (14, timed and all day) sets mt', HELP.length);
+  ok((HELP.length === 14 || HELP.length === 15) && HELP.every(n => (n.parameters.jsCode.match(/mt: \(e\.hangoutLink/g) || []).length === 2), 'every node that turns an event into a booking (14, timed and all day) sets mt', HELP.length);
   const open = async b => (await j1(SI, 'Build Change', [], { 'Check Signature': [{ json: { triggerId: 'T1', user: 'UBOOK01' } }], 'Read Cache 6': cache,
     'Read Request': [{ json: { payload: { actions: [{ action_id: 'bk_change', value: conv.bkValue(b) }], container: { channel_id: 'D1', message_ts: '1.1' } } } }] })).view;
   const BK = { id: 'evm1', d: '2026-12-16', s: '10:00', e: '11:00', r: 'Likha', t: 'LIKHA - Weekly sync', st: 'Meeting' };
@@ -275,7 +275,7 @@ const expr = (e, outs) => new Function('$', 'return ' + e.replace(/^=\{\{/, '').
   ok(m.conf && m.conf.createRequest && m.conf.createRequest.conferenceSolutionKey.type === 'hangoutsMeet', 'ticked, none yet: a Meet asked for', m.conf);
   m = rv({ new_details: JSON.stringify({ Meet: '1' }) }, MEVM);
   ok(m.in_place && !('conf' in m), 'ticked, already has one: kept (not a second Meet)', m.conf);
-  ok(/^&conferenceDataVersion=1$/.test(node(MV, 'Create Replacement').parameters.url.split('sendUpdates=all')[1]), 'Create Replacement: conferenceDataVersion=1');
+  ok(/[?&]sendUpdates=(?:all|\{\{[^}]*'all' \}\})&conferenceDataVersion=1$/.test(node(MV, 'Create Replacement').parameters.url),   /* Move v65: quiet -> none */ 'Create Replacement: conferenceDataVersion=1');
   const cr = (j) => JSON.parse(new Function('$', '$json', 'return ' + node(MV, 'Create Replacement').parameters.jsonBody.replace(/^=\{\{/, '').replace(/\}\}$/, ''))(n => wrap([{ json: j }]), j));
   const MR = rv({}, MEVX);
   ok(cr(MR).conferenceData.createRequest.conferenceSolutionKey.type === 'hangoutsMeet', 'the body asks for the new Meet');
