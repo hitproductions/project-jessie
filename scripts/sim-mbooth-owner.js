@@ -7,7 +7,7 @@
 const fs = require('fs');
 const A = process.argv.slice(2);
 const load = (i, f) => JSON.parse(fs.readFileSync((A[i] && A[i].length) ? A[i] : f, 'utf8'));
-const RA = load(0, 'workflows/room-availability-v29.json'), SI = load(1, 'workflows/slack-interactions-v118.json');
+const RA = load(0, 'workflows/room-availability-v29.json'), SI = load(1, 'workflows/slack-interactions-v119.json');
 const BS = load(2, 'workflows/book-session-v144.json'), MV = load(3, 'workflows/move-booking-v66.json');
 const FX = require('./sim-fixture-rooms.js');
 let pass = 0, fail = 0;
@@ -77,6 +77,31 @@ const ev = (id, title, ref, o) => Object.assign({ id, title, start: '2026-12-18'
     { 'Read Step 1': [{ json: { s: sS } }], 'Read Cache 2': cache, 'Loc Projects 2': [] })).view;
   ok(!/Also booked then/.test(JSON.stringify(v)), 'a studio booking: no M booth line');
   ok(node(SI, 'Note Toggle').parameters.jsCode.indexOf('unasked: () => _UN.slice()') !== -1 && node(SI, 'Note Toggle').parameters.jsCode.indexOf('function __mOwner(') !== -1, 'Note Toggle\'s copy of ASK has the same rule');
+
+  if (node(SI, 'Build Step 2').parameters.jsCode.indexOf('mine: () => _MINE.slice()') !== -1) {
+    console.log('Slack Interactions v119: your own booking flagged, outside bookings named plainly');
+    const secs = v => (v.blocks || []).filter(b => b.type === 'section' && b.text).map(b => b.text.text);
+    const OUT = { room: 'M7', events: [ev('', 'Booked outside KDC Bookings', '', { allDay: false, start: '2026-12-18T05:00:00+08:00', end: '2026-12-18T10:00:00+08:00' })] };
+    const MINE = { room: 'M2', events: [ev('m', 'M2 - Howard', 'U1')] };
+    v = await step2([MINE, OUT, { room: 'M5', events: [ev('g', 'M5 - GM', '', { creator: 'gil@example.com' })] }]);
+    const fl = secs(v).filter(t => /^📌/.test(t));
+    ok(fl.length === 1 && fl[0] === '📌 You already have *M2* booked then (all day).', 'your own M2 booking -> "📌 You already have M2 booked then (all day)."', secs(v));
+    const iFl = v.blocks.findIndex(b => b.text && /^📌/.test(b.text.text)), iRm = v.blocks.findIndex(b => b.block_id === 'room_label');
+    ok(iFl !== -1 && iRm !== -1 && iFl < iRm, '…above the recommended rooms');
+    ok(!asksOf(v).some(x => /M2/.test(x)) && !/M2/.test(alsoOf(v)), '…never under Ask to use or Also booked then');
+    ok(alsoOf(v) === 'Also booked then: M7 · booked outside Jessie, 5:00 AM–10:00 AM', 'a booth booked outside Jessie: "M7 · booked outside Jessie, 5:00 AM–10:00 AM"', alsoOf(v));
+    ok(asksOf(v).join() === 'ask:M|M5=M5 · GM, all day', 'the rest as v118 (M5 asked of its maker)');
+    v = await step2([MINE, { room: 'M3', events: [ev('t', 'M3 - Howard', '', { allDay: false, start: '2026-12-18T13:00:00+08:00', end: '2026-12-18T15:00:00+08:00', creator: 'x@example.com' })] }]);
+    ok(secs(v).filter(t => /^📌/.test(t))[0] === '📌 You already have *M2* booked then (all day) and *M3* booked then (1:00 PM–3:00 PM).', 'two of yours (one made by hand, title names you) -> both, in room order', secs(v));
+    v = await step2([{ room: 'M8', events: [ev('j', 'M8 - Jo', 'U42')] }]);
+    ok(!secs(v).some(t => /^📌/.test(t)), 'none of yours -> no flag');
+    v = await step2(['M1', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'].map((m, i) => ({ room: m, events: [ev('z' + i, m + ' - Me', 'U1')] })).concat([MINE]), []);
+    ok(secs(v).some(t => /^📌 You already have \*M1\*/.test(t)) && /All M booths are taken then\. Go \*Back\*/.test(JSON.stringify(v.blocks)), 'every booth yours, nothing free -> the flag and "All M booths are taken then"');
+    const sSt = { date: '2026-12-18', t0: '14:00', t1: '16:00', purpose: 'Celebrity Recording', kind: 'studio', requester: 'U1', channel: 'D1', ext: 'x' };
+    v = (await j1(SI, 'Build Step 2', [{ json: { status: 'OK', free_priority: ['Studio 7'], free_last_resort: [], busy: ['M2 (x)'], busy_detail: [MINE] } }], { 'Read Step 1': [{ json: { s: sSt } }], 'Read Cache 2': cache, 'Loc Projects 2': [] })).view;
+    ok(!/📌/.test(JSON.stringify(v)), 'a studio booking: no booth flag');
+    ok(node(SI, 'Note Toggle').parameters.jsCode.indexOf('mine: () => _MINE.slice()') !== -1, 'Note Toggle\'s ASK the same (its redraws keep the flag: it copies the view\'s blocks)');
+  }
 
   console.log('Change into a booked booth (After Move)');
   const BK = { id: 'e1', d: '2026-12-18', s: '', e: '', r: 'M2', t: 'M2 - Howard', st: '' };
