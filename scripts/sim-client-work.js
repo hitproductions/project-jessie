@@ -73,7 +73,8 @@ const cache = [{ json: { cache_key: 'jessie-reference', refreshed_at: new Date()
   v = await step2(Object.assign({}, s, { purpose: '__booth', kind: 'booth' }), Object.assign(RAres([{ room: 'M4', events: [ev({ title: 'M4 - Anj', recurring: true, bookedBy: 'Angelo Villegas' })] }]), { free_priority: [], free_rooms: ['M1'] }));
   ok(JSON.stringify(v).includes('ask:M|M4'), 'an M booth hold with no ref: -> can be asked of its holder');
   v = await step2(Object.assign({}, s, { purpose: '__booth', kind: 'booth' }), Object.assign(RAres([{ room: 'M4', events: [ev({ title: 'M4 - Anj', recurring: true })] }]), { free_priority: [], free_rooms: ['M1'] }));
-  ok(!JSON.stringify(v).includes('ask:M'), 'the same hold with no ref: and no Booked by -> not offered (as before)');
+  if (/function __mOwner\(/.test(node(SI, 'Build Step 2').parameters.jsCode)) ok(JSON.stringify(v).includes('ask:M|M4'), 'SI v118: the same hold with no ref: and no Booked by -> asked of the one person its title names (Anj)');
+  else ok(!JSON.stringify(v).includes('ask:M'), 'the same hold with no ref: and no Booked by -> not offered (as before)');
   ok(/PENDING 124/.test(node(SI, 'Note Toggle').parameters.jsCode), 'Note Toggle (the redrawn step 2) resolves names the same way');
 
   console.log('Slack Interactions v51 - Atmos Mixing (PENDING 136)');
